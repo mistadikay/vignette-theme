@@ -39,13 +39,17 @@ const accent = (name, theme) => `.theme-${theme}.vignette-accent-${name} {
   ${accentColours(accents[name][theme])}
 }`;
 
+// Seamless paper textures, 320px wide. The dark pages and the desk under them use their variant's own. In light mode only
+// the slips have one, and the desk has the grain.
+const png = (name) => `url("data:image/png;base64,${read(`src/paper/${name}.png`, 'base64')}")`;
+
 const palette = (name, theme) => {
   const c = palettes[name][theme];
   const light = theme === 'light';
   const wash = light ? '72%' : '0%';
   const soft = light
     ? '0 1px 2px rgba(52, 40, 18, 0.1), 0 14px 34px -20px rgba(52, 40, 18, 0.45)'
-    : '0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -20px rgba(0, 0, 0, 0.8)';
+    : 'inset 0 1px 0 rgba(255, 238, 212, 0.06), 0 1px 2px rgba(0, 0, 0, 0.25), 0 10px 28px -12px rgba(0, 0, 0, 0.5)';
   const pile = `0 4px 0 -2px ${c.alt}, 0 4px 0 -1px ${c.line}, 0 8px 0 -4px ${c.alt}, 0 8px 0 -3px ${c.line}, ${soft}`;
   const selector = [`.theme-${theme}.vignette-${theme}-${name}`];
   if (name === defaultVariant) selector.unshift(`.theme-${theme}`);
@@ -67,6 +71,7 @@ const palette = (name, theme) => {
   --vignette-italic: ${c.italic};
   --vignette-wash: color-mix(in srgb, ${c.desk} ${wash}, transparent);
   --vignette-shadow: ${name === 'stack' ? pile : soft};
+  --vignette-fibre: ${light ? 'none' : png(name)};
   --vignette-font-variant: ${palettes[name].font};
   --vignette-measure: ${measure[palettes[name].font]}px;
   --vignette-heading-weight: ${palettes[name].headingWeight};
@@ -128,6 +133,7 @@ const brush = '<filter id="f" x="-2%" y="-30%" width="104%" height="160%"><feTur
   + '<g filter="url(#f)"><path d="M3 2.4C30 1.4 80 2 128 2.4C160 2.7 182 3.4 197 4.4C182 6.2 160 6.8 130 7.2C84 7.9 32 8.4 4 7.6C1.6 6 1.6 3.6 3 2.4Z" fill-opacity=".78"/><path d="M3 2.6C1.6 4 1.7 6 4 7.5C40 8.3 90 7.8 134 7.1" fill="none" stroke="#000" stroke-opacity=".5" stroke-width=".8"/></g>';
 
 const assets = `body {
+  --vignette-block-fibre: ${png('light')};
   --vignette-grain: url("data:image/png;base64,${read('src/grain.png', 'base64')}");
   --vignette-icon-folder: ${icon('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>')};
   --vignette-icon-file: ${icon('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>')};

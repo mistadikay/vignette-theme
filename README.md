@@ -10,18 +10,18 @@ Every variant has a light and a dark side, and you choose the two separately.
 
 ![The four variants from top to bottom, Stack, Sand, Linen and Kraft, each in light and dark](docs/gallery.webp)
 
-| Variant | The paper | Text font |
-|---|---|---|
-| **Stack** (default) | A pile of sheets on a sand-coloured desk | Inter |
-| **Sand** | One cream sheet, cream panels | Inter |
-| **Linen** | Near-white, the calmest of the four | Source Serif |
-| **Kraft** | Cream sheets on brown wrapping paper | Source Sans |
+| Variant | Light | Dark | Text font |
+|---|---|---|---|
+| **Stack** (default) | A pile of sheets on a sand-coloured desk | Warm brown cotton paper | Inter |
+| **Sand** | One cream sheet, cream panels | Recycled paper, the lightest | Inter |
+| **Linen** | Near-white, the calmest of the four | Grey, with a fine weave | Source Serif |
+| **Kraft** | Cream sheets on brown wrapping paper | Black paper on brown cardboard | Source Sans |
 
 ## A view from the empty tab
 
-![Four empty tabs: a moose in the forest, a village in snow, Stockholm at night, cranes by a lake](docs/tabs.webp)
+![Empty tabs in the three styles, by day and by night. Cut paper: a moose and a calf, and Stockholm by the water. Painted: a summer meadow, and autumn in the fells. Small objects: coffee and a cinnamon bun, and chanterelles](docs/tabs.webp)
 
-There are three styles of picture, each with four scenes, by day for light mode and by night for dark mode. The picture never sits behind your notes. It steps aside when the pane is small, and you can turn it off. The design page shows [all 24](DESIGN.md#pictures).
+There are three styles of picture: **Cut paper** (default), **Painted** and **Small objects**. Each has four scenes, by day for light mode and by night for dark mode. The picture never sits behind your notes. It steps aside when the pane is small, and you can turn it off. The design page shows [all 24](DESIGN.md#pictures).
 
 ## The note you have open
 
@@ -33,6 +33,12 @@ The note you are in should be easy to find, in the file list and in the tabs. In
 - **Lifted corner** makes the row a sheet of paper with one end raised. The tabs become a pile of sheets behind the page, with the open one on top.
 
 The default is quieter: a slip of paper in both places. There is also a pen line and an outline.
+
+## Slips of paper
+
+![A note with properties, a callout and a table, in light and in dark](docs/blocks.webp)
+
+Properties, callouts, tables, code and backlinks are slips of slightly lighter paper on the page. They have a faint shadow and no outline, and a title gets a soft tone behind it.
 
 ## Print and pen
 
