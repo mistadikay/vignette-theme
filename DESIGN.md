@@ -56,17 +56,32 @@ The other three are quieter, and the paper slip is the default:
 
 ![The sizes from title to text, and the four fonts with their roles](docs/type.webp)
 
-Each font has one role. A serif for headings gives the page the voice of a book. A sans serif for buttons and menus keeps the app in the background. Code has its own font.
+### Sizes
 
-The sizes follow one rule. Heading 3 is 1.2 times the text, and heading 2, heading 1 and the title each grow by 1.2 again. That is enough to see the difference without any heading shouting. The smaller headings use half steps.
+One ratio sets the sizes. Text is 16 px, heading 3 is 1.2 times that, and heading 2, heading 1 and the title each grow by 1.2 again. This is called a [modular scale](https://alistapart.com/article/more-meaningful-typography): the sizes relate to each other the way notes do in music. That is why they are not round numbers. Change the text size in Obsidian, and every heading keeps its proportion.
 
-The Source fonts are drawn a little smaller than Inter, so they are scaled up by 9%. Changing variant changes the voice, not the size.
+The ratio is small on purpose. A note is mostly text, and a heading only has to be clearly different from it. Matthew Butterick goes even further, and advises [the smallest step you can see](https://practicaltypography.com/headings.html). The smaller headings use half steps.
+
+### Space between lines
+
+The space from one line of text to the next is 1.6 times the text size. The web accessibility guidelines ask for [at least 1.5](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation), because that makes the next line easier to find. Books are often set tighter, but [a font that looks large for its size needs more room](https://practicaltypography.com/line-spacing.html), and Inter is one of those.
+
+### Fonts
+
+Each font has a clear role.
+
+- **Source Serif** sets the headings. It gives the page the voice of a book.
+- **Source Sans** sets buttons, menus and file names. Source Serif was [drawn as its counterpart](https://blog.typekit.com/2014/05/20/source-serif-pro/), with matching proportions, so the two look related.
+- **Inter** sets the text in Stack and Sand. Its small letters are [tall, which keeps them legible](https://rsms.me/inter/) on a screen. Linen uses Source Serif for text and Kraft uses Source Sans, and you can pick another in the settings.
+- **IBM Plex Mono** sets code, and nothing else.
+
+At the same size, the small letters of the Source fonts are about a tenth lower than those of Inter. So both are [scaled up](https://developer.mozilla.org/docs/Web/CSS/@font-face/size-adjust) by 9%. Changing paper changes the voice, not the size.
 
 ## Space and corners
 
 ![32 px above a heading and 8 px below it, and the three corner sizes](docs/rhythm.webp)
 
-A heading belongs to the text after it, so it gets four times as much space above as below. All spacing sits on a grid of 4 px.
+A heading belongs to the text after it, so it gets four times as much space above as below. Things that are close together [read as one group](https://www.nngroup.com/articles/gestalt-proximity/), and the space does that work without a line. All spacing sits on a grid of 4 px.
 
 There are three corner sizes, and the bigger the thing, the rounder the corner. When a small box sits in a large one, the curves then look related.
 
@@ -92,16 +107,38 @@ These marks only appear when a note uses them, so an ordinary page stays plain. 
 
 An empty tab is the one place in Obsidian with nothing to read. That makes it the right place for a picture, and the only one. No picture ever sits behind a note.
 
-![The three styles of picture by day and by night](docs/styles.webp)
+The scenes are Swedish, but not the postcard kind, and there are no flags. There are twelve, in three styles. Each one has a day for light mode and a night for dark mode. The night is not a darker copy: windows light up, the moon rises, and cranes that danced by day fly past it.
 
-The scenes are Swedish, but not the postcard kind. There is a moose in the fog, a lighthouse across the water, cloudberries in a wooden cup, and coffee with a cinnamon bun. There are no flags.
+### Cut paper
 
-Each scene has a day and a night. The night version is not a darker copy: windows light up, the moon rises, and cranes that danced by day fly past it.
+![Four scenes in cut paper, by day and by night: a moose and a calf in the fog, a village in the snow, Stockholm by the water, and cranes by a lake](docs/art-paper.webp)
 
-The objects have soft pastel strokes, with the same grain as the paper. They stand on a hint of a table and a wall that fades out to nothing. That fade is also where the name comes from.
+Layers of paper with small shadows between them. This is the default, because it is made of the same stuff as the theme.
+
+### Painted
+
+![Four painted scenes, by day and by night: a lighthouse in the archipelago, a path through birches, autumn in the fells, and a summer meadow](docs/art-painted.webp)
+
+Soft pastel strokes, blurred by distance.
+
+### Small objects
+
+![Four small objects, by day and by night: coffee and a cinnamon bun, chanterelles, cloudberries in a wooden cup, and wild flowers](docs/art-objects.webp)
+
+One quiet thing in the corner, on a hint of a table or a forest floor that fades out to nothing. That fade is also where the name comes from.
 
 ### Empty panels
 
 ![A small leaf and a feather in panels with nothing to show](docs/panels.webp)
 
 A panel with nothing in it can look broken. A leaf or a feather says that it is simply empty.
+
+## References
+
+- Tim Brown, [More Meaningful Typography](https://alistapart.com/article/more-meaningful-typography). Sizes from one ratio, with the text size as the start.
+- Matthew Butterick, *Practical Typography*: [Headings](https://practicaltypography.com/headings.html) and [Line spacing](https://practicaltypography.com/line-spacing.html).
+- W3C, [Understanding WCAG 2.2: Visual Presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation). Line spacing that more people can read.
+- Aurora Harley, Nielsen Norman Group, [Proximity Principle in Visual Design](https://www.nngroup.com/articles/gestalt-proximity/). Why space ties a heading to its text.
+- Adobe, [Introducing Source Serif](https://blog.typekit.com/2014/05/20/source-serif-pro/). How it was matched to Source Sans.
+- Rasmus Andersson, [Inter](https://rsms.me/inter/). A typeface with small letters made for legibility.
+- MDN, [size-adjust](https://developer.mozilla.org/docs/Web/CSS/@font-face/size-adjust). Making fonts match at the same size.
