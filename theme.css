@@ -810,40 +810,33 @@ body.vignette-plain-emphasis .cm-s-obsidian .cm-strong.cm-em {
   box-decoration-break: clone;
 }
 
-/* The editor cuts a highlight into pieces around bold text, links and the == signs. Flat inner edges join them.
+/* The editor cuts a highlight into pieces around bold text, links and the == signs. A piece starts flat when another comes
+   before it. CSS cannot see cheaply whether another comes after it, so every piece gets an end, and the next piece moves
+   back over it.
    The longest selectors are for renamed links in Obsidian 1.12, which hides [[, the note name and | one by one. */
 .cm-s-obsidian span.cm-highlight:not(.cm-formatting-highlight-end) + span.cm-highlight,
 .cm-s-obsidian span.cm-highlight:not(.cm-formatting-highlight) + .cm-widgetBuffer + span + .cm-widgetBuffer + span.cm-highlight:not(.cm-formatting-highlight),
 .cm-s-obsidian span.cm-highlight + .cm-widgetBuffer + span + .cm-widgetBuffer + .cm-widgetBuffer + span + .cm-widgetBuffer + .cm-widgetBuffer + span + .cm-widgetBuffer + span.cm-highlight.cm-link-alias {
   --vignette-mark-start: 0;
+  margin-inline-start: -4px;
   padding-inline-start: 0;
   border-start-start-radius: 0;
   border-end-start-radius: 0;
 }
 
-.cm-s-obsidian span.cm-highlight:not(.cm-formatting-highlight-end):has(+ span.cm-highlight),
-.cm-s-obsidian span.cm-highlight:not(.cm-formatting-highlight):has(+ .cm-widgetBuffer + span + .cm-widgetBuffer + span.cm-highlight:not(.cm-formatting-highlight)),
-.cm-s-obsidian span.cm-highlight:has(+ .cm-widgetBuffer + span + .cm-widgetBuffer + .cm-widgetBuffer + span + .cm-widgetBuffer + .cm-widgetBuffer + span + .cm-widgetBuffer + span.cm-highlight.cm-link-alias) {
-  --vignette-mark-end: 0;
-  padding-inline-end: 0;
-  border-start-end-radius: 0;
-  border-end-end-radius: 0;
-}
-
 /* Marker ends. Each line of a highlight is one stroke, and a joined edge has no end. */
 body:not(.vignette-plain-marks) :is(.markdown-rendered mark, .cm-s-obsidian span.cm-highlight) {
   --vignette-mark-start: 1;
-  --vignette-mark-end: 1;
-  margin-inline: calc(var(--vignette-mark-start) * 0.06em) calc(var(--vignette-mark-end) * 0.06em);
+  margin-inline: calc(var(--vignette-mark-start) * 0.42em - 0.36em) 0.06em;
   padding: 0;
   background-color: transparent;
   border: 0 solid transparent;
-  border-width: 0.2em calc(var(--vignette-mark-end) * 0.3em) 0.16em calc(var(--vignette-mark-start) * 0.3em);
+  border-width: 0.2em 0.3em 0.16em calc(var(--vignette-mark-start) * 0.3em);
   border-radius: 0;
   border-image-source: var(--vignette-marker);
   border-image-slice: 12 40 fill;
-  border-image-width: 0.2em calc(var(--vignette-mark-end) * 0.75em) 0.2em calc(var(--vignette-mark-start) * 0.75em);
-  border-image-outset: 0 calc(var(--vignette-mark-end) * 0.22em) 0 calc(var(--vignette-mark-start) * 0.22em);
+  border-image-width: 0.2em 0.75em 0.2em calc(var(--vignette-mark-start) * 0.75em);
+  border-image-outset: 0 0.22em 0 calc(var(--vignette-mark-start) * 0.22em);
 }
 
 /* Headings: more space above than below, so each belongs to the text that follows it. */
@@ -988,8 +981,9 @@ body:not(.is-mobile) .mod-root .embedded-backlinks .nav-buttons-container {
   inset-inline-end: 8px;
 }
 
-body:not(.is-mobile) .mod-root .embedded-backlinks > .nav-header:has(> .search-input-container[style*="none"]) > .nav-buttons-container {
-  top: 19px;
+/* 19px while the search box is closed (the bar above is 12px high), 12px while it is open (42px high). */
+body:not(.is-mobile) .mod-root .embedded-backlinks > .nav-header > .nav-buttons-container {
+  top: calc(21.8px - 23.33%);
 }
 
 /* Buttons and fields. A field (text box, dropdown) is a light page with an outline: something to fill in.
@@ -1135,31 +1129,40 @@ input:is([type="text"], [type="search"], [type="email"], [type="password"], [typ
 }
 
 /* Obsidian joins its own settings into one card. Plugins often add theirs loose, so join those the same way. */
-.vertical-tab-content .setting-item:not(.setting-item-heading):where(:not(.setting-group *)):has(+ .setting-item:not(.setting-item-heading)) {
-  margin-bottom: 0;
-  border-bottom-width: 0;
-  border-end-start-radius: 0;
-  border-end-end-radius: 0;
-}
-
 .vertical-tab-content .setting-item:not(.setting-item-heading):where(:not(.setting-group *)) + .setting-item:not(.setting-item-heading) {
   position: relative;
+  margin-top: calc(var(--size-4-2) * -1);
   border-top-width: 0;
   border-start-start-radius: 0;
   border-start-end-radius: 0;
 }
 
+/* A strip covers the rounded bottom of the setting above, and draws the line between the two. On a phone the corners are
+   larger than the padding, so the contents have to stay above the strip. */
+.vertical-tab-content .setting-item:where(:not(.setting-group *)) > :is(.setting-item-info, .setting-item-control) {
+  position: relative;
+  z-index: 1;
+}
+
 .vertical-tab-content .setting-item:not(.setting-item-heading):where(:not(.setting-group *)) + .setting-item:not(.setting-item-heading)::before {
   content: "";
   position: absolute;
-  inset: 0 16px auto;
-  border-top: 1px solid var(--vignette-line);
+  inset: calc(var(--setting-items-radius) * -1) -1px auto;
+  height: calc(var(--setting-items-radius) + 1px);
+  box-sizing: border-box;
+  border: 0 solid var(--vignette-line);
+  border-inline-width: 1px;
+  background: linear-gradient(var(--vignette-line) 0 0) center bottom / calc(100% - 32px) 1px no-repeat;
+  background-color: inherit;
 }
 
 /* The Style Settings plugin: each theme or snippet is a bar that opens, with plain headings and full-width cards below it. */
-.setting-item:has(> .setting-item-control > .style-settings-import) {
-  align-items: center;
-  margin-bottom: 16px;
+:is(.style-settings-import, .style-settings-export) {
+  line-height: var(--input-height);
+}
+
+.setting-item + div > .style-settings-heading.setting-item[data-level="0"]:first-child {
+  margin-top: 16px;
 }
 
 .setting-item.style-settings-heading[data-level] {
@@ -1235,7 +1238,7 @@ body.vignette-plain-folders .nav-files-container > div > .nav-folder {
   color: inherit;
 }
 
-:is(.nav-folder-title, .nav-file-title):not(:has(.iconize-icon), .is-being-renamed) > :is(.nav-folder-title-content, .nav-file-title-content)::before {
+:is(.nav-folder-title, .nav-file-title):not(.is-being-renamed) > :is(.nav-folder-title-content, .nav-file-title-content)::before {
   content: "";
   display: inline-block;
   width: 15px;
@@ -1246,9 +1249,14 @@ body.vignette-plain-folders .nav-files-container > div > .nav-folder {
   mask: var(--vignette-icon-folder) center / contain no-repeat;
 }
 
-.nav-file-title:not(:has(.iconize-icon), .is-being-renamed) > .nav-file-title-content::before {
+.nav-file-title:not(.is-being-renamed) > .nav-file-title-content::before {
   background-color: currentColor;
   mask-image: var(--vignette-icon-file);
+}
+
+/* A picked icon replaces it. */
+:is(.nav-folder-title, .nav-file-title):not(.is-being-renamed) > .iconize-icon ~ :is(.nav-folder-title-content, .nav-file-title-content)::before {
+  display: none;
 }
 
 /* What is open or selected looks the same everywhere: filled and outlined. */

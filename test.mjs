@@ -152,6 +152,10 @@ test('no !important', () => {
   assert.doesNotMatch(css, /!important/);
 });
 
+test('no :has(), Obsidian advises against it', () => {
+  assert.doesNotMatch(css, /:has\(/);
+});
+
 test('every --vignette-* value that is used is set', () => {
   const set = new Set(css.match(/--vignette-[\w-]+(?=\s*:)/g));
   const withoutFallback = [...css.matchAll(/var\((--vignette-[\w-]+)\)/g)].map((m) => m[1]);
