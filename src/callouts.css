@@ -1,22 +1,10 @@
-/* Callouts. --vignette-callout is one colour: it gives the title, a tint in the paper and a slightly stronger tint behind the title.
+/* Callouts are the same paper as the other blocks. --vignette-callout is the colour of the title and the icon, and nothing else:
+   mixed into warm paper, green and blue turn grey.
    Obsidian 1.12 and later versions store --callout-color in different formats, so it is not used here.
    The lists hold Obsidian's own types and those of the nick-milo-callouts snippet; anything else is blue. */
 body .callout {
   --vignette-callout: var(--color-blue);
-  --vignette-block-line: color-mix(in srgb, var(--vignette-callout) 22%, transparent);
-  --vignette-callout-head: color-mix(in oklab, var(--vignette-callout) var(--vignette-callout-title), var(--vignette-block-head));
-  background-color: color-mix(in oklab, var(--vignette-callout) var(--vignette-callout-fill), var(--vignette-block));
-}
-
-/* How much of the callout's colour is in its paper, and in the tone behind its title. */
-.theme-light {
-  --vignette-callout-fill: 5%;
-  --vignette-callout-title: 6%;
-}
-
-.theme-dark {
-  --vignette-callout-fill: 5%;
-  --vignette-callout-title: 4%;
+  background-color: var(--vignette-block);
 }
 
 body .callout :is(.callout-title, .callout-icon .svg-icon) {
@@ -24,9 +12,25 @@ body .callout :is(.callout-title, .callout-icon .svg-icon) {
 }
 
 /* Obsidian 1.12 leaves the first and last margins inside a callout; later versions already remove them. */
-.callout-title-inner > :is(h1, h2, h3, h4, h5, h6),
 .callout-content > :last-child {
   margin-block: 0;
+}
+
+/* The icon and the arrow stand on the same line of writing as the title. A larger title also moves down by half of what its
+   capitals are taller (a capital is about 0.67 of the font size), so they are level with its middle, at any size. */
+.callout-title {
+  align-items: baseline;
+}
+
+:is(.callout-icon, .callout-fold)::after {
+  align-self: baseline;
+}
+
+.callout-title-inner > :is(h1, h2, h3, h4, h5, h6) {
+  --vignette-title-shift: calc((1em - var(--font-text-size)) * 0.335);
+  position: relative;
+  top: var(--vignette-title-shift);
+  margin-block: calc(var(--vignette-title-shift) * -1) var(--vignette-title-shift);
 }
 
 .callout-content > :first-child {
@@ -100,6 +104,4 @@ body .callout:is(
   [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]
 ) {
   --vignette-callout: var(--vignette-accent);
-  --table-border-color: var(--vignette-accent-line);
-  background-color: color-mix(in oklab, var(--vignette-accent-fill) 50%, var(--vignette-page));
 }

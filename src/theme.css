@@ -424,6 +424,22 @@ body {
   overflow-clip-margin: 32px;
 }
 
+/* The editor puts a callout right against the lines around it. This is room for the highlight of the line with the cursor.
+   When you point at a callout its own edge gets darker, where Obsidian draws a line around all of it. */
+.markdown-source-view.mod-cm6 .cm-content > .cm-callout {
+  --embed-block-shadow-hover: none;
+  padding-block: 8px;
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .cm-callout:hover {
+  --vignette-block-shadow: 0 0 0 1px var(--vignette-line), var(--vignette-block-lift);
+  overflow: visible;
+}
+
+.markdown-source-view.mod-cm6 .cm-callout > :is(.embed-actions, .edit-block-button) {
+  margin-top: 7px;
+}
+
 .theme-light {
   --vignette-block: color-mix(in srgb, var(--vignette-page) 38%, #FFFEFB);
   --vignette-block-head: var(--vignette-alt);
@@ -470,7 +486,7 @@ body .callout {
 
 body .callout-title {
   padding: 8px 16px;
-  background-color: var(--vignette-callout-head);
+  background-color: var(--vignette-block-head);
 }
 
 body .callout-content {

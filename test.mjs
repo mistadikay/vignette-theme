@@ -37,7 +37,7 @@ const fromLab = ([L, a, b]) => {
     -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
   ].map((v) => Math.min(1, Math.max(0, v))).map((v) => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055));
 };
-// The papers of a block, made the same way as in src/theme.css and src/callouts.css.
+// The papers of a block, made the same way as in src/theme.css.
 const mix = (a, b, share) => { const [x, y] = [toLab(a), toLab(b)]; return fromLab(x.map((v, i) => v * share + y[i] * (1 - share))); };
 const share = (name, theme) => {
   const [, value] = css.match(new RegExp(`\\.theme-${theme} \\{[^}]*--vignette-${name}: (?:color-mix\\(in \\w+, var\\(--vignette-page\\) )?([\\d.]+)%`));
@@ -73,7 +73,7 @@ for (const [name, themes] of Object.entries(palettes)) {
         [`${hue} on sheet`, contrast(rgb, c.sheet)],
         [`${hue} on alt`, contrast(rgb, c.alt)],
         [`${hue} on a slip`, contrast(rgb, block(c, theme))],
-        [`${hue} as a callout title`, contrast(rgb, mix(rgb, blockHead(c, theme), share('callout-title', theme)))],
+        [`${hue} as a callout title`, contrast(rgb, blockHead(c, theme))],
       ]).filter(([, ratio]) => ratio < 4.5).map(([pair, ratio]) => `${pair} ${ratio.toFixed(2)}`);
       assert.deepEqual(low, []);
     });

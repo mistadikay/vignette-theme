@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0
+
+- Callouts have the same paper and the same header as Properties and tables. Their colour is in the title and the icon only, so green and blue no longer look grey on warm paper.
+- The icon and the arrow of a callout are level with the first line of its title, also when the title is a large heading.
+- The editor leaves a small space above and below a callout, so the highlight of the line with the cursor does not touch it. The edge of a callout gets darker when you point at it.
+
 ## 0.12.0
 
 - With the Code Block Customizer plugin, the line with the cursor is a warm band that fades out to the sides. It has room around the text, the same space above and below a heading, and nothing moves when you go to another line.
