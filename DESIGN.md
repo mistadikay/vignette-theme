@@ -149,6 +149,8 @@ A few marks in a note borrow from print instead of from software. A quote is set
 
 A highlight has room around the words, and ends that are slanted and a little uneven, as if a pen had been put down and lifted. Bold words and links inside it do not break it.
 
+The Code Block Customizer plugin can mark the line you are writing on. In Vignette that is a warm band, like lamplight on the page. It is strongest where the line begins and fades out to the sides, so it has no box around it. The words never move when it follows you to another line.
+
 These marks only appear when a note uses them, so an ordinary page stays plain. A quote inside a callout, a list or another quote keeps the small line, because there it has to stay out of the way. You can turn the marks and the marker ends off.
 
 ## Pictures

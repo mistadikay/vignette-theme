@@ -1383,6 +1383,44 @@ body.codeblock-customizer:is(.theme-light, .theme-dark) {
 
 body.codeblock-customizer .markdown-source-view {
   --codeblock-customizer-editor-active-line-color: color-mix(in srgb, var(--vignette-accent-line) 14%, transparent);
+  --codeblock-customizer-codeblock-active-line-color: color-mix(in srgb, var(--vignette-accent-line) 20%, transparent);
+}
+
+/* Its highlight for the line with the cursor, in a note, is a warm band that fades out to the sides. Table cells and lines of
+   code keep the plain tint, which stays inside them. The speckle is a mask that breaks up the steps between the few shades
+   of so faint a fade, which would show as stripes. */
+body:is(.codeblock-customizer-active-line-highlight, .codeblock-customizer-active-line-highlight-editor) .workspace-leaf .cm-contentContainer > .cm-content > .cm-active:not(.HyperMD-codeblock) {
+  --codeblock-customizer-editor-active-line-color: transparent;
+}
+
+/* The mark of a quote is the ::after of its line, and the plain line beside a quote is the ::before. The band takes the other one. */
+body:is(.codeblock-customizer-active-line-highlight, .codeblock-customizer-active-line-highlight-editor):not(.vignette-plain-details) .workspace-leaf .cm-contentContainer > .cm-content > .cm-active.HyperMD-quote:not(.HyperMD-codeblock, .HyperMD-list-line)::before,
+body:is(.codeblock-customizer-active-line-highlight, .codeblock-customizer-active-line-highlight-editor):not(.vignette-plain-details) .workspace-leaf .cm-contentContainer > .cm-content > .cm-active:is(:not(.HyperMD-quote), .HyperMD-list-line):not(.HyperMD-codeblock)::after,
+body:is(.codeblock-customizer-active-line-highlight, .codeblock-customizer-active-line-highlight-editor).vignette-plain-details .workspace-leaf .cm-contentContainer > .cm-content > .cm-active:not(.HyperMD-codeblock)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  display: block;
+  inset: var(--vignette-band, -4px) -24px var(--vignette-band-end, -4px) calc(var(--vignette-quote-start, 0px) - 40px);
+  width: auto;
+  background: color-mix(in srgb, var(--vignette-accent-line) 18%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 14%, #000 55%, transparent), var(--vignette-speckle);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+/* A heading has more space above it than below. The band has the same on both sides of the words. */
+.cm-line.HyperMD-header {
+  --vignette-band: 0px;
+  --vignette-band-end: 4px;
+}
+
+.cm-line.HyperMD-header-1 {
+  --vignette-band: 12px;
+}
+
+.cm-line.HyperMD-header-2 {
+  --vignette-band: 4px;
 }
 
 body.codeblock-customizer :is(.cm-inline-code, :not(pre) > code) {
