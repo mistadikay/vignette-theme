@@ -130,6 +130,7 @@ const brush = '<filter id="f" x="-2%" y="-30%" width="104%" height="160%"><feTur
 const assets = `body {
   --vignette-block-fibre: ${texture('paper/light')};
   --vignette-grain: ${texture('grain')};
+  --vignette-speckle: ${texture('speckle')};
   --vignette-icon-folder: ${icon('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>')};
   --vignette-icon-file: ${icon('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>')};
   --vignette-brush: ${picture('0 0 200 10', brush, ' width="200" height="10" preserveAspectRatio="none"')};

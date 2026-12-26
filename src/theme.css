@@ -413,7 +413,11 @@ body:not(.vignette-plain-details) .markdown-source-view.mod-cm6 .task-list-label
   padding-inline-start: 4px;
 }
 
-/* Blocks in a note are slips of slightly lighter paper: a faint shadow, no outline, and a soft tone behind the title. */
+/* Blocks in a note are slips of slightly lighter paper: a hairline edge, a small shadow and a soft tone behind the title. */
+
+body {
+  --vignette-block-shadow: 0 0 0 1px var(--vignette-block-edge), var(--vignette-block-lift);
+}
 
 /* The editor clips each block to its own box, which would cut the shadow off. */
 .markdown-source-view.mod-cm6 .cm-content > .cm-embed-block {
@@ -422,8 +426,9 @@ body:not(.vignette-plain-details) .markdown-source-view.mod-cm6 .task-list-label
 
 .theme-light {
   --vignette-block: color-mix(in srgb, var(--vignette-page) 38%, #FFFEFB);
-  --vignette-block-head: color-mix(in oklab, var(--vignette-page) 45%, var(--vignette-alt));
-  --vignette-block-shadow: 0 0 1px rgba(70, 45, 10, 0.24), 0 2px 7px -2px rgba(70, 45, 10, 0.12);
+  --vignette-block-head: var(--vignette-alt);
+  --vignette-block-edge: color-mix(in srgb, var(--vignette-line) 62%, transparent);
+  --vignette-block-lift: 0 3px 9px -3px rgba(70, 45, 10, 0.22);
   --vignette-block-line: color-mix(in srgb, var(--vignette-line) 42%, transparent);
   --vignette-label: color-mix(in oklab, var(--vignette-accent-fill) 72%, var(--vignette-block));
   --vignette-code: var(--vignette-alt);
@@ -432,8 +437,9 @@ body:not(.vignette-plain-details) .markdown-source-view.mod-cm6 .task-list-label
 .theme-dark {
   --vignette-block-fibre: var(--vignette-fibre);
   --vignette-block: color-mix(in oklab, var(--vignette-page) 94%, var(--vignette-ink));
-  --vignette-block-head: color-mix(in oklab, var(--vignette-page) 91%, var(--vignette-ink));
-  --vignette-block-shadow: 0 0 1px rgba(0, 0, 0, 0.45), 0 2px 7px -2px rgba(0, 0, 0, 0.28);
+  --vignette-block-head: color-mix(in oklab, var(--vignette-page) 90%, var(--vignette-ink));
+  --vignette-block-edge: color-mix(in srgb, var(--vignette-line) 95%, transparent);
+  --vignette-block-lift: 0 3px 9px -3px rgba(0, 0, 0, 0.45);
   --vignette-block-line: color-mix(in srgb, var(--vignette-line) 62%, transparent);
   --vignette-code: color-mix(in oklab, var(--vignette-ink) 9%, transparent);
   --vignette-label: color-mix(in oklab, var(--vignette-accent-fill) 72%, var(--vignette-block));
@@ -447,6 +453,13 @@ body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane {
   border-radius: var(--radius-s);
   background: var(--vignette-block) var(--vignette-block-fibre) 0 0 / 320px;
   box-shadow: var(--vignette-block-shadow);
+}
+
+/* A table lies in a box that scrolls and cuts off what is outside it, so its edge is drawn on the inside. */
+.markdown-rendered table {
+  outline: 1px solid var(--vignette-block-edge);
+  outline-offset: -1px;
+  box-shadow: var(--vignette-block-lift);
 }
 
 body .callout {
@@ -469,10 +482,16 @@ body .callout-title + .callout-content {
 }
 
 /* On a slip already: no second shadow. */
-.callout :is(pre:not(.frontmatter), table, .markdown-embed),
-.markdown-embed :is(pre:not(.frontmatter), table) {
+.callout :is(pre:not(.frontmatter), .markdown-embed),
+.markdown-embed pre:not(.frontmatter) {
   background-image: none;
   box-shadow: 0 0 0 1px var(--vignette-block-line);
+}
+
+:is(.callout, .markdown-embed) table {
+  background-image: none;
+  outline-color: var(--vignette-block-line);
+  box-shadow: none;
 }
 
 .markdown-rendered table {
@@ -1383,6 +1402,44 @@ body.codeblock-customizer:is(.theme-light, .theme-dark) {
 
 body.codeblock-customizer .markdown-source-view {
   --codeblock-customizer-editor-active-line-color: color-mix(in srgb, var(--vignette-accent-line) 14%, transparent);
+  --codeblock-customizer-codeblock-active-line-color: color-mix(in srgb, var(--vignette-accent-line) 20%, transparent);
+}
+
+/* Its highlight for the line with the cursor, in a note, is a warm band that fades out to the sides. Table cells and lines of
+   code keep the plain tint, which stays inside them. The speckle is a mask that breaks up the steps between the few shades
+   of so faint a fade, which would show as stripes. */
+body:is(.codeblock-customizer-active-line-highlight, .codeblock-customizer-active-line-highlight-editor) .workspace-leaf .cm-contentContainer > .cm-content > .cm-active:not(.HyperMD-codeblock) {
+  --codeblock-customizer-editor-active-line-color: transparent;
+}
+
+/* The mark of a quote is the ::after of its line, and the plain line beside a quote is the ::before. The band takes the other one. */
+body:is(.codeblock-customizer-active-line-highlight, .codeblock-customizer-active-line-highlight-editor):not(.vignette-plain-details) .workspace-leaf .cm-contentContainer > .cm-content > .cm-active.HyperMD-quote:not(.HyperMD-codeblock, .HyperMD-list-line)::before,
+body:is(.codeblock-customizer-active-line-highlight, .codeblock-customizer-active-line-highlight-editor):not(.vignette-plain-details) .workspace-leaf .cm-contentContainer > .cm-content > .cm-active:is(:not(.HyperMD-quote), .HyperMD-list-line):not(.HyperMD-codeblock)::after,
+body:is(.codeblock-customizer-active-line-highlight, .codeblock-customizer-active-line-highlight-editor).vignette-plain-details .workspace-leaf .cm-contentContainer > .cm-content > .cm-active:not(.HyperMD-codeblock)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  display: block;
+  inset: var(--vignette-band, -4px) -24px var(--vignette-band-end, -4px) calc(var(--vignette-quote-start, 0px) - 40px);
+  width: auto;
+  background: color-mix(in srgb, var(--vignette-accent-line) 18%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 14%, #000 55%, transparent), var(--vignette-speckle);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+/* A heading has more space above it than below. The band has the same on both sides of the words. */
+.cm-line.HyperMD-header {
+  --vignette-band: 0px;
+  --vignette-band-end: 4px;
+}
+
+.cm-line.HyperMD-header-1 {
+  --vignette-band: 12px;
+}
+
+.cm-line.HyperMD-header-2 {
+  --vignette-band: 4px;
 }
 
 body.codeblock-customizer :is(.cm-inline-code, :not(pre) > code) {

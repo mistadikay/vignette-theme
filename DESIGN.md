@@ -20,7 +20,7 @@ A screen full of thin lines feels like a form. Paper on a desk needs few of them
 
 ![A note with properties, a callout and a table, in light and in dark](docs/blocks.webp)
 
-Properties, callouts, tables, code, embedded notes and backlinks are slips of paper that lie on the page. A slip is a little lighter than the page and has a faint shadow, so it needs no outline.
+Properties, callouts, tables, code, embedded notes and backlinks are slips of paper that lie on the page. A slip is a little lighter than the page. The difference is small on light paper, so a thin edge and a small shadow show where it ends.
 
 If it has a title, a soft tone runs behind it. That tells you what the slip is, and where to click if it opens and closes. A callout mixes a little of its own colour into the paper. A slip inside another slip gets a thin line instead of a second shadow.
 
@@ -148,6 +148,8 @@ The variants differ in paper, colour and text font. Everything else, such as siz
 A few marks in a note borrow from print instead of from software. A quote is set like an excerpt in a book, with the quotation mark in the margin and no line beside it. A divider is a small sprig between two strokes. A finished task is ticked with a pen, and the stroke runs past the corner of the box, as it does on paper.
 
 A highlight has room around the words, and ends that are slanted and a little uneven, as if a pen had been put down and lifted. Bold words and links inside it do not break it.
+
+The Code Block Customizer plugin can mark the line you are writing on. In Vignette that is a warm band, like lamplight on the page. It is strongest where the line begins and fades out to the sides, so it has no box around it. The words never move when it follows you to another line.
 
 These marks only appear when a note uses them, so an ordinary page stays plain. A quote inside a callout, a list or another quote keeps the small line, because there it has to stay out of the way. You can turn the marks and the marker ends off.
 

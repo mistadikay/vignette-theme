@@ -38,7 +38,7 @@ The default is quieter: a slip of paper in both places. There is also a pen line
 
 ![A note with properties, a callout and a table, in light and in dark](docs/blocks.webp)
 
-Properties, callouts, tables, code and backlinks are slips of slightly lighter paper on the page. They have a faint shadow and no outline, and a title gets a soft tone behind it.
+Properties, callouts, tables, code and backlinks are slips of slightly lighter paper on the page. They have a thin edge and a small shadow, and a title gets a soft tone behind it.
 
 ## Buttons and fields
 
