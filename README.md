@@ -65,7 +65,9 @@ The [design page](DESIGN.md) shows the thinking: the layers, the colours, the ty
 
 ## Changing it
 
-`theme.css` is built from the files in `src/`. Change those, then run `node build.mjs` and `node --test test.mjs`.
+`theme.css` is built from the files in `src/`. Change those, then run `npm run build` and `npm test`. After `npm ci`, `npm run lint` runs the CSS check that Obsidian uses for its theme directory.
+
+To release, put a new version in `manifest.json`, add its notes to [CHANGELOG.md](CHANGELOG.md) and push to `main`. GitHub checks the theme and makes the release.
 
 ## Thanks
 

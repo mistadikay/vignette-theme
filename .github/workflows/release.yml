@@ -1,0 +1,64 @@
+# Checks every push and pull request. When main has a version in manifest.json without a release, it makes that release.
+name: Check and release
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+
+jobs:
+  check:
+    name: Check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "24"
+      - run: npm ci --ignore-scripts
+      - name: theme.css is built from src
+        run: npm run build && git diff --exit-code --stat
+      - run: npm test
+      - name: Obsidian's own CSS review
+        run: npm run lint
+      - name: The version has release notes
+        run: |
+          version=$(jq -er .version manifest.json)
+          grep -qxF "## $version" CHANGELOG.md || { echo "::error::Add a section \"## $version\" to CHANGELOG.md"; exit 1; }
+
+  # Installs nothing, because this job may write to the repository.
+  release:
+    name: Release
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Release a new version
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          version=$(jq -er .version manifest.json)
+          existing=$(gh release list --limit 1000 --json tagName --jq '.[].tagName')
+          if grep -qxF "$version" <<< "$existing"; then
+            echo "$version is already released."
+            exit 0
+          fi
+          awk -v heading="## $version" '/^## /{on = $0 == heading; next} on' CHANGELOG.md > notes.md
+          gh release create "$version" manifest.json theme.css --title "$version" --notes-file notes.md --target "$GITHUB_SHA"
