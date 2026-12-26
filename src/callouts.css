@@ -1,22 +1,22 @@
-/* Callouts. --vignette-callout is one colour: it gives the title, a pale fill and a mid-tone border.
+/* Callouts. --vignette-callout is one colour: it gives the title, a tint in the paper and a slightly stronger tint behind the title.
    Obsidian 1.12 and later versions store --callout-color in different formats, so it is not used here.
    The lists hold Obsidian's own types and those of the nick-milo-callouts snippet; anything else is blue. */
 body .callout {
   --vignette-callout: var(--color-blue);
-  --table-border-color: oklch(from var(--vignette-callout) var(--vignette-callout-line) h);
-  background-color: color-mix(in oklab, oklch(from var(--vignette-callout) var(--vignette-callout-fill) h) 60%, var(--vignette-page));
-  border-color: var(--table-border-color);
+  --vignette-block-line: color-mix(in srgb, var(--vignette-callout) 22%, transparent);
+  --vignette-callout-head: color-mix(in oklab, var(--vignette-callout) var(--vignette-callout-title), var(--vignette-block-head));
+  background-color: color-mix(in oklab, var(--vignette-callout) var(--vignette-callout-fill), var(--vignette-block));
 }
 
-/* Lightness and share of the colour's strength. The fill is then warmed with some of the page's colour. */
+/* How much of the callout's colour is in its paper, and in the tone behind its title. */
 .theme-light {
-  --vignette-callout-fill: 0.9 calc(c * 0.3);
-  --vignette-callout-line: 0.78 calc(c * 0.45);
+  --vignette-callout-fill: 5%;
+  --vignette-callout-title: 9%;
 }
 
 .theme-dark {
-  --vignette-callout-fill: 0.33 calc(c * 0.35);
-  --vignette-callout-line: 0.5 calc(c * 0.45);
+  --vignette-callout-fill: 5%;
+  --vignette-callout-title: 5%;
 }
 
 body .callout :is(.callout-title, .callout-icon .svg-icon) {
@@ -79,7 +79,7 @@ body .callout:is(
   [data-callout="cross"], [data-callout="hexagon"], [data-callout="link"], [data-callout="mental"],
   [data-callout="notes"], [data-callout="script"]
 ) {
-  --vignette-callout: var(--vignette-faint);
+  --vignette-callout: var(--vignette-muted);
 }
 
 body .callout:is(

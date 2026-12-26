@@ -10,12 +10,12 @@ Every variant has a light and a dark side, and you choose the two separately.
 
 ![The four variants from top to bottom, Stack, Sand, Linen and Kraft, each in light and dark](docs/gallery.webp)
 
-| Variant | The paper | Text font |
-|---|---|---|
-| **Stack** (default) | A pile of sheets on a sand-coloured desk | Inter |
-| **Sand** | One cream sheet, cream panels | Inter |
-| **Linen** | Near-white, the calmest of the four | Source Serif |
-| **Kraft** | Cream sheets on brown wrapping paper | Source Sans |
+| Variant | Light | Dark | Text font |
+|---|---|---|---|
+| **Stack** (default) | A pile of sheets on a sand-coloured desk | Warm brown cotton paper | Inter |
+| **Sand** | One cream sheet, cream panels | Recycled paper, the lightest | Inter |
+| **Linen** | Near-white, the calmest of the four | Grey, with a fine weave | Source Serif |
+| **Kraft** | Cream sheets on brown wrapping paper | Black paper on brown cardboard | Source Sans |
 
 ## A view from the empty tab
 
@@ -33,6 +33,12 @@ The note you are in should be easy to find, in the file list and in the tabs. In
 - **Lifted corner** makes the row a sheet of paper with one end raised. The tabs become a pile of sheets behind the page, with the open one on top.
 
 The default is quieter: a slip of paper in both places. There is also a pen line and an outline.
+
+## Slips of paper
+
+![A note with properties, a callout and a table, in light and in dark](docs/blocks.webp)
+
+Properties, callouts, tables, code and backlinks are slips of slightly lighter paper on the page. They have a faint shadow and no outline, and a title gets a soft tone behind it.
 
 ## Print and pen
 

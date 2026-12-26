@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.10.0
+
+- Each variant has a dark paper of its own: warm brown cotton paper in Stack, lighter recycled paper in Sand, grey woven cloth in Linen, and black paper on brown cardboard in Kraft. The surface is made of faint light fibres. "Turn off the paper grain" hides them.
+- Properties, callouts, tables, code, embedded notes, backlinks and cards look like slips of slightly lighter paper, with a faint shadow and no outline. A title has a soft tone behind it.
+- Tags have a quiet fill and no outline.
+- Dataview tables and the Code Block Customizer plugin follow the same look.
+
 ## 0.9.0
 
 - Lines are a little shorter: an average line has just under 90 characters. The width follows the text font, 680 px in Inter, 700 px in Source Serif and 650 px in Source Sans. If you set your own line width, it stays.

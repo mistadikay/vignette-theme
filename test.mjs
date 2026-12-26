@@ -37,19 +37,24 @@ const fromLab = ([L, a, b]) => {
     -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
   ].map((v) => Math.min(1, Math.max(0, v))).map((v) => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055));
 };
-// The colour behind a callout title, made the same way as in src/callouts.css.
-const calloutFill = (rgb, page, theme) => {
-  const [, lightness, strength] = css.match(new RegExp(`\\.theme-${theme} \\{\\s+--vignette-callout-fill: ([\\d.]+) calc\\(c \\* ([\\d.]+)\\)`)).map(Number);
-  const share = Number(css.match(/--vignette-callout-fill\) h\) (\d+)%/)[1]) / 100;
-  const [, a, b] = toLab(rgb);
-  const pale = [lightness, a * strength, b * strength];
-  return fromLab(toLab(page).map((v, i) => pale[i] * share + v * (1 - share)));
+// The papers of a block, made the same way as in src/theme.css and src/callouts.css.
+const mix = (a, b, share) => { const [x, y] = [toLab(a), toLab(b)]; return fromLab(x.map((v, i) => v * share + y[i] * (1 - share))); };
+const share = (name, theme) => {
+  const [, value] = css.match(new RegExp(`\\.theme-${theme} \\{[^}]*--vignette-${name}: (?:color-mix\\(in \\w+, var\\(--vignette-page\\) )?([\\d.]+)%`));
+  return Number(value) / 100;
 };
+const block = (c, theme) => (theme === 'light'
+  ? c.sheet.map((v, i) => v * share('block', theme) + [255, 254, 251][i] * (1 - share('block', theme)))
+  : mix(c.sheet, c.ink, share('block', theme)));
+const blockHead = (c, theme) => mix(c.sheet, theme === 'light' ? c.alt : c.ink, share('block-head', theme));
 
 for (const [name, themes] of Object.entries(palettes)) {
   for (const theme of ['light', 'dark']) {
     const c = Object.fromEntries(Object.entries(themes[theme]).filter(([, v]) => typeof v === 'string').map(([k, v]) => [k, channels(v)]));
     const hues = Object.entries(themes[theme].hues).map(([hue, hex]) => [hue, channels(hex)]);
+
+    c.block = block(c, theme);
+    c.blockHead = blockHead(c, theme);
 
     test(`${name} ${theme}: text is readable (4.5 to 1)`, () => {
       const pairs = [
@@ -57,16 +62,18 @@ for (const [name, themes] of Object.entries(palettes)) {
         ...['sheet', 'side', 'alt'].flatMap((bg) => ['ink', 'muted', 'faint', 'accent'].map((fg) => [fg, bg])),
         ['second', 'sheet'], ['bold', 'sheet'], ['italic', 'sheet'],
         ['ink', 'mark'], ['accent', 'accentFill'],
+        ...['ink', 'muted', 'faint', 'accent'].flatMap((fg) => [[fg, 'block'], [fg, 'blockHead']]),
       ];
       const low = pairs.map(([fg, bg]) => [`${fg} on ${bg}`, contrast(c[fg], c[bg]).toFixed(2)]).filter(([, ratio]) => ratio < 4.5);
       assert.deepEqual(low, []);
     });
 
     test(`${name} ${theme}: hues are readable on the sheet, in code and as callout titles`, () => {
-      const low = [...hues, ['faint', c.faint]].flatMap(([hue, rgb]) => [
+      const low = [...hues, ['muted', c.muted]].flatMap(([hue, rgb]) => [
         [`${hue} on sheet`, contrast(rgb, c.sheet)],
         [`${hue} on alt`, contrast(rgb, c.alt)],
-        [`${hue} on its callout`, contrast(rgb, calloutFill(rgb, c.sheet, theme))],
+        [`${hue} on a slip`, contrast(rgb, block(c, theme))],
+        [`${hue} as a callout title`, contrast(rgb, mix(rgb, blockHead(c, theme), share('callout-title', theme)))],
       ]).filter(([, ratio]) => ratio < 4.5).map(([pair, ratio]) => `${pair} ${ratio.toFixed(2)}`);
       assert.deepEqual(low, []);
     });

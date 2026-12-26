@@ -16,15 +16,31 @@ Three questions settle most choices:
 
 A screen full of thin lines feels like a form. Paper on a desk needs few of them, because you can see what lies on top. So depth comes from shade: the desk is darkest and the note is brightest. Your eye goes to the note first.
 
-Lines are kept for things that belong together or can be opened, such as properties, backlinks and settings. Those get a thin frame and a tinted header, always the same one.
+### Blocks in a note
+
+![A note with properties, a callout and a table, in light and in dark](docs/blocks.webp)
+
+Properties, callouts, tables, code, embedded notes and backlinks are slips of paper that lie on the page. A slip is a little lighter than the page and has a faint shadow, so it needs no outline.
+
+If it has a title, a soft tone runs behind it. That tells you what the slip is, and where to click if it opens and closes. A callout mixes a little of its own colour into the paper. A slip inside another slip gets a thin line instead of a second shadow.
 
 ## Colour
 
 ![The four variants as small windows, light above and dark below](docs/variants.webp)
 
-There is no pure white and no pure black. Light mode is cream paper and brown ink. Dark mode is the same desk in the evening, so it is brown too, and not blue or grey.
+There is no pure white and no pure black. Light mode is cream paper and brown ink.
 
-The softness stops at the text. Main text has a contrast of at least 12 to 1 on the note, and even the faintest text stays above 4.5 to 1. A test checks this each time the theme is built.
+### Dark papers
+
+![The four dark papers: warm brown cotton paper, lighter recycled paper, grey woven cloth, and black paper on brown cardboard](docs/papers.webp)
+
+Dark mode is not the light theme with the lamp off. Each variant has a dark paper of its own, and you can tell them apart by how light they are and by their surface, not by a bright colour. Real dark paper has little colour in it, so these do too.
+
+The surface is made of light fibres, because dark ones disappear on a dark page. It stays faint, and one setting turns it off.
+
+### Contrast
+
+The softness stops at the text. Main text has a contrast of at least 9 to 1 on the note, and even the faintest text stays above 4.5 to 1. A test checks this each time the theme is built.
 
 ### The accent
 
@@ -99,7 +115,7 @@ At the same size, the small letters of the Source fonts are about a tenth lower 
 
 A heading belongs to the text after it, so it gets four times as much space above as below. Things that are close together [read as one group](https://www.nngroup.com/articles/gestalt-proximity/), and the space does that work without a line. All spacing sits on a grid of 4 px.
 
-There are three corner sizes, and the bigger the thing, the rounder the corner. When a small box sits in a large one, the curves then look related.
+There are three corner sizes. Paper that lies on the page is cut almost square, at 4 px. What you press or fill in is rounder, at 8 px, and panels and windows are the roundest, at 12 px.
 
 ## Buttons and fields
 

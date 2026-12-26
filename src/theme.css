@@ -69,7 +69,7 @@ body.is-mobile:is(.theme-light, .theme-dark) {
   --link-unresolved-decoration-style: dashed;
   --link-unresolved-decoration-color: var(--vignette-accent-line);
 
-  --code-background: var(--vignette-alt);
+  --code-background: var(--vignette-block);
   --code-comment: var(--vignette-muted);
   --code-keyword: var(--vignette-accent);
   --code-function: var(--vignette-second);
@@ -90,7 +90,7 @@ body.is-mobile:is(.theme-light, .theme-dark) {
 
 body {
   /* Spacing sits on a 4px grid. Corners come in three sizes: --radius-s (4px) for marks inside text and
-     lists, --radius-m (8px) for controls and blocks, --radius-l (12px) for panels and windows. */
+     lists, and for slips of paper, --radius-m (8px) for controls, --radius-l (12px) for panels and windows. */
   --vignette-gap: 8px;
   --input-radius: var(--radius-m);
   --clickable-icon-radius: var(--radius-m);
@@ -144,31 +144,37 @@ body {
   --tag-size: 0.8em;
   --tag-color: var(--vignette-accent);
   --tag-color-hover: var(--vignette-accent);
-  --tag-background: var(--vignette-accent-fill);
+  /* A tag is a small paper label. */
+  --tag-background: var(--vignette-label);
   --tag-background-hover: var(--vignette-accent-fill);
-  --tag-border-color: var(--vignette-accent-line);
-  --tag-border-color-hover: var(--vignette-accent);
-  --tag-border-width: 1px;
+  --tag-border-width: 0;
+  --tag-radius: var(--radius-s);
+  --tag-padding-y: 0.2em;
 
   --blockquote-border-color: var(--vignette-accent-line);
   --blockquote-font-style: italic;
   --blockquote-style: italic;
   --blockquote-color: var(--vignette-muted);
   --hr-thickness: 1px;
-  --code-border-width: 1px;
-  --code-radius: var(--radius-m);
+  --code-border-width: 0;
+  --code-radius: var(--radius-s);
   --table-header-color: var(--vignette-muted);
-  --embed-border-start: 2px solid var(--vignette-accent-line);
-  --embed-padding: 0 0 0 12px;
+  --table-border-width: 0;
+  --table-header-background: var(--vignette-block-head);
+  --embed-border-start: 0;
+  --embed-padding: 12px 16px;
   --table-header-weight: 600;
   --checkbox-color: var(--vignette-second);
   --checkbox-color-hover: var(--vignette-second);
   --checklist-done-color: var(--vignette-faint);
 
   --callout-blend-mode: normal;
-  --callout-radius: var(--radius-m);
-  --callout-padding: 12px 16px;
-  --callout-border-width: 1px;
+  --callout-radius: var(--radius-s);
+  --callout-padding: 0;
+  --callout-border-width: 0;
+  --bases-cards-background: var(--vignette-block);
+  --bases-cards-shadow: var(--vignette-block-shadow);
+  --bases-cards-radius: var(--radius-s);
   --callout-title-weight: 600;
 
   --metadata-label-text-color: var(--vignette-faint);
@@ -398,8 +404,9 @@ body:not(.vignette-plain-details) .markdown-source-view.mod-cm6 .task-list-label
 
 .metadata-property[data-property-key="tags"] {
   --pill-color: var(--vignette-accent);
-  --pill-background: var(--vignette-accent-fill);
-  --pill-border-color: var(--vignette-accent-line);
+  --pill-background: var(--vignette-label);
+  --pill-border-color: transparent;
+  --pill-radius: var(--radius-s);
 }
 
 /* Puts the plus sign in line with the property icons above it. */
@@ -407,11 +414,116 @@ body:not(.vignette-plain-details) .markdown-source-view.mod-cm6 .task-list-label
   padding-inline-start: 4px;
 }
 
-/* Properties and backlinks sit in a frame: a tinted header with its arrow inside, and a line around it all. */
+/* Blocks in a note are slips of slightly lighter paper: a faint shadow, no outline, and a soft tone behind the title. */
+
+/* The editor clips each block to its own box, which would cut the shadow off. */
+.markdown-source-view.mod-cm6 .cm-content > .cm-embed-block {
+  overflow-clip-margin: 32px;
+}
+
+.theme-light {
+  --vignette-block: color-mix(in srgb, var(--vignette-page) 38%, #FFFEFB);
+  --vignette-block-head: color-mix(in oklab, var(--vignette-page) 45%, var(--vignette-alt));
+  --vignette-block-shadow: 0 0 1px rgba(70, 45, 10, 0.24), 0 2px 7px -2px rgba(70, 45, 10, 0.12);
+  --vignette-block-line: color-mix(in srgb, var(--vignette-line) 42%, transparent);
+  --vignette-label: color-mix(in oklab, var(--vignette-accent-fill) 72%, var(--vignette-block));
+  --vignette-code: var(--vignette-alt);
+}
+
+.theme-dark {
+  --vignette-block-fibre: var(--vignette-fibre);
+  --vignette-block: color-mix(in oklab, var(--vignette-page) 94%, var(--vignette-ink));
+  --vignette-block-head: color-mix(in oklab, var(--vignette-page) 91%, var(--vignette-ink));
+  --vignette-block-shadow: 0 0 1px rgba(0, 0, 0, 0.45), 0 2px 7px -2px rgba(0, 0, 0, 0.28);
+  --vignette-block-line: color-mix(in srgb, var(--vignette-line) 62%, transparent);
+  --vignette-code: color-mix(in oklab, var(--vignette-ink) 9%, transparent);
+  --vignette-label: color-mix(in oklab, var(--vignette-accent-fill) 72%, var(--vignette-block));
+}
+
+.markdown-rendered pre:not(.frontmatter),
+.markdown-rendered table,
+.inline-embed.markdown-embed,
+body:not(.is-mobile) .mod-root .metadata-container:not(.mod-error),
+body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane {
+  border-radius: var(--radius-s);
+  background: var(--vignette-block) var(--vignette-block-fibre) 0 0 / 320px;
+  box-shadow: var(--vignette-block-shadow);
+}
+
+body .callout {
+  background-image: var(--vignette-block-fibre);
+  background-size: 320px;
+  box-shadow: var(--vignette-block-shadow);
+}
+
+body .callout-title {
+  padding: 8px 16px;
+  background-color: var(--vignette-callout-head);
+}
+
+body .callout-content {
+  padding: 4px 16px 12px;
+}
+
+body .callout-title + .callout-content {
+  padding-inline-start: calc(24px + var(--icon-size));
+}
+
+/* On a slip already: no second shadow. */
+.callout :is(pre:not(.frontmatter), table, .markdown-embed),
+.markdown-embed :is(pre:not(.frontmatter), table) {
+  background-image: none;
+  box-shadow: 0 0 0 1px var(--vignette-block-line);
+}
+
+.markdown-rendered table {
+  border-spacing: 0;
+  border-collapse: separate;
+}
+
+.markdown-rendered :is(th, td),
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+  padding: 7px 16px;
+}
+
+.markdown-rendered table > tbody > tr:not(:last-child) > td {
+  border-bottom: 1px solid var(--vignette-block-line);
+}
+
+.markdown-rendered table > thead > tr > th:first-child {
+  border-start-start-radius: var(--radius-s);
+}
+
+.markdown-rendered table > thead > tr > th:last-child {
+  border-start-end-radius: var(--radius-s);
+}
+
+.inline-embed.markdown-embed > .markdown-embed-title {
+  padding: 8px 40px 8px 16px;
+  border-radius: var(--radius-s) var(--radius-s) 0 0;
+  background-color: var(--vignette-block-head);
+}
+
+/* Code inside a sentence is a mark in the text, not a slip. */
+:not(pre) > code,
+.cm-inline-code {
+  --code-background: var(--vignette-code);
+}
+
+/* Dataview draws a heavy line and larger text in its header. */
+.table-view-table.table-view-table > thead > tr > th {
+  border-bottom: 0;
+  font-size: inherit;
+}
+
+/* Search results and backlinks in the side panels: each excerpt is a small slip. */
+.search-result-file-matches {
+  --search-result-background: var(--vignette-block);
+  box-shadow: var(--vignette-block-shadow);
+}
+
 body:not(.is-mobile) .mod-root .metadata-container:not(.mod-error) {
-  --metadata-border-width: 1px;
-  --metadata-border-color: var(--vignette-line);
-  --metadata-border-radius: var(--radius-m);
+  --metadata-border-width: 0;
   --metadata-padding: 0;
   transform: none;
 }
@@ -420,12 +532,11 @@ body:not(.is-mobile) .mod-root .metadata-container:not(.mod-error) > .metadata-p
   display: block;
   margin: 0;
   padding: 8px 12px 8px 32px;
-  border-radius: 7px;
-  background-color: var(--vignette-alt);
+  border-radius: var(--radius-s);
+  background-color: var(--vignette-block-head);
 }
 
 body:not(.is-mobile) .mod-root .metadata-container:not(.mod-error, .is-collapsed) > .metadata-properties-heading {
-  border-bottom: 1px solid var(--vignette-line);
   border-end-start-radius: 0;
   border-end-end-radius: 0;
 }
@@ -440,14 +551,13 @@ body:not(.is-mobile) .mod-root .metadata-container:not(.mod-error, .is-collapsed
 }
 
 body:not(.is-mobile) .mod-root .embedded-backlinks {
+  --search-result-background: transparent;
   border-top: 0;
 }
 
 body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane {
   flex: none;
   overflow: hidden;
-  border: 1px solid var(--vignette-line);
-  border-radius: var(--radius-m);
 }
 
 body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self {
@@ -455,15 +565,12 @@ body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane > .tree-item
   margin: 0;
   padding: 8px 12px 8px 32px;
   border-radius: 0;
-  background-color: var(--vignette-alt);
+  background-color: var(--vignette-block-head);
 }
 
-body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self:not(.is-collapsed) {
-  border-bottom: 1px solid var(--vignette-line);
-}
-
-body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self ~ .tree-item-self {
-  border-top: 1px solid var(--vignette-line);
+body:not(.is-mobile) .mod-root .embedded-backlinks .search-result-file-matches {
+  --search-result-background: transparent;
+  box-shadow: none;
 }
 
 body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self > .collapse-icon {
@@ -947,7 +1054,7 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active {
 
 /* The Code Block Customizer plugin sets its own corners and a heavy active line. */
 body.codeblock-customizer:is(.theme-light, .theme-dark) {
-  --border-radius: var(--radius-m);
+  --border-radius: var(--radius-s);
 }
 
 body.codeblock-customizer .markdown-source-view {
@@ -955,7 +1062,7 @@ body.codeblock-customizer .markdown-source-view {
 }
 
 body.codeblock-customizer :is(.cm-inline-code, :not(pre) > code) {
-  --border-radius: var(--radius-s);
+  --codeblock-customizer-inline-code-background-color: var(--vignette-code);
 }
 
 /* Desktop layout: panels lie on the desk. Phones and tablets keep Obsidian's own layout. */
@@ -990,7 +1097,40 @@ body:not(.is-mobile) .app-container {
     var(--vignette-grain);
 }
 
-body.vignette-no-grain .app-container {
+/* At night the fibres are light, and they are in the pages too. A little lamplight falls from above. */
+.theme-dark:not(.is-mobile) .app-container {
+  background-image:
+    radial-gradient(120% 90% at 55% 0, rgba(255, 226, 184, 0.035), transparent 60%),
+    var(--vignette-fibre),
+    var(--vignette-fibre);
+  background-position: 0 0, 0 0, 160px 90px;
+  background-size: auto, 320px, 320px;
+}
+
+.theme-dark:not(.is-mobile) .workspace-leaf {
+  background-image: var(--vignette-fibre);
+  background-size: 320px;
+}
+
+.theme-dark:not(.is-mobile) .mod-root .workspace-leaf {
+  background-image: radial-gradient(130% 100% at 50% 0, rgba(255, 230, 192, 0.03), transparent 55%, rgba(0, 0, 0, 0.05)), var(--vignette-fibre);
+  background-size: auto, 320px;
+}
+
+.theme-dark:not(.is-mobile) .workspace-leaf-content > :is(.view-header, .view-content) {
+  background-color: transparent;
+}
+
+body:not(.is-mobile) .workspace-split .workspace-sidedock-vault-profile .workspace-drawer-vault-switcher .workspace-drawer-vault-switcher-icon {
+  color: var(--vignette-desk-text);
+}
+
+body.vignette-no-grain:is(.theme-light, .theme-dark) {
+  --vignette-fibre: none;
+  --vignette-block-fibre: none;
+}
+
+body.vignette-no-grain:not(.is-mobile) .app-container {
   background-image: none;
 }
 
