@@ -50,13 +50,15 @@ Amber is the default, because it is the paper's own colour, only deeper. The acc
 
 The accent has one job: it marks what you can follow and where you are.
 
-![A file name at rest, pointed at, and selected](docs/states.webp)
+![A name at rest, pointed at, next in a menu, and open](docs/states.webp)
 
-Pointing at something only darkens it. Selecting it adds a soft tint of the accent, without an outline. This is the same in settings, menus and the command palette, so you learn it once.
+Pointing at something only darkens it. While you choose from a menu or the command palette, a soft tint of the accent shows what Enter will pick. It passes, so it stays light.
+
+What is open stays, so it gets the stronger look described next. That goes for the open note, its tab and the open page in settings. One look means one thing, so you learn it once.
 
 ### The open note
 
-The note you have open is the one thing you look for all day, so it gets a look of its own. The file list and the tabs always match, because it is one note.
+The note you have open is the one thing you look for all day, so it gets a look of its own. The file list and the tabs always match, because it is one note. The list of pages in settings follows the same look.
 
 ![The same note in two looks. On the left a brush stroke behind its name in the file list and a brush line under its name in the tabs. On the right a sheet with a lifted corner, and tabs like a pile of paper. Light above, dark below](docs/pairs.webp)
 

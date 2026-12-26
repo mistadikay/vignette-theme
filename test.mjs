@@ -88,7 +88,7 @@ test('every picture is offered, and exactly one shows for each choice', () => {
     assert.ok(settings.includes(`value: ${value}\n`), `${value} is not offered`);
   }
   // Selectors are a list of classes with :not() and one :is(): enough to work out which picture a body gets.
-  const rules = [...css.matchAll(/^(\.theme-\S.*?) \.mod-root .*::before \{\n  background-image: url\("data:image\/webp;base64,([\w+/=]+)"/gm)].map((m) => [m[1], m[2]]);
+  const rules = [...css.matchAll(/^(\.theme-\S.*?) \.mod-root .*::before \{\n  background-image: url\("data:image\/avif;base64,([\w+/=]+)"/gm)].map((m) => [m[1], m[2]]);
   assert.equal(rules.length, 24);
   assert.equal(new Set(rules.map(([, data]) => data)).size, 24);
   const matches = (selector, classes) => {
@@ -99,7 +99,7 @@ test('every picture is offered, and exactly one shows for each choice', () => {
     return needed.every((c) => classes.includes(c.slice(1))) && !without.some((c) => classes.includes(c.slice(1)));
   };
   const shown = (...classes) => rules.filter(([selector]) => matches(selector, classes)).map(([, data]) => data);
-  const file = (name) => readFileSync(new URL(`src/art/${name}.webp`, import.meta.url), 'base64');
+  const file = (name) => readFileSync(new URL(`src/art/${name}.avif`, import.meta.url), 'base64');
   for (const theme of ['light', 'dark']) {
     assert.deepEqual(shown(`theme-${theme}`), [file(`paper-stockholm-${theme}`)], 'without Style Settings');
     for (const [style, [setting, scenes]] of Object.entries(styles)) {
@@ -144,7 +144,7 @@ test('tooltips and messages do not keep the white text Obsidian gives them', () 
 });
 
 test('buttons and fields look different, and all buttons are drawn the same way', () => {
-  const shared = css.match(/\nbutton \{([^}]*)\}/)?.[1] ?? '';
+  const shared = css.match(/\nbutton,\n\.stepper \{([^}]*)\}/)?.[1] ?? '';
   assert.match(shared, /--interactive-normal: color-mix\(in srgb, var\(--vignette-stamp\)/);
   assert.match(shared, /--input-shadow: inset [^;]*var\(--vignette-stamp\)/);
   assert.match(css, /--dropdown-background: var\(--vignette-page\)/);
@@ -202,6 +202,12 @@ test('the outline of a field is easy to see', () => {
 test('works offline: no remote files', () => {
   assert.deepEqual(css.match(/url\(\s*["']?(?!["']?data:)[^)]{0,60}/g) ?? [], []);
   assert.doesNotMatch(css, /@import/);
+});
+
+// Obsidian's directory passes a release of 5.17 MB with a warning and fails one of 5.46 MB, so the limit is most likely 5 MiB.
+test('the theme is well below the size where the directory fails it', () => {
+  const size = readFileSync(new URL('theme.css', import.meta.url)).length;
+  assert.ok(size < 4_500_000, `theme.css is ${size} bytes`);
 });
 
 test('no !important', () => {

@@ -41,7 +41,7 @@ const accent = (name, theme) => `.theme-${theme}.vignette-accent-${name} {
 
 // Seamless paper textures, 320px wide. The dark pages and the desk under them use their variant's own. In light mode only
 // the slips have one, and the desk has the grain.
-const png = (name) => `url("data:image/png;base64,${read(`src/paper/${name}.png`, 'base64')}")`;
+const texture = (file) => `url("data:image/webp;base64,${read(`src/${file}.webp`, 'base64')}")`;
 
 const palette = (name, theme) => {
   const c = palettes[name][theme];
@@ -71,13 +71,13 @@ const palette = (name, theme) => {
   --vignette-italic: ${c.italic};
   --vignette-wash: color-mix(in srgb, ${c.desk} ${wash}, transparent);
   --vignette-shadow: ${name === 'stack' ? pile : soft};
-  --vignette-fibre: ${light ? 'none' : png(name)};
+  --vignette-fibre: ${light ? 'none' : texture(`paper/${name}`)};
   --vignette-font-variant: ${palettes[name].font};
 ${Object.entries(c.hues).map(([hue, hex]) => `  --color-${hue}: ${hex};\n  --color-${hue}-rgb: ${rgb(hex)};`).join('\n')}
 }`;
 };
 
-// Pictures for the empty new tab, in src/art/<style>-<scene>-<theme>.webp. Each scene belongs to a variant.
+// Pictures for the empty new tab, in src/art/<style>-<scene>-<theme>.avif. Each scene belongs to a variant.
 // Cut paper has scenes and a setting of its own, the other two styles share theirs.
 const shared = { setting: 'scene', scenes: { meadow: 'stack', fells: 'sand', archipelago: 'linen', birches: 'kraft' } };
 const styles = {
@@ -99,7 +99,7 @@ const art = (style, scene, theme) => {
     : `.vignette-${theme}-${variant}`;
   const isScene = `:is(.vignette-${setting}-${scene}, ${not(Object.keys(scenes).map((s) => `vignette-${setting}-${s}`))}${isVariant})`;
   return `.theme-${theme}:not(.is-mobile)${isStyle}${isScene} .mod-root .workspace-leaf-content[data-type="empty"] .empty-state::before {
-  background-image: url("data:image/webp;base64,${read(`src/art/${style}-${scene}-${theme}.webp`, 'base64')}");
+  background-image: url("data:image/avif;base64,${read(`src/art/${style}-${scene}-${theme}.avif`, 'base64')}");
 }`;
 };
 
@@ -128,8 +128,8 @@ const brush = '<filter id="f" x="-2%" y="-30%" width="104%" height="160%"><feTur
   + '<g filter="url(#f)"><path d="M3 2.4C30 1.4 80 2 128 2.4C160 2.7 182 3.4 197 4.4C182 6.2 160 6.8 130 7.2C84 7.9 32 8.4 4 7.6C1.6 6 1.6 3.6 3 2.4Z" fill-opacity=".78"/><path d="M3 2.6C1.6 4 1.7 6 4 7.5C40 8.3 90 7.8 134 7.1" fill="none" stroke="#000" stroke-opacity=".5" stroke-width=".8"/></g>';
 
 const assets = `body {
-  --vignette-block-fibre: ${png('light')};
-  --vignette-grain: url("data:image/png;base64,${read('src/grain.png', 'base64')}");
+  --vignette-block-fibre: ${texture('paper/light')};
+  --vignette-grain: ${texture('grain')};
   --vignette-icon-folder: ${icon('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>')};
   --vignette-icon-file: ${icon('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>')};
   --vignette-brush: ${picture('0 0 200 10', brush, ' width="200" height="10" preserveAspectRatio="none"')};
