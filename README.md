@@ -42,9 +42,9 @@ Properties, callouts, tables, code and backlinks are slips of slightly lighter p
 
 ## Buttons and fields
 
-![A text box and a dropdown beside two raised buttons, and the same button pointed at and pressed, in light and in dark](docs/controls.webp)
+![A text box and a dropdown beside two buttons, and the same button pointed at, pressed and let go, in light and in dark](docs/controls.webp)
 
-A button is a small piece of paper that sinks when you press it. A field is cut into the page. The main button takes your accent colour.
+A button is an ink stamp: an outline and words in ink, and the main one is solid ink. It lies flat on the page, but it answers. Point at it and more ink comes, press it and the stamp goes down, let go and a little ink runs out around it and dries. A field is cut into the page. All of it takes your accent colour.
 
 ## Print and pen
 

@@ -119,13 +119,21 @@ There are three corner sizes. Paper that lies on the page is cut almost square, 
 
 ## Buttons and fields
 
-![A text box and a dropdown beside two raised buttons, and the same button pointed at and pressed, in light and in dark](docs/controls.webp)
+![A text box and a dropdown beside two buttons, and the same button pointed at, pressed and let go, in light and in dark](docs/controls.webp)
 
-A button is a small piece of paper lying on the page, so it has a shadow. Point at it and it rises a little. Press it and it sinks at once, because [a button should show that it heard you](https://www.nngroup.com/articles/button-states-communicate-interaction/). It moves by one pixel, and not at all if you asked your computer for less motion.
+A button is an ink stamp. It is printed on the page, so it has no shadow and no paper of its own: only an outline and words in the accent. That keeps it apart from the things that are paper, such as an open tab, and from the fields.
 
-The main button takes the accent, softened so that dark text is easy to read on it. Deleting is red. All others are plain paper.
+The main button is a stamp in solid ink, softened so that dark text is easy to read on it. Deleting is red.
 
-A field is the opposite: cut into the page, with an outline around the place to fill in. The outline has [a contrast of at least 3 to 1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast) with its paper, so it is easy to find. Fields and buttons have the same height, so a row of them stands on one line.
+A flat button still has to feel like something you can press, and [it should show that it heard you](https://www.nngroup.com/articles/button-states-communicate-interaction/). Here the ink does that:
+
+- **Point at it** and more ink comes. The outline and the fill get stronger.
+- **Press it** and the stamp goes down in a twentieth of a second. Anything [faster than a tenth](https://www.nngroup.com/articles/powers-of-10-time-scales-in-ux/) feels like your own hand did it.
+- **Let go** and it springs back, while a ring of ink runs out around it and dries. This part is slower, about half a second, because nobody is waiting for it.
+
+Switches and tick boxes go down the same way, and the knob of a slider gets a ring of ink. If you asked your computer for less motion, buttons and tick boxes stay where they are.
+
+A field is cut into the page, with a shadow inside its edge and an outline around the place to fill in. The outline has [a contrast of at least 3 to 1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast) with its paper, so it is easy to find. Fields and buttons have the same height and the same corners, so a row of them stands on one line.
 
 ## One layout
 
@@ -178,6 +186,7 @@ A panel with nothing in it can look broken. A leaf or a feather says that it is 
 - W3C, [Understanding WCAG 2.2: Visual Presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation). Line spacing that more people can read.
 - Chrome for Developers, [CSS text-wrap: balance](https://developer.chrome.com/docs/css-ui/css-text-wrap-balance). Even lines in headings.
 - Kelley Gordon, Nielsen Norman Group, [Button States](https://www.nngroup.com/articles/button-states-communicate-interaction/). What a button should show when you point at it and press it.
+- Jakob Nielsen, Nielsen Norman Group, [Powers of 10: Time Scales in User Experience](https://www.nngroup.com/articles/powers-of-10-time-scales-in-ux/). Why a press is answered within a tenth of a second.
 - W3C, [Understanding WCAG 2.2: Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast). Fields that more people can find.
 - Aurora Harley, Nielsen Norman Group, [Proximity Principle in Visual Design](https://www.nngroup.com/articles/gestalt-proximity/). Why space ties a heading to its text.
 - Adobe, [Introducing Source Serif](https://blog.typekit.com/2014/05/20/source-serif-pro/). How it was matched to Source Sans.

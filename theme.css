@@ -674,7 +674,7 @@ body.is-mobile:is(.theme-light, .theme-dark) {
   --dropdown-background: var(--vignette-page);
   --dropdown-background-hover: var(--vignette-page);
   --input-shadow: inset 0 0 0 1px var(--vignette-field-line), var(--vignette-cut);
-  --input-shadow-hover: inset 0 0 0 1px var(--color-base-50), var(--vignette-cut);
+  --input-shadow-hover: inset 0 0 0 1px var(--vignette-field-line-hover), var(--vignette-cut);
   --text-highlight-bg: var(--vignette-mark);
   --text-selection: color-mix(in srgb, var(--vignette-accent-line) 45%, transparent);
   --highlight-mix-blend-mode: normal;
@@ -1241,69 +1241,69 @@ body:not(.is-mobile) .mod-root .embedded-backlinks > .nav-header > .nav-buttons-
   top: calc(21.8px - 23.33%);
 }
 
-/* Buttons and fields. A button is a raised piece of paper, cut from the same stock as the slips in a note, and it sinks
-   when you press it. A field (text box, dropdown) is cut into the page, with an outline: something to fill in.
-   The main button is amber, or the accent you picked, with dark text in light and dark mode.
+/* Buttons and fields. A button is an ink stamp on the page: an outline and words in ink, and the main one is solid ink.
+   It lies flat, so its life is in the ink. Point at it and more ink comes, press and the stamp goes down,
+   let go and a little ink runs out around it and dries.
+   A field (text box, dropdown) is cut into the page, with an outline: something to fill in.
    The values are set on the button itself, so plugins that style their own buttons still can. */
 .theme-light {
   /* The outline of a field has a contrast of 3 to 1 with its paper, in every variant. */
   --vignette-field-line: color-mix(in srgb, var(--vignette-line) 62%, var(--vignette-ink));
-  --vignette-button: var(--vignette-block);
-  --vignette-button-hover: #FFF;
-  --vignette-button-pressed: color-mix(in oklab, var(--vignette-page) 60%, var(--vignette-alt));
   --vignette-main: color-mix(in oklab, var(--vignette-accent-line) 74%, var(--vignette-accent-fill));
-  --vignette-main-hover: color-mix(in oklab, var(--vignette-main) 88%, #FFF);
-  --vignette-main-pressed: color-mix(in oklab, var(--vignette-main) 90%, var(--vignette-accent));
+  --vignette-main-hover: color-mix(in oklab, var(--vignette-main) 94%, var(--vignette-accent));
+  --vignette-main-pressed: color-mix(in oklab, var(--vignette-main) 86%, var(--vignette-accent));
   --vignette-main-text: var(--vignette-ink);
   --vignette-danger: var(--color-red);
-  --vignette-lift: 0 0 0 0.5px rgba(70, 45, 10, 0.3), 0 1px 1px rgba(70, 45, 10, 0.22), 0 3px 6px -2px rgba(70, 45, 10, 0.22);
-  --vignette-lift-hover: 0 0 0 0.5px rgba(70, 45, 10, 0.34), 0 1px 1px rgba(70, 45, 10, 0.22), 0 5px 9px -2px rgba(70, 45, 10, 0.28);
-  --vignette-lift-pressed: 0 0 0 0.5px rgba(70, 45, 10, 0.34), inset 0 1px 2px rgba(70, 45, 10, 0.18);
-  --vignette-cut: inset 0 1px 2px rgba(70, 45, 10, 0.14);
+  --vignette-stamp-hue: 100%;
+  --vignette-cut: inset 0 1px 3px rgba(70, 45, 10, 0.26);
 }
 
 .theme-dark {
   --vignette-field-line: color-mix(in srgb, var(--vignette-line) 70%, var(--vignette-ink));
-  --vignette-button: color-mix(in oklab, var(--vignette-page) 82%, var(--vignette-ink));
-  --vignette-button-hover: color-mix(in oklab, var(--vignette-page) 77%, var(--vignette-ink));
-  --vignette-button-pressed: color-mix(in oklab, var(--vignette-page) 88%, var(--vignette-ink));
   --vignette-main: var(--vignette-accent);
   --vignette-main-hover: color-mix(in oklab, var(--vignette-main) 90%, #FFF);
   --vignette-main-pressed: color-mix(in oklab, var(--vignette-main) 86%, var(--vignette-desk));
   --vignette-main-text: #191714;
   --vignette-danger: #B3513E;
-  --vignette-lift: inset 0 1px 0 rgba(255, 238, 212, 0.1), 0 0 0 0.5px rgba(0, 0, 0, 0.5), 0 1px 1px rgba(0, 0, 0, 0.4), 0 3px 6px -2px rgba(0, 0, 0, 0.4);
-  --vignette-lift-hover: inset 0 1px 0 rgba(255, 238, 212, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.5), 0 1px 1px rgba(0, 0, 0, 0.4), 0 5px 9px -2px rgba(0, 0, 0, 0.5);
-  --vignette-lift-pressed: 0 0 0 0.5px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(0, 0, 0, 0.35);
-  --vignette-cut: inset 0 1px 2px rgba(0, 0, 0, 0.22);
+  /* On the lighter dark cards the accent alone is too dim for words. */
+  --vignette-stamp-hue: 84%;
+  --vignette-cut: inset 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
-/* A phone keeps Obsidian's flat layout, where a button without a shadow needs a tone of its own. */
-/* Obsidian animates the knob of a switch and a slider like glass on a Mac. Here it is a solid piece of paper. */
+/* Obsidian animates the knob of a switch and a slider like glass on a Mac. Here it is a solid piece of paper:
+   it goes down when you press it, and a slider's knob gets a ring of ink. */
 body:not(.is-mobile) {
   --input-height: 32px;
   --toggle-thumb-color: #FFFCF6;
   --toggle-thumb-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --toggle-thumb-shadow-active: var(--toggle-thumb-shadow);
+  --toggle-thumb-shadow-active: 0 0 1px rgba(0, 0, 0, 0.3);
   --toggle-thumb-opacity-active: 1;
-  --toggle-thumb-scale-active: 1;
+  --toggle-thumb-scale-active: 0.86;
   --slider-thumb-background: #FFFCF6;
-  --slider-thumb-shadow: 0 0 0 0.5px rgba(40, 25, 5, 0.3), 0 1px 3px rgba(40, 25, 5, 0.3);
-  --slider-thumb-shadow-active: var(--slider-thumb-shadow);
+  --slider-thumb-shadow: 0 0 0 0.5px rgba(40, 25, 5, 0.3), 0 1px 3px rgba(40, 25, 5, 0.3), 0 0 0 0 transparent;
+  --slider-thumb-shadow-hover: 0 0 0 0.5px rgba(40, 25, 5, 0.3), 0 1px 3px rgba(40, 25, 5, 0.3), 0 0 0 4px color-mix(in srgb, var(--vignette-accent) 18%, transparent);
+  --slider-thumb-shadow-active: 0 0 0 0.5px rgba(40, 25, 5, 0.3), 0 1px 3px rgba(40, 25, 5, 0.3), 0 0 0 7px color-mix(in srgb, var(--vignette-accent) 26%, transparent);
   --slider-thumb-opacity-active: 1;
-  --slider-thumb-scale-active: 1.1;
+  --slider-thumb-scale-active: 1.05;
 }
 
 button {
-  --interactive-normal: var(--vignette-button);
-  --interactive-hover: var(--vignette-button-hover);
-  --input-shadow: var(--vignette-lift);
-  --input-shadow-hover: var(--vignette-lift-hover);
+  --vignette-stamp: color-mix(in srgb, var(--vignette-accent) var(--vignette-stamp-hue), var(--vignette-ink));
+  --text-color: var(--vignette-stamp);
+  --interactive-normal: color-mix(in srgb, var(--vignette-stamp) 5%, transparent);
+  --interactive-hover: color-mix(in srgb, var(--vignette-stamp) 14%, transparent);
+  --input-shadow: inset 0 0 0 1.25px color-mix(in srgb, var(--vignette-stamp) 60%, transparent), 0 0 0 6px transparent;
+  --input-shadow-hover: inset 0 0 0 1.5px var(--vignette-stamp), 0 0 0 6px transparent;
 }
 
 button:not(.clickable-icon) {
   --input-font-weight: 600;
-  transition: background-color 0.14s ease-out, box-shadow 0.14s ease-out, translate 0.14s ease-out;
+  transition: background-color 0.3s ease-out, color 0.2s ease-out, box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1), scale 0.35s cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+
+button:not(.clickable-icon):hover {
+  --text-color: color-mix(in srgb, var(--vignette-stamp) 65%, var(--vignette-ink));
+  transition-duration: 0.12s, 0.12s, 0.55s, 0.35s;
 }
 
 body:not(.is-mobile) button:not(.clickable-icon) {
@@ -1311,13 +1311,17 @@ body:not(.is-mobile) button:not(.clickable-icon) {
 }
 
 button:active {
-  --interactive-hover: var(--vignette-button-pressed);
-  --input-shadow-hover: var(--vignette-lift-pressed);
+  --interactive-hover: color-mix(in srgb, var(--vignette-stamp) 22%, transparent);
+  --input-shadow-hover: inset 0 0 0 1.5px var(--vignette-stamp), 0 0 0 1px color-mix(in srgb, var(--vignette-stamp) 50%, transparent);
+}
+
+button:not(.clickable-icon):active {
+  --text-color: color-mix(in srgb, var(--vignette-stamp) 20%, var(--vignette-ink));
 }
 
 button:not(.clickable-icon, .stepper-button, :disabled, [aria-disabled="true"]):active {
-  transition-duration: 0.04s;
-  translate: 0 1px;
+  scale: 0.96;
+  transition-duration: 0.05s;
 }
 
 button.mod-cta {
@@ -1331,17 +1335,35 @@ button.mod-cta:active {
 }
 
 button:is(.mod-warning, .mod-destructive.mod-cta) {
+  --vignette-stamp: var(--vignette-danger);
   --background-modifier-error: var(--vignette-danger);
-  --background-modifier-error-hover: color-mix(in oklab, var(--vignette-danger) 92%, #FFF);
+  --background-modifier-error-hover: color-mix(in oklab, var(--vignette-danger) 92%, #000);
   --text-on-accent: #FFF8EF;
+  --text-color: #FFF8EF;
 }
 
 button:is(.mod-warning, .mod-destructive.mod-cta):active {
-  --background-modifier-error-hover: color-mix(in oklab, var(--vignette-danger) 88%, var(--vignette-desk));
+  --background-modifier-error-hover: color-mix(in oklab, var(--vignette-danger) 82%, #000);
+}
+
+button:is(.mod-cta, .mod-warning) {
+  --input-shadow: inset 0 0 0 1.5px transparent, 0 0 0 6px transparent;
+}
+
+button.mod-cta:not(.mod-destructive):is(:hover, :active) {
+  --text-color: var(--vignette-main-text);
+}
+
+button:is(.mod-warning, .mod-destructive.mod-cta):is(:hover, :active) {
+  --text-color: #FFF8EF;
+}
+
+button.mod-destructive {
+  --text-color: var(--vignette-stamp);
 }
 
 button.mod-destructive:not(.mod-cta) {
-  --text-color: color-mix(in oklab, var(--text-error) 75%, var(--vignette-ink));
+  --vignette-stamp: color-mix(in oklab, var(--text-error) 75%, var(--vignette-ink));
   background-color: var(--interactive-normal);
 }
 
@@ -1350,11 +1372,10 @@ button.mod-destructive:not(.mod-cta):hover {
 }
 
 button:is(:disabled, [aria-disabled="true"]) {
-  --interactive-hover: var(--vignette-button);
+  --interactive-hover: var(--interactive-normal);
   --interactive-accent-hover: var(--vignette-main);
   --background-modifier-error-hover: var(--background-modifier-error);
-  --input-shadow: 0 0 0 0.5px var(--vignette-line);
-  --input-shadow-hover: 0 0 0 0.5px var(--vignette-line);
+  --input-shadow-hover: var(--input-shadow);
 }
 
 :is(button, input, textarea):disabled,
@@ -1367,30 +1388,52 @@ body:not(.is-mobile) .setting-item-control > textarea:not(:focus, :active) {
   box-shadow: var(--vignette-cut);
 }
 
+/* A tick box goes down when you press it, also in a note. */
+input:is([type="checkbox"], [type="radio"]) {
+  transition: box-shadow 0.15s ease-in-out, background-color 0.15s ease-out, scale 0.35s cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+
+input:is([type="checkbox"], [type="radio"]):not(:checked):hover {
+  background-color: color-mix(in srgb, var(--vignette-accent) 14%, transparent);
+}
+
+input:is([type="checkbox"], [type="radio"]):active {
+  scale: 0.84;
+  transition-duration: 0.05s;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  button:not(.clickable-icon) {
+  button:not(.clickable-icon),
+  button:not(.clickable-icon):hover,
+  input:is([type="checkbox"], [type="radio"]) {
     transition: none;
   }
 
-  button:not(.clickable-icon, .stepper-button, :disabled, [aria-disabled="true"]):active {
-    translate: none;
+  button:not(.clickable-icon, .stepper-button, :disabled, [aria-disabled="true"]):active,
+  input:is([type="checkbox"], [type="radio"]):active {
+    scale: none;
   }
 }
 
-button:not(.clickable-icon):focus-visible {
+button:not(.clickable-icon):focus-visible,
+.checkbox-container:focus-visible {
   outline: 2px solid var(--vignette-accent);
   outline-offset: 2px;
-  box-shadow: none;
+}
+
+button:not(.clickable-icon):focus-visible {
+  box-shadow: var(--input-shadow);
 }
 
 body:not(.is-mobile) :is(input, textarea) {
   --background-modifier-border: var(--vignette-field-line);
-  --background-modifier-border-hover: var(--color-base-50);
+  --background-modifier-border-hover: var(--vignette-field-line-hover);
   --background-modifier-border-focus: var(--vignette-focus);
 }
 
 body:not(.is-mobile) {
   --vignette-focus: color-mix(in srgb, var(--vignette-accent) 40%, transparent);
+  --vignette-field-line-hover: color-mix(in srgb, var(--vignette-line) 25%, var(--vignette-ink));
 }
 
 textarea:is(:focus, :active),

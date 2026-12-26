@@ -2,8 +2,9 @@
 
 ## 0.11.0
 
-- Buttons are small raised pieces of paper. They rise a little when you point at them and sink when you press them. The main one is softened amber, or the accent you picked, with dark text.
-- Fields are cut into the page, with a clearer outline, and have the same height as buttons. Switches and sliders have a solid paper knob.
+- Buttons are ink stamps: an outline and words in the accent colour, and the main one in solid ink. They answer when you use them. More ink comes when you point at one, it goes down when you press, and a ring of ink runs out and dries when you let go.
+- Fields are cut into the page, with a clearer outline, and have the same height and corners as buttons.
+- Switches, tick boxes and sliders answer in the same way. If you asked your computer for less motion, buttons and tick boxes do not move.
 - The layout is the same in every variant: one page width of 650 px, the same heading weight and the same list indent. If you set your own line width, it stays.
 - Buttons on phones have the same look.
 - The settings page of the Code Block Customizer plugin no longer has a double outline around its search box.

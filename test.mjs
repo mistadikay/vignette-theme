@@ -145,10 +145,9 @@ test('tooltips and messages do not keep the white text Obsidian gives them', () 
 
 test('buttons and fields look different, and all buttons are drawn the same way', () => {
   const shared = css.match(/\nbutton \{([^}]*)\}/)?.[1] ?? '';
-  assert.match(shared, /--interactive-normal: var\(--vignette-button\)/);
-  assert.match(shared, /--input-shadow: var\(--vignette-lift\)/);
+  assert.match(shared, /--interactive-normal: color-mix\(in srgb, var\(--vignette-stamp\)/);
+  assert.match(shared, /--input-shadow: inset [^;]*var\(--vignette-stamp\)/);
   assert.match(css, /--dropdown-background: var\(--vignette-page\)/);
-  for (const theme of ['light', 'dark']) assert.match(css, new RegExp(`\\.theme-${theme} \\{[^}]*--vignette-button: `));
 });
 
 test('the layout is the same in every variant', () => {
@@ -164,10 +163,28 @@ test('the words on the main button and on Delete are readable, with every accent
     const all = { amber: c, ...Object.fromEntries(Object.entries(accents).map(([name, themes]) => [name, Object.fromEntries(Object.entries(themes[theme]).map(([k, v]) => [k, channels(v)]))])) };
     return Object.entries(all).flatMap(([name, a]) => {
       const main = theme === 'light' ? mix(a.accentLine, a.accentFill, 0.74) : a.accent;
-      const pressed = theme === 'light' ? mix(main, a.accent, 0.9) : mix(main, c.desk, 0.86);
+      const pressed = theme === 'light' ? mix(main, a.accent, 0.86) : mix(main, c.desk, 0.86);
       const text = theme === 'light' ? c.ink : channels('#191714');
       return [['main', main], ['pressed', pressed]].map(([state, fill]) => [`${variant} ${theme} ${name} ${state}`, contrast(text, fill)]);
     }).concat([[`${variant} ${theme} delete`, contrast(channels('#FFF8EF'), channels(theme === 'light' ? p.light.hues.red : '#B3513E'))]]);
+  })).filter(([, ratio]) => ratio < 4.5);
+  assert.deepEqual(low, []);
+});
+
+test('the words on a stamp button are readable, with every accent, in red, and when pressed', () => {
+  // [state, ink in the fill, stamp colour in the words]
+  const states = [['rest', 0.05, 1], ['hover', 0.14, 0.65], ['pressed', 0.22, 0.2]];
+  for (const [state, fill, words] of states) {
+    assert.ok(css.includes(`color-mix(in srgb, var(--vignette-stamp) ${Math.round(fill * 100)}%, transparent)`), state);
+    if (words < 1) assert.ok(css.includes(`--text-color: color-mix(in srgb, var(--vignette-stamp) ${Math.round(words * 100)}%, var(--vignette-ink))`), state);
+  }
+  const over = (a, b, share) => a.map((v, i) => v * share + b[i] * (1 - share));
+  const low = Object.entries(palettes).flatMap(([variant, p]) => ['light', 'dark'].flatMap((theme) => {
+    const c = Object.fromEntries(['ink', 'sheet', 'side', 'alt', 'accent'].map((k) => [k, channels(p[theme][k])]));
+    const hue = css.match(new RegExp(`\\.theme-${theme} \\{[^}]*--vignette-stamp-hue: (\\d+)%`))[1] / 100;
+    const stamps = { red: mix(channels(p[theme].hues.red), c.ink, 0.75), amber: over(c.accent, c.ink, hue), ...Object.fromEntries(Object.entries(accents).map(([name, themes]) => [name, over(channels(themes[theme].accent), c.ink, hue)])) };
+    return Object.entries(stamps).flatMap(([name, stamp]) => ['sheet', 'side', 'alt'].flatMap((paper) => states.map(([state, fill, words]) =>
+      [`${variant} ${theme} ${name} on ${paper} ${state}`, contrast(over(stamp, c.ink, words), over(stamp, c[paper], fill))])));
   })).filter(([, ratio]) => ratio < 4.5);
   assert.deepEqual(low, []);
 });
