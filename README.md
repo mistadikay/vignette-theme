@@ -52,6 +52,12 @@ A button is an ink stamp: an outline and words in ink, and the main one is solid
 
 A quote is set like an excerpt in a book, a divider is a sprig between two strokes, and a finished task gets a pen tick that runs past the box. Highlights have the soft, slanted ends of a marker. You can turn off the marks and the marker ends.
 
+## Emojis to go with it
+
+![A note with emojis in its name, headings, tasks and a callout, and in the file list, in light and in dark](docs/emojis.webp)
+
+We recommend [Krumelur](https://community.obsidian.md/plugins/krumelur), our own emoji set for Obsidian. Each emoji is an ink line with a soft wash of colour. The line takes the colour of the text, so it fits every paper, light and dark. Krumelur is a separate plugin: search for it under **Settings → Community plugins**. Vignette works just as well without it. Emojis it does not have yet look the way they do on your device.
+
 ## Small things
 
 - **Empty panels** show a small leaf or a feather.
