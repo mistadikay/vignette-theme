@@ -1629,6 +1629,25 @@ input:is([type="text"], [type="search"], [type="email"], [type="password"], [typ
   box-shadow: 0 0 0 1px var(--vignette-line), 0 2px 8px var(--background-modifier-box-shadow);
 }
 
+/* Messages start 10 px below the tabs or the title bar, the same gap as to the edge of the window.
+   Obsidian counts from the top of the window, so there they lie half on the bar. */
+body:not(.is-mobile, .starter) .notice-container {
+  top: var(--header-height);
+}
+
+body.is-frameless:not(.is-mobile, .starter, .is-hidden-frameless, .is-fullscreen) .notice-container {
+  top: calc(var(--titlebar-height) + var(--header-height));
+}
+
+/* Settings in a window of their own have no tabs. */
+body.is-popout-modal:not(.is-mobile, .starter) .notice-container {
+  top: 0;
+}
+
+body.is-popout-modal.is-frameless:not(.is-mobile, .starter, .is-fullscreen) .notice-container {
+  top: var(--titlebar-height);
+}
+
 .theme-light .notice progress[value]::-webkit-progress-bar {
   background-color: var(--vignette-alt);
   box-shadow: inset 0 0 0 1px var(--vignette-line);

@@ -9,6 +9,7 @@
 - The theme is 30% smaller, 3.9 MB instead of 5.5 MB, with the same pictures.
 - The layout is the same in every variant: one page width of 650 px, the same heading weight and the same list indent. If you set your own line width, it stays.
 - Buttons on phones have the same look.
+- Messages in the corner of a window no longer touch the title bar or cover the tabs. They have the same gap above as beside them.
 - The settings page of the Code Block Customizer plugin no longer has a double outline around its search box.
 
 ## 0.10.0
