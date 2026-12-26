@@ -56,7 +56,7 @@ A quote is set like an excerpt in a book, a divider is a sprig between two strok
 
 ![A note with emojis in its name, headings, tasks and a callout, and in the file list, in light and in dark](docs/emojis.webp)
 
-We recommend [Krumelur](https://github.com/mistadikay/krumelur), our own emoji set for Obsidian. Each emoji is an ink line with a soft wash of colour. The line takes the colour of the text, so it fits every paper, light and dark. Krumelur is a separate plugin, and Vignette works just as well without it. Emojis it does not have yet look the way they do on your device.
+We recommend [Krumelur](https://community.obsidian.md/plugins/krumelur), our own emoji set for Obsidian. Each emoji is an ink line with a soft wash of colour. The line takes the colour of the text, so it fits every paper, light and dark. Krumelur is a separate plugin: search for it under *Settings → Community plugins*. Vignette works just as well without it. Emojis it does not have yet look the way they do on your device.
 
 ## Small things
 
