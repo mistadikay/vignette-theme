@@ -51,7 +51,7 @@ Quotes are set as in a book, and a divider is a small sprig. A finished task get
 
 ![A note with emojis in its name, headings, tasks and a callout, and in the file list, in light and in dark](docs/emojis.webp)
 
-[Krumelur](https://github.com/mistadikay/krumelur) is our own emoji set for Obsidian: an ink line and a soft wash of colour. The line follows your text, so it suits every paper. It is a separate plugin, and Vignette is just as happy without it.
+[Krumelur](https://community.obsidian.md/plugins/krumelur) is our own emoji set for Obsidian: an ink line and a soft wash of colour. The line follows your text, so it suits every paper. It is a separate plugin, which you find under **Settings → Community plugins**, and Vignette is just as happy without it.
 
 ## Small things
 
