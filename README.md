@@ -23,12 +23,26 @@ Every variant has a light and a dark side, and you choose the two separately.
 
 There are three styles of picture, each with four scenes, by day for light mode and by night for dark mode. The picture never sits behind your notes. It steps aside when the pane is small, and you can turn it off.
 
+## The note you have open
+
+![The same note in two looks. On the left a brush stroke behind its name in the file list and a brushed title in the tabs. On the right a sheet with a lifted corner, and tabs like a pile of paper. Light above, dark below](docs/pairs.webp)
+
+The note you are in should be easy to find, in the file list and in the tabs. In Vignette the two always match.
+
+- **Watercolor wash** puts a brush stroke behind the name in the list. The tabs lose their shape, and the open one is set like a heading over a line of the same brush.
+- **Lifted corner** makes the row a sheet of paper with one end raised. The tabs become a pile of sheets behind the page, with the open one on top.
+
+The default is quieter: a slip of paper in both places. There is also a pen line and an outline.
+
+## Print and pen
+
+![A quote, a divider and three tasks, in light and in dark](docs/details.webp)
+
+A quote is set like an excerpt in a book, a divider is a sprig between two strokes, and a finished task gets a pen tick that runs past the box. Highlights have the soft, slanted ends of a marker. You can turn off the marks and the marker ends.
+
 ## Small things
 
-- **The open note** looks like a slip of paper in the file list and in its tab. You can have a pen line or a birch leaf instead.
-- **Highlights** have the soft, slanted ends of a marker pen.
-- **Quotes, dividers and finished tasks** look like print and pen: an excerpt from a book, a sprig between two strokes, a tick.
-- **Empty panels** show a birch leaf or a feather.
+- **Empty panels** show a small leaf or a feather.
 - **Six accent colours:** Amber, Clay, Moss, Blue, Plum and Graphite.
 - **Folder colours** are quiet, and shared with callouts and canvas.
 - **Focus mode** dims everything but the note. You can give it a hotkey.
@@ -41,7 +55,7 @@ In Obsidian, open **Settings → Appearance → Themes → Manage** and search f
 
 If it is not listed there yet, download `manifest.json` and `theme.css` from the [latest release](https://github.com/mistadikay/vignette-theme/releases/latest). Put both in `.obsidian/themes/Vignette/` in your vault, then pick Vignette in the same place.
 
-To choose a variant, accent or picture, also install the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin and open **Settings → Style Settings → Vignette**. Without it you get Stack in amber.
+To choose a variant, accent, picture or look for the open note, also install the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin and open **Settings → Style Settings → Vignette**. Without it you get Stack in amber.
 
 On phones and tablets Vignette changes colours and fonts, and leaves the layout alone.
 

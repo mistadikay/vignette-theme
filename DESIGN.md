@@ -38,9 +38,21 @@ The accent has one job: it marks what you can follow and where you are.
 
 Pointing at something only darkens it. Selecting it adds a soft tint of the accent, without an outline. This is the same in settings, menus and the command palette, so you learn it once.
 
-The note you have open is the one thing you look for all day, so it gets a look of its own, in the file list and in its tab together. We tried a bookmark with a notched end and a tab shaped like an index card. Both had hard angles, and next to the rounded panels they looked pasted on. What stayed are three quiet versions, and you choose:
+The note you have open is the one thing you look for all day, so it gets a look of its own.
 
-![The open note and its tab as a paper slip, with a pen line, and with a birch leaf, each in light and dark](docs/open.webp)
+### The open note
+
+The rule here is that the file list and the tabs say the same thing. They are far apart on the screen, and it is one note.
+
+![The same note in two looks. On the left a brush stroke behind its name in the file list and a brushed title in the tabs. On the right a sheet with a lifted corner, and tabs like a pile of paper. Light above, dark below](docs/pairs.webp)
+
+The two boldest looks are pairs, each with one material. The first is paint. A stroke of watercolor starts strong, passes behind the name and runs dry. In the tabs a wash over an ordinary tab had no idea of its own, so the tab went away: there are only names, and the open one is a heading with a line of the same brush.
+
+The second is paper. One end of the sheet is lifted, with a small shadow below it. The tabs are the rest of the pile, tucked behind the page. The open sheet is on top and is one piece with the page. From there the pile falls away to both sides, so a glance tells you where you are, with four tabs or with forty. The open sheet keeps its width and stays in view, and the others get narrow first.
+
+The other three are quieter, and one of them is the default:
+
+![The open note and its tab as a paper slip, with a pen line, and with an outline, each in light and dark](docs/open.webp)
 
 ## Typography
 
@@ -100,7 +112,7 @@ The first small objects were clean and flat, and they looked like stickers. Two 
 
 ### Empty panels
 
-![A birch leaf and a feather in panels with nothing to show](docs/panels.webp)
+![A small leaf and a feather in panels with nothing to show](docs/panels.webp)
 
 A panel with nothing in it can look broken. A leaf or a feather says that it is simply empty.
 
@@ -110,5 +122,6 @@ A panel with nothing in it can look broken. A leaf or a feather says that it is 
 - **Raised and tinted buttons.** A shadow under every button, or a pale amber fill. Flat paper was calmer.
 - **Tight highlights.** Neater, and harder to read.
 - **Flat objects.** Stickers on a page.
+- **Bookmarks, index cards and folded corners on tabs.** Hard angles beside round panels looked pasted on, and the fold got in the way of the close button.
 - **The same scenes in every style.** Cut paper likes clear shapes and layers, so it got scenes of its own.
 - **Dozens of settings.** Each one is a decision handed to you. The ones that stayed change something you can see.

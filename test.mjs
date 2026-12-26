@@ -175,7 +175,7 @@ test('every setting has a rule, and every variant and accent is offered in the s
   const toggles = [...settings.matchAll(/id: (\S+)\n(?:(?!\n    -)[\s\S])*?type: class-toggle/g)].map((m) => m[1]);
   assert.ok(toggles.length > 0);
   assert.deepEqual(toggles.filter((id) => !rules.includes(`.${id}`)), []);
-  for (const id of ['vignette-open-pen', 'vignette-open-leaf']) {
+  for (const id of ['vignette-open-wash', 'vignette-open-corner', 'vignette-open-pen', 'vignette-open-outline']) {
     assert.ok(settings.includes(`value: ${id}`) && rules.includes(`.${id}`), `${id} is not offered or has no rules`);
   }
   for (const name of Object.keys(accents)) {

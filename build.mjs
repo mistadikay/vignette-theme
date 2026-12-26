@@ -110,13 +110,25 @@ const marker = (fill, pool) => `url("data:image/svg+xml,${encodeURIComponent(`<s
 
 const icon = (paths) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`)}")`;
 
-const picture = (viewBox, paths, extra = '') => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"${extra}>${paths}</svg>`)}")`;
+const picture = (viewBox, paths, extra = '') => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}"${extra}>${paths}</svg>`).replace(/\(/g, '%28').replace(/\)/g, '%29')}")`;
+
+// A brush stroke used as a mask: more paint at the start and along the edges, uneven in between, gone at the end.
+const stroke = '<linearGradient id="m"><stop stop-color="#fff"/><stop offset=".35" stop-color="#fff" stop-opacity=".8"/><stop offset=".72" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>'
+  + '<mask id="k" maskUnits="userSpaceOnUse" x="0" y="0" width="330" height="34"><path d="M0 0H330V34H0Z" fill="url(#m)"/></mask>'
+  + '<filter id="f" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".018 .05" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>'
+  + '<filter id="t" x="-5%" y="-20%" width="110%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".02 .06" numOctaves="3" seed="3" result="n"/><feColorMatrix in="n" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2.6 0 0 0 -.7"/><feComposite in="SourceGraphic" operator="in"/></filter>'
+  + '<g mask="url(#k)"><g filter="url(#f)"><path d="M8 4C60 2 180 4 328 3V31C200 31 90 33 9 30C4 24 4 10 8 4Z" fill-opacity=".5"/><path d="M10 6C80 4 160 7 300 5V28C180 27 90 31 12 28C8 22 8 12 10 6Z" fill-opacity=".3" filter="url(#t)"/><path d="M328 3C180 4 60 2 8 4C4 10 4 24 9 30C90 33 200 31 328 31" fill="none" stroke="#000" stroke-opacity=".28" stroke-width=".9"/></g></g>';
+
+// The line under the open tab's name: a loaded brush pulled from left to right, dry at the end. Also a mask.
+const brush = '<filter id="f" x="-2%" y="-30%" width="104%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".03 .2" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>'
+  + '<g filter="url(#f)"><path d="M3 2.4C30 1.4 80 2 128 2.4C160 2.7 182 3.4 197 4.4C182 6.2 160 6.8 130 7.2C84 7.9 32 8.4 4 7.6C1.6 6 1.6 3.6 3 2.4Z" fill-opacity=".78"/><path d="M3 2.6C1.6 4 1.7 6 4 7.5C40 8.3 90 7.8 134 7.1" fill="none" stroke="#000" stroke-opacity=".5" stroke-width=".8"/></g>';
 
 const assets = `body {
   --vignette-grain: url("data:image/png;base64,${read('src/grain.png', 'base64')}");
   --vignette-icon-folder: ${icon('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>')};
   --vignette-icon-file: ${icon('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>')};
-  --vignette-icon-leaf: ${picture('0 0 24 24', '<path fill-rule="evenodd" d="M20.6 2.8C21.6 9.4 19.8 15.2 14.4 17.6C11.4 18.9 8.6 18.4 6.9 17.6C5.8 18.7 4.8 20 3.9 21.5C3.4 22.2 2.3 21.6 2.7 20.8C3.5 19.1 4.6 17.6 5.8 16.3C4.4 13.6 4.6 9.8 7.6 7.2C11 4.2 16.4 4.4 20.6 2.8ZM7.6 15.9C9.7 14 12.4 11.6 15.6 8.6C15.9 8.3 15.6 7.9 15.2 8.1C11.6 10.1 8.8 12.6 6.8 15.2C7 15.5 7.3 15.8 7.6 15.9Z"/>')};
+  --vignette-brush: ${picture('0 0 200 10', brush, ' width="200" height="10" preserveAspectRatio="none"')};
+  --vignette-stroke: ${picture('0 0 330 34', stroke, ' width="330" height="34" preserveAspectRatio="none"')};
   --vignette-pen: ${picture('0 0 120 5', '<path d="M1 3.1C16 1.7 42 1.4 66 1.7C88 2 106 1.9 119 1.1C119.8 1.1 119.8 1.9 119 2.1C104 3.5 84 3.9 62 3.7C40 3.5 18 3.4 1.4 4.2C.4 4.2 .2 3.3 1 3.1Z"/>', ' preserveAspectRatio="none"')};
   --vignette-divider: ${picture('0 0 240 32', '<path d="M8 17.4C30 14.6 58 15.2 92 16.2C96 16.3 97 17.6 92.6 17.9C62 19.2 34 17.2 8 17.4Z" opacity=".8"/><path d="M232 15.6C208 18.4 182 17.6 149 16.4C145 16.2 144 15 148.4 14.7C178 13.6 206 15.8 232 15.6Z" opacity=".8"/><path d="M103 22.6C111 20.6 124 17 137 9.4C138.2 8.8 138.8 9.8 137.8 10.6C126 18.6 113 22.4 103.4 23.6C102.4 23.7 102 22.9 103 22.6Z"/><path transform="translate(112 20.4) rotate(-62) scale(0.95)" d="M0 0C2 -4.6 6.6 -6 12.4 -4.6C12.6 .6 8.6 4 3 2.6Z"/><path transform="translate(121 17.2) rotate(-66) scale(0.85)" d="M0 0C2 -4.6 6.6 -6 12.4 -4.6C12.6 .6 8.6 4 3 2.6Z"/><path transform="translate(118 19) rotate(38) scale(0.9)" d="M0 0C2 -4.6 6.6 -6 12.4 -4.6C12.6 .6 8.6 4 3 2.6Z"/><path transform="translate(127.6 15.2) rotate(30) scale(0.8)" d="M0 0C2 -4.6 6.6 -6 12.4 -4.6C12.6 .6 8.6 4 3 2.6Z"/>')};
   --vignette-tick: ${picture('0 0 24 24', '<path d="M3.2 12.9C4.6 11.6 6 11.9 6.9 13.2C7.9 14.7 8.6 16.2 9.3 17.9C12 11.6 15.8 6.6 21.6 2.6C22.4 2.1 23 2.9 22.4 3.6C17.4 8.8 13.6 14.4 10.9 21C10.4 22.2 8.8 22.2 8.3 21C7 18 5.6 15.6 3.3 14C2.8 13.7 2.8 13.2 3.2 12.9Z"/>')};

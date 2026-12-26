@@ -73,7 +73,7 @@ settings:
     -
         id: vignette-open
         title: Open note
-        description: How the open note stands out in the file list and in its tab.
+        description: How the open note stands out in the file list and in the tabs.
         type: class-select
         allowEmpty: false
         default: vignette-open-slip
@@ -82,11 +82,17 @@ settings:
                 label: Paper slip
                 value: vignette-open-slip
             -
+                label: Watercolor wash
+                value: vignette-open-wash
+            -
+                label: Lifted corner
+                value: vignette-open-corner
+            -
                 label: Pen line
                 value: vignette-open-pen
             -
-                label: Birch leaf
-                value: vignette-open-leaf
+                label: Outline
+                value: vignette-open-outline
     -
         id: vignette-font
         title: Text font

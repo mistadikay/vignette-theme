@@ -733,7 +733,8 @@ body.vignette-plain-folders .nav-files-container > div > .nav-folder {
 }
 
 /* What is selected has a soft tint. The open note and its tab have a look of their own, picked in the settings: a slip of
-   paper (without a class, so also without Style Settings), a pen line or a birch leaf. */
+   paper (without a class, so also without Style Settings), a pen line, a brush stroke, a sheet with a lifted
+   corner, or a fill with an outline. */
 body {
   --vignette-selected: color-mix(in srgb, var(--vignette-accent-fill) 60%, transparent);
   --vignette-slip: color-mix(in srgb, var(--vignette-page) 35%, #FFFEFB);
@@ -745,13 +746,25 @@ body {
   --vignette-slip-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 3px 8px -3px rgba(0, 0, 0, 0.6);
 }
 
-body:is(.vignette-open-pen, .vignette-open-leaf) {
+body.vignette-open-pen {
   --vignette-slip: var(--vignette-page);
   --vignette-slip-shadow: none;
 }
 
-.theme-dark:is(.vignette-open-pen, .vignette-open-leaf) {
+.theme-dark.vignette-open-pen {
   --vignette-slip: color-mix(in srgb, var(--vignette-accent-fill) 80%, transparent);
+}
+
+/* The outline is grey-brown on a tab without focus, and takes the accent on the open note. */
+body.vignette-open-outline {
+  --vignette-slip: var(--vignette-side);
+  --vignette-slip-shadow: inset 0 0 0 1px var(--vignette-line);
+}
+
+body.vignette-open-outline .nav-file-title.is-active,
+body.vignette-open-outline.is-focused .mod-root .mod-active .workspace-tab-header.is-active .workspace-tab-header-inner {
+  --vignette-slip: var(--vignette-accent-fill);
+  --vignette-slip-shadow: inset 0 0 0 1px var(--vignette-accent-line);
 }
 
 body:not(.is-phone) .vertical-tab-nav-item.is-active,
@@ -759,8 +772,8 @@ body:not(.is-phone) .vertical-tab-nav-item.is-active,
   background-color: var(--vignette-selected);
 }
 
-body:not(.vignette-open-pen, .vignette-open-leaf) .nav-file-title.is-active,
-body:not(.vignette-open-pen, .vignette-open-leaf, .is-grabbing) .nav-file-title.is-active:hover {
+body:not(.vignette-open-pen, .vignette-open-wash, .vignette-open-corner) .nav-file-title.is-active,
+body:not(.vignette-open-pen, .vignette-open-wash, .vignette-open-corner, .is-grabbing) .nav-file-title.is-active:hover {
   background-color: var(--vignette-slip);
   box-shadow: var(--vignette-slip-shadow);
 }
@@ -809,19 +822,66 @@ body.vignette-open-pen:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacke
   color: var(--vignette-ink);
 }
 
-body.vignette-open-leaf .nav-file-title.is-active:not(.is-being-renamed) > .nav-file-title-content::before {
-  mask-image: var(--vignette-icon-leaf);
+/* The shape is behind the name, so the ring for keyboard focus stays whole around the row. */
+body:is(.vignette-open-wash, .vignette-open-corner) .nav-file-title.is-active,
+body:is(.vignette-open-wash, .vignette-open-corner):not(.is-grabbing) .nav-file-title.is-active:hover {
+  position: relative;
+  isolation: isolate;
+  background-color: transparent;
 }
 
-body.vignette-open-leaf:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active[data-type="markdown"] .workspace-tab-header-inner-title::before {
+body:is(.vignette-open-wash, .vignette-open-corner) .nav-file-title.is-active::before {
   content: "";
-  display: inline-block;
-  width: 15px;
-  height: 15px;
-  margin-inline-end: 7px;
-  vertical-align: -2px;
-  background-color: currentColor;
-  mask: var(--vignette-icon-leaf) center / contain no-repeat;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+}
+
+/* A brush stroke that fades out after the name. */
+body.vignette-open-wash .nav-file-title.is-active::before {
+  background-color: color-mix(in srgb, var(--vignette-accent-line) 75%, var(--vignette-accent-fill));
+  mask: var(--vignette-stroke) center / 100% 100% no-repeat;
+}
+
+.theme-dark.vignette-open-wash .nav-file-title.is-active::before {
+  background-color: color-mix(in srgb, var(--vignette-accent-line) 65%, var(--vignette-accent-fill));
+}
+
+body.vignette-open-wash.mod-rtl .nav-file-title.is-active::before {
+  scale: -1 1;
+}
+
+/* A sheet of paper with one end lifted a little off the list, and the shadow under that end. */
+body.vignette-open-corner {
+  --vignette-sheet: color-mix(in srgb, var(--vignette-accent-fill) 52%, var(--vignette-side));
+  --vignette-sheet-lit: color-mix(in srgb, #FFF 18%, var(--vignette-sheet));
+  --vignette-sheet-under: rgba(90, 58, 14, 0.55);
+  --vignette-sheet-width: 190px;
+}
+
+.theme-dark.vignette-open-corner {
+  --vignette-sheet-lit: color-mix(in srgb, var(--vignette-accent-line) 18%, var(--vignette-sheet));
+  --vignette-sheet-under: rgba(0, 0, 0, 0.95);
+}
+
+body.vignette-open-corner .nav-file-title.is-active::before {
+  border-radius: var(--radius-m) var(--radius-m) 72px var(--radius-m) / var(--radius-m) var(--radius-m) 7px var(--radius-m);
+  background-image: linear-gradient(to right, var(--vignette-sheet) 55%, var(--vignette-sheet-lit));
+}
+
+body.vignette-open-corner .nav-file-title.is-active::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  right: 5px;
+  bottom: 5px;
+  width: 110px;
+  height: 12px;
+  background-color: var(--vignette-sheet-under);
+  filter: blur(2.5px);
+  rotate: 2.6deg;
+  transform-origin: 0 100%;
 }
 
 body:not(.is-phone) .vertical-tab-nav-item.is-active {
@@ -923,6 +983,242 @@ body:not(.is-mobile) .mod-root .workspace-tab-header.is-active .workspace-tab-he
   border-radius: var(--tab-radius);
   background-color: var(--vignette-slip);
   box-shadow: var(--vignette-slip-shadow);
+}
+
+/* Watercolor wash: the tabs have no shape. The open one is set like a heading over a brush stroke. The place of the X is also
+   the space between two names. It gives way first when there are many tabs, so a narrow tab cannot be closed by mistake. */
+body:is(.vignette-open-wash, .vignette-open-corner) {
+  --vignette-fade: to right;
+  --vignette-slip: color-mix(in srgb, var(--vignette-page) 55%, transparent);
+  --vignette-slip-shadow: none;
+}
+
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
+  align-items: stretch;
+  gap: 0;
+  margin: 0 6px 0 10px;
+  padding: 0;
+}
+
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header,
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover {
+  container-type: normal;
+  flex: 0 1 auto;
+  width: auto;
+  max-width: 260px;
+  padding: 0;
+  background-color: transparent;
+}
+
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active {
+  flex-shrink: 0;
+}
+
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::before,
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::after,
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner::after {
+  content: none;
+}
+
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner,
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
+  gap: 0;
+  padding: 0 0 3px 10px;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner-title {
+  flex: 0 1 auto;
+  width: auto;
+  padding-inline-end: 10px;
+  text-overflow: clip;
+  mask: linear-gradient(var(--vignette-fade), #000 calc(100% - 10px), transparent);
+}
+
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:hover .workspace-tab-header-inner-title,
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked).workspace-tabs .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--vignette-ink);
+}
+
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  padding-inline-end: 0;
+  font-family: "Vignette Serif", var(--font-text);
+  font-size: calc(var(--tab-font-size) * 1.15);
+  text-overflow: ellipsis;
+  mask: none;
+}
+
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-status-container {
+  margin-inline-end: 12px;
+}
+
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner > .workspace-tab-header-inner-close-button {
+  display: flex;
+  flex: 0 1000 auto;
+  width: 26px;
+  justify-content: center;
+  min-width: 0;
+  padding: 2px 0;
+  overflow: hidden;
+  background-color: transparent;
+  opacity: 0;
+}
+
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner > .workspace-tab-header-inner-close-button {
+  flex-shrink: 0;
+}
+
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:hover .workspace-tab-header-inner > .workspace-tab-header-inner-close-button {
+  opacity: 0.7;
+}
+
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner > .workspace-tab-header-inner-close-button:hover {
+  opacity: 1;
+}
+
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner::before {
+  content: "";
+  position: absolute;
+  inset: auto 20px 2px 5px;
+  height: 8px;
+  background-color: var(--vignette-line);
+  mask: var(--vignette-brush) center / 100% 100% no-repeat;
+}
+
+body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked).mod-active .workspace-tab-header.is-active .workspace-tab-header-inner::before {
+  background-color: var(--vignette-accent-line);
+}
+
+body.mod-rtl:is(.vignette-open-wash, .vignette-open-corner) {
+  --vignette-fade: to left;
+}
+
+/* Lifted corner: the tabs are sheets in a pile, tucked behind the page. The open one is on top and part of the page. From
+   there the pile falls away to both sides, so to the right each sheet lies under the one before it. */
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container {
+  z-index: 0;
+}
+
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-container {
+  position: relative;
+  z-index: 1;
+}
+
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-container-inner {
+  align-items: flex-start;
+  gap: 0;
+  height: calc(var(--header-height) + 6px);
+  margin: 0 4px -6px 8px;
+  padding: 11px 6px 0 18px;
+  overflow: auto hidden;
+}
+
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header {
+  flex: 1 1 0;
+  width: var(--vignette-sheet-width);
+  min-width: 36px;
+  max-width: var(--vignette-sheet-width);
+  height: 40px;
+  margin-inline-start: -8px;
+  padding: 0;
+  border: 1px solid var(--vignette-line);
+  border-radius: 10px 10px 0 0;
+  background-color: color-mix(in srgb, var(--vignette-side) 62%, var(--vignette-desk));
+  box-shadow: 0 0 5px -1px rgba(60, 40, 10, 0.28);
+  transition: translate 140ms;
+}
+
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active ~ .workspace-tab-header {
+  z-index: calc(200 - sibling-index());
+}
+
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover {
+  translate: 0 -3px;
+  background-color: color-mix(in srgb, var(--vignette-side) 85%, var(--vignette-desk));
+}
+
+/* The open sheet keeps its width, and stays in view when the row scrolls. */
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active {
+  position: sticky;
+  z-index: 300;
+  inset-inline: -8px 0;
+  flex: 0 0 var(--vignette-sheet-width);
+  max-width: calc(100% + 8px);
+  height: 46px;
+  translate: 0 -6px;
+  background-color: var(--vignette-page);
+}
+
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::before,
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header::after,
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner::after {
+  content: none;
+}
+
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner,
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active):hover .workspace-tab-header-inner {
+  position: relative;
+  height: 28px;
+  padding: 0 12px 0 10px;
+  background-color: transparent;
+  box-shadow: none;
+}
+
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active ~ .workspace-tab-header .workspace-tab-header-inner {
+  padding: 0 6px 0 16px;
+}
+
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner {
+  height: 34px;
+  padding: 0 8px 0 14px;
+}
+
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header-inner-title {
+  padding-inline-end: 10px;
+  text-overflow: clip;
+  mask: linear-gradient(var(--vignette-fade), #000 calc(100% - 10px), transparent);
+}
+
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:hover .workspace-tab-header-inner-title,
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked).workspace-tabs .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--vignette-ink);
+}
+
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked).workspace-tabs:not(.mod-active) .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  color: var(--text-muted);
+}
+
+/* The X lies over the end of the name while a sheet is pointed at. A narrow sheet has none, so it cannot be closed by mistake. */
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner > .workspace-tab-header-inner-close-button {
+  position: absolute;
+  inset-inline-end: 8px;
+  background-color: transparent;
+  opacity: 0.7;
+}
+
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner > .workspace-tab-header-inner-close-button {
+  opacity: 0.5;
+}
+
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header .workspace-tab-header-inner > .workspace-tab-header-inner-close-button:hover {
+  opacity: 1;
+}
+
+body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  margin-inline-end: 18px;
+}
+
+@container tab-header (width >= 84px) {
+  body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active, .mod-pinned):hover .workspace-tab-header-inner-title {
+    margin-inline-end: 18px;
+  }
+}
+
+@container tab-header (width < 84px) {
+  body.vignette-open-corner:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header:not(.is-active) .workspace-tab-header-inner > .workspace-tab-header-inner-close-button {
+    display: none;
+  }
 }
 
 body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-sidedock-vault-profile {
