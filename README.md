@@ -21,7 +21,7 @@ Every variant has a light and a dark side, and you choose the two separately.
 
 ![Four empty tabs: a moose in the forest, a village in snow, Stockholm at night, cranes by a lake](docs/tabs.webp)
 
-There are three styles of picture, each with four scenes, by day for light mode and by night for dark mode. The picture never sits behind your notes. It steps aside when the pane is small, and you can turn it off.
+There are three styles of picture, each with four scenes, by day for light mode and by night for dark mode. The picture never sits behind your notes. It steps aside when the pane is small, and you can turn it off. The design page shows [all 24](DESIGN.md#pictures).
 
 ## The note you have open
 
