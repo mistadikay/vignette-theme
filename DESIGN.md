@@ -20,7 +20,7 @@ A screen full of thin lines feels like a form. Paper on a desk needs few of them
 
 ![A note with properties, a callout and a table, in light and in dark](docs/blocks.webp)
 
-Properties, callouts, tables, code, embedded notes and backlinks are slips of paper that lie on the page. A slip is a little lighter than the page and has a faint shadow, so it needs no outline.
+Properties, callouts, tables, code, embedded notes and backlinks are slips of paper that lie on the page. A slip is a little lighter than the page. The difference is small on light paper, so a thin edge and a small shadow show where it ends.
 
 If it has a title, a soft tone runs behind it. That tells you what the slip is, and where to click if it opens and closes. A callout mixes a little of its own colour into the paper. A slip inside another slip gets a thin line instead of a second shadow.
 

@@ -46,7 +46,7 @@ const share = (name, theme) => {
 const block = (c, theme) => (theme === 'light'
   ? c.sheet.map((v, i) => v * share('block', theme) + [255, 254, 251][i] * (1 - share('block', theme)))
   : mix(c.sheet, c.ink, share('block', theme)));
-const blockHead = (c, theme) => mix(c.sheet, theme === 'light' ? c.alt : c.ink, share('block-head', theme));
+const blockHead = (c, theme) => (theme === 'light' ? c.alt : mix(c.sheet, c.ink, share('block-head', theme)));
 
 for (const [name, themes] of Object.entries(palettes)) {
   for (const theme of ['light', 'dark']) {

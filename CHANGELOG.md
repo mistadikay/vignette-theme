@@ -4,6 +4,7 @@
 
 - With the Code Block Customizer plugin, the line with the cursor is a warm band that fades out to the sides. It has room around the text, the same space above and below a heading, and nothing moves when you go to another line.
 - The active line in a code block has a light tint instead of a dark bar.
+- Properties, callouts, tables, code, embedded notes, backlinks and cards stand out more from the page. They have a thin edge, a slightly stronger shadow and a clearer tone behind a title.
 
 ## 0.11.0
 

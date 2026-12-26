@@ -11,12 +11,12 @@ body .callout {
 /* How much of the callout's colour is in its paper, and in the tone behind its title. */
 .theme-light {
   --vignette-callout-fill: 5%;
-  --vignette-callout-title: 9%;
+  --vignette-callout-title: 6%;
 }
 
 .theme-dark {
   --vignette-callout-fill: 5%;
-  --vignette-callout-title: 5%;
+  --vignette-callout-title: 4%;
 }
 
 body .callout :is(.callout-title, .callout-icon .svg-icon) {
