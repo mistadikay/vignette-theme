@@ -1,0 +1,877 @@
+/* Colours: every rule below reads the --vignette-* values set per variant in palettes.json. */
+body:is(.theme-light, .theme-dark),
+body.is-mobile:is(.theme-light, .theme-dark) {
+  --color-base-00: var(--vignette-page);
+  --color-base-05: var(--vignette-page);
+  --color-base-10: var(--vignette-alt);
+  --color-base-20: var(--vignette-side);
+  --color-base-25: var(--vignette-alt);
+  --color-base-30: var(--vignette-line);
+  --color-base-35: color-mix(in srgb, var(--vignette-line) 80%, var(--vignette-ink));
+  --color-base-40: color-mix(in srgb, var(--vignette-line) 65%, var(--vignette-ink));
+  --color-base-50: var(--vignette-faint);
+  --color-base-60: var(--vignette-faint);
+  --color-base-70: var(--vignette-muted);
+  --color-base-100: var(--vignette-ink);
+  --mono-100: var(--vignette-ink);
+
+  --color-accent: var(--vignette-accent);
+  --color-accent-1: var(--vignette-accent);
+  --color-accent-2: color-mix(in srgb, var(--vignette-accent) 80%, var(--vignette-ink));
+  --interactive-accent: var(--vignette-accent);
+  --interactive-accent-hover: var(--color-accent-2);
+  --text-accent: var(--vignette-accent);
+  --text-accent-hover: var(--color-accent-2);
+  --text-on-accent: var(--vignette-page);
+  --text-on-accent-inverted: var(--vignette-ink);
+
+  --background-primary: var(--vignette-page);
+  --background-primary-alt: var(--vignette-alt);
+  --background-secondary: var(--vignette-side);
+  --background-secondary-alt: var(--vignette-desk);
+  --background-modifier-border: var(--vignette-line);
+  --background-modifier-border-hover: var(--color-base-35);
+  --background-modifier-border-focus: var(--vignette-accent);
+  --background-modifier-form-field: var(--vignette-page);
+  --background-modifier-hover: color-mix(in srgb, var(--vignette-ink) 7%, transparent);
+  --background-modifier-active-hover: var(--vignette-accent-fill);
+  --background-modifier-message: var(--vignette-page);
+  --tooltip-color: var(--vignette-ink);
+  --notice-color: var(--vignette-ink);
+  --interactive-normal: var(--vignette-page);
+  --interactive-hover: var(--vignette-alt);
+  --dropdown-background: var(--vignette-page);
+  --dropdown-background-hover: var(--vignette-page);
+  --input-shadow: inset 0 0 0 1px var(--color-base-35);
+  --input-shadow-hover: inset 0 0 0 1px var(--color-base-50);
+  --text-highlight-bg: var(--vignette-mark);
+  --text-selection: color-mix(in srgb, var(--vignette-accent-line) 45%, transparent);
+  --highlight-mix-blend-mode: normal;
+  --titlebar-background: var(--vignette-desk);
+  --titlebar-background-focused: var(--vignette-desk);
+  --modal-background: var(--vignette-page);
+  --modal-border-color: var(--vignette-line);
+  --settings-background: var(--vignette-page);
+  --setting-items-background: var(--vignette-alt);
+  --setting-items-divider-color: var(--vignette-line);
+  --setting-items-border-width: 1px;
+  --setting-items-border-color: var(--vignette-line);
+  --menu-background: var(--vignette-page);
+  --menu-border-color: var(--vignette-line);
+  --menu-divider-color: var(--vignette-line);
+  --search-result-background: var(--vignette-page);
+  --canvas-dot-pattern: var(--vignette-line);
+
+  --bold-color: var(--vignette-bold);
+  --italic-color: var(--vignette-italic);
+  --link-unresolved-color: var(--vignette-muted);
+  --link-unresolved-opacity: 1;
+  --link-unresolved-decoration-style: dashed;
+  --link-unresolved-decoration-color: var(--vignette-accent-line);
+
+  --code-background: var(--vignette-alt);
+  --code-comment: var(--vignette-muted);
+  --code-keyword: var(--vignette-accent);
+  --code-function: var(--vignette-second);
+  --code-string: var(--color-green);
+  --code-operator: var(--vignette-muted);
+  --code-property: var(--color-cyan);
+  --code-value: var(--color-purple);
+  --code-tag: var(--color-red);
+  --code-important: var(--color-orange);
+
+  --graph-line: var(--vignette-line);
+  --graph-node: var(--vignette-faint);
+  --graph-node-focused: var(--vignette-accent);
+  --graph-node-tag: var(--vignette-second);
+  --graph-node-attachment: var(--color-yellow);
+  --graph-node-unresolved: var(--vignette-accent-line);
+}
+
+body {
+  /* Spacing sits on a 4px grid. Corners come in three sizes: --radius-s (4px) for marks inside text and
+     lists, --radius-m (8px) for controls and blocks, --radius-l (12px) for panels and windows. */
+  --vignette-gap: 8px;
+  --input-radius: var(--radius-m);
+  --clickable-icon-radius: var(--radius-m);
+  --checkbox-radius: var(--radius-s);
+
+  --font-interface-theme: "Vignette Sans";
+  --font-text-theme: var(--vignette-font-picked, var(--vignette-font-variant)), "Vignette Sans";
+  --font-monospace-theme: "Vignette Mono";
+  --font-ui-smaller: 12px;
+  --font-ui-small: 14px;
+  --font-ui-medium: 16px;
+  --line-height-normal: 1.6;
+
+  --h1-font: "Vignette Serif";
+  --h2-font: "Vignette Serif";
+  --h3-font: "Vignette Serif";
+  --h4-font: "Vignette Serif";
+  --h5-font: "Vignette Serif";
+  --h6-font: "Vignette Serif";
+  /* Each size is 1.2 times the next one; from h4 down the steps are half as big. */
+  --inline-title-size: 2.074em;
+  --h1-size: 1.728em;
+  --h2-size: 1.44em;
+  --h3-size: 1.2em;
+  --h4-size: 1.095em;
+  --h5-size: 1em;
+  --h6-size: 0.913em;
+  --inline-title-letter-spacing: -0.01em;
+  --h1-letter-spacing: -0.01em;
+  --h1-weight: var(--vignette-heading-weight);
+  --h2-weight: var(--vignette-heading-weight);
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  --h6-color: var(--vignette-muted);
+
+  --nav-item-radius: var(--radius-m);
+  --nav-item-color: var(--vignette-muted);
+  --nav-item-color-active: var(--vignette-accent);
+  --nav-item-background-active: var(--vignette-accent-fill);
+  --nav-item-color-selected: var(--vignette-accent);
+  --nav-item-background-selected: var(--vignette-accent-fill);
+  --nav-item-weight-active: 600;
+
+  --tag-size: 0.8em;
+  --tag-color: var(--vignette-accent);
+  --tag-color-hover: var(--vignette-accent);
+  --tag-background: var(--vignette-accent-fill);
+  --tag-background-hover: var(--vignette-accent-fill);
+  --tag-border-color: var(--vignette-accent-line);
+  --tag-border-color-hover: var(--vignette-accent);
+  --tag-border-width: 1px;
+
+  --blockquote-border-color: var(--vignette-accent-line);
+  --blockquote-font-style: italic;
+  --blockquote-style: italic;
+  --blockquote-color: var(--vignette-muted);
+  --hr-thickness: 1px;
+  --code-border-width: 1px;
+  --code-radius: var(--radius-m);
+  --table-header-color: var(--vignette-muted);
+  --embed-border-start: 2px solid var(--vignette-accent-line);
+  --embed-padding: 0 0 0 12px;
+  --table-header-weight: 600;
+  --checkbox-color: var(--vignette-second);
+  --checkbox-color-hover: var(--vignette-second);
+  --checklist-done-color: var(--vignette-faint);
+
+  --callout-blend-mode: normal;
+  --callout-radius: var(--radius-m);
+  --callout-padding: 12px 16px;
+  --callout-border-width: 1px;
+  --callout-title-weight: 600;
+
+  --metadata-label-text-color: var(--vignette-faint);
+  --status-bar-text-color: var(--vignette-desk-text);
+  --icon-color: var(--vignette-muted);
+}
+
+body.vignette-font-serif { --vignette-font-picked: "Vignette Serif"; }
+body.vignette-font-inter { --vignette-font-picked: "Vignette Inter"; }
+body.vignette-font-sans { --vignette-font-picked: "Vignette Sans"; }
+
+/* Text */
+.cm-s-obsidian span.cm-quote.cm-strong {
+  color: var(--bold-color);
+}
+
+:is(.markdown-rendered, .markdown-preview-view) :is(strong em, em strong),
+.cm-s-obsidian span.cm-strong.cm-em {
+  color: var(--vignette-second);
+}
+
+:is(h1, h2, h3, h4, h5, h6, mark, .callout-title, .HyperMD-header, .inline-title) :is(strong, em, .cm-strong, .cm-em) {
+  color: inherit;
+}
+
+body.vignette-plain-emphasis {
+  --bold-color: inherit;
+  --italic-color: inherit;
+}
+
+body.vignette-plain-emphasis :is(.markdown-rendered, .markdown-preview-view) :is(strong em, em strong),
+body.vignette-plain-emphasis .cm-s-obsidian .cm-strong.cm-em {
+  color: inherit;
+}
+
+/* Highlights look like a marker pen, the same in both views. */
+.markdown-rendered mark,
+.cm-s-obsidian span.cm-highlight {
+  padding: 1px 4px;
+  border-radius: var(--radius-s);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* The editor cuts a highlight into pieces around bold text, links and the == signs. Flat inner edges join them.
+   The longest selectors are for renamed links in Obsidian 1.12, which hides [[, the note name and | one by one. */
+.cm-s-obsidian span.cm-highlight:not(.cm-formatting-highlight-end) + span.cm-highlight,
+.cm-s-obsidian span.cm-highlight:not(.cm-formatting-highlight) + .cm-widgetBuffer + span + .cm-widgetBuffer + span.cm-highlight:not(.cm-formatting-highlight),
+.cm-s-obsidian span.cm-highlight + .cm-widgetBuffer + span + .cm-widgetBuffer + .cm-widgetBuffer + span + .cm-widgetBuffer + .cm-widgetBuffer + span + .cm-widgetBuffer + span.cm-highlight.cm-link-alias {
+  --vignette-mark-start: 0;
+  padding-inline-start: 0;
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.cm-s-obsidian span.cm-highlight:not(.cm-formatting-highlight-end):has(+ span.cm-highlight),
+.cm-s-obsidian span.cm-highlight:not(.cm-formatting-highlight):has(+ .cm-widgetBuffer + span + .cm-widgetBuffer + span.cm-highlight:not(.cm-formatting-highlight)),
+.cm-s-obsidian span.cm-highlight:has(+ .cm-widgetBuffer + span + .cm-widgetBuffer + .cm-widgetBuffer + span + .cm-widgetBuffer + .cm-widgetBuffer + span + .cm-widgetBuffer + span.cm-highlight.cm-link-alias) {
+  --vignette-mark-end: 0;
+  padding-inline-end: 0;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+/* Marker ends. Each line of a highlight is one stroke, and a joined edge has no end. */
+body:not(.vignette-plain-marks) :is(.markdown-rendered mark, .cm-s-obsidian span.cm-highlight) {
+  --vignette-mark-start: 1;
+  --vignette-mark-end: 1;
+  margin-inline: calc(var(--vignette-mark-start) * 0.06em) calc(var(--vignette-mark-end) * 0.06em);
+  padding: 0;
+  background-color: transparent;
+  border: 0 solid transparent;
+  border-width: 0.2em calc(var(--vignette-mark-end) * 0.3em) 0.16em calc(var(--vignette-mark-start) * 0.3em);
+  border-radius: 0;
+  border-image-source: var(--vignette-marker);
+  border-image-slice: 12 40 fill;
+  border-image-width: 0.2em calc(var(--vignette-mark-end) * 0.75em) 0.2em calc(var(--vignette-mark-start) * 0.75em);
+  border-image-outset: 0 calc(var(--vignette-mark-end) * 0.22em) 0 calc(var(--vignette-mark-start) * 0.22em);
+}
+
+/* Headings: more space above than below, so each belongs to the text that follows it. */
+.markdown-rendered h1 { --heading-spacing: 40px; }
+.markdown-rendered h2 { --heading-spacing: 32px; }
+.markdown-rendered :is(h3, h4, h5, h6) { --heading-spacing: 28px; }
+
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6) {
+  margin-bottom: 8px;
+}
+
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6) + :is(p, ul, ol),
+.markdown-rendered :is(.el-h1, .el-h2, .el-h3, .el-h4, .el-h5, .el-h6) + div > :is(p, ul, ol):first-child {
+  margin-top: 8px;
+}
+
+/* The editor shows the blank line above a heading, which already gives about 24px. */
+.cm-s-obsidian .cm-line.HyperMD-header {
+  padding-block: 4px 8px;
+}
+
+.cm-s-obsidian .cm-line.HyperMD-header-1 {
+  padding-top: 16px;
+}
+
+.cm-s-obsidian .cm-line.HyperMD-header-2 {
+  padding-top: 8px;
+}
+
+/* Obsidian 1.12 gives inline code the border of a code block. */
+.markdown-rendered :not(pre) > code,
+.cm-s-obsidian span.cm-inline-code:not(.cm-formatting):not(.cm-hmd-indented-code) {
+  border-width: 0;
+}
+
+.markdown-rendered table {
+  font-variant-numeric: tabular-nums;
+}
+
+.markdown-rendered blockquote,
+.markdown-source-view.mod-cm6 .HyperMD-quote {
+  font-family: "Vignette Serif", var(--font-text);
+}
+
+.markdown-rendered blockquote {
+  padding-inline-start: 12px;
+}
+
+.markdown-rendered .callout blockquote {
+  font-family: inherit;
+}
+
+.metadata-property[data-property-key="tags"] {
+  --pill-color: var(--vignette-accent);
+  --pill-background: var(--vignette-accent-fill);
+  --pill-border-color: var(--vignette-accent-line);
+}
+
+/* Puts the plus sign in line with the property icons above it. */
+.metadata-container .metadata-add-button {
+  padding-inline-start: 4px;
+}
+
+/* Properties and backlinks sit in a frame: a tinted header with its arrow inside, and a line around it all. */
+body:not(.is-mobile) .mod-root .metadata-container:not(.mod-error) {
+  --metadata-border-width: 1px;
+  --metadata-border-color: var(--vignette-line);
+  --metadata-border-radius: var(--radius-m);
+  --metadata-padding: 0;
+  transform: none;
+}
+
+body:not(.is-mobile) .mod-root .metadata-container:not(.mod-error) > .metadata-properties-heading {
+  display: block;
+  margin: 0;
+  padding: 8px 12px 8px 32px;
+  border-radius: 7px;
+  background-color: var(--vignette-alt);
+}
+
+body:not(.is-mobile) .mod-root .metadata-container:not(.mod-error, .is-collapsed) > .metadata-properties-heading {
+  border-bottom: 1px solid var(--vignette-line);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+body:not(.is-mobile) .mod-root .metadata-properties-heading > .collapse-indicator {
+  inset-inline-start: 8px;
+  opacity: 1;
+}
+
+body:not(.is-mobile) .mod-root .metadata-container:not(.mod-error, .is-collapsed) > .metadata-content {
+  padding: 8px 12px;
+}
+
+body:not(.is-mobile) .mod-root .embedded-backlinks {
+  border-top: 0;
+}
+
+body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane {
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--vignette-line);
+  border-radius: var(--radius-m);
+}
+
+body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self {
+  width: auto;
+  margin: 0;
+  padding: 8px 12px 8px 32px;
+  border-radius: 0;
+  background-color: var(--vignette-alt);
+}
+
+body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self:not(.is-collapsed) {
+  border-bottom: 1px solid var(--vignette-line);
+}
+
+body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self ~ .tree-item-self {
+  border-top: 1px solid var(--vignette-line);
+}
+
+body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self > .collapse-icon {
+  display: flex;
+}
+
+/* The count stays next to the title, because the buttons take the other end. */
+body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self > .tree-item-inner {
+  flex: none;
+}
+
+body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self > .tree-item-flair-outer {
+  margin: 0;
+}
+
+body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane > .search-result-container {
+  padding: 8px 12px;
+}
+
+/* The backlink buttons sit in that header, or beside the search box while it is open. */
+body:not(.is-mobile) .mod-root .embedded-backlinks .nav-buttons-container {
+  inset-inline-end: 8px;
+}
+
+body:not(.is-mobile) .mod-root .embedded-backlinks > .nav-header:has(> .search-input-container[style*="none"]) > .nav-buttons-container {
+  top: 19px;
+}
+
+/* Buttons and fields. A field (text box, dropdown) is a light page with an outline: something to fill in.
+   A button is a flat fill without an outline, and only the fill says how much it matters: the accent for the main one,
+   darker paper for the rest. The values are set on the button itself, so plugins that style their own buttons still can. */
+.theme-light {
+  --vignette-button: color-mix(in oklab, var(--vignette-line) 58%, var(--vignette-alt));
+  --vignette-button-hover: color-mix(in oklab, var(--vignette-line) 82%, var(--vignette-alt));
+  --vignette-button-pressed: var(--vignette-line);
+  --vignette-accent-pressed: color-mix(in oklab, var(--vignette-accent) 70%, var(--vignette-ink));
+  --vignette-danger-pressed: color-mix(in oklab, var(--color-red) 70%, var(--vignette-ink));
+}
+
+.theme-dark {
+  --vignette-button: color-mix(in oklab, var(--vignette-line) 82%, var(--vignette-alt));
+  --vignette-button-hover: color-mix(in oklab, var(--vignette-line) 86%, var(--vignette-ink));
+  --vignette-button-pressed: color-mix(in oklab, var(--vignette-line) 40%, var(--vignette-alt));
+  --vignette-accent-pressed: color-mix(in oklab, var(--vignette-accent) 84%, var(--vignette-page));
+  --vignette-danger-pressed: color-mix(in oklab, var(--color-red) 84%, var(--vignette-page));
+}
+
+button {
+  --interactive-normal: var(--vignette-button);
+  --interactive-hover: var(--vignette-button-hover);
+  --input-shadow: none;
+  --input-shadow-hover: none;
+  --background-modifier-error-hover: color-mix(in oklab, var(--color-red) 82%, var(--vignette-ink));
+}
+
+button:not(.clickable-icon) {
+  --input-font-weight: 560;
+}
+
+button:active {
+  --interactive-hover: var(--vignette-button-pressed);
+  --interactive-accent-hover: var(--vignette-accent-pressed);
+  --background-modifier-error-hover: var(--vignette-danger-pressed);
+}
+
+button.mod-destructive:not(.mod-cta) {
+  --text-color: color-mix(in oklab, var(--text-error) 75%, var(--vignette-ink));
+  background-color: color-mix(in oklab, var(--color-red) 14%, var(--vignette-alt));
+}
+
+button.mod-destructive:not(.mod-cta):hover {
+  background-color: color-mix(in oklab, var(--color-red) 18%, var(--vignette-alt));
+}
+
+button.mod-destructive:not(.mod-cta):active {
+  background-color: color-mix(in oklab, var(--color-red) 22%, var(--vignette-alt));
+}
+
+button:is(:disabled, [aria-disabled="true"]) {
+  --interactive-hover: var(--vignette-button);
+  --interactive-accent-hover: var(--vignette-accent);
+  --background-modifier-error-hover: var(--background-modifier-error);
+}
+
+:is(button, input, textarea):disabled,
+button[aria-disabled="true"] {
+  opacity: 0.5;
+}
+
+button:not(.clickable-icon):focus-visible {
+  outline: 2px solid var(--vignette-accent);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+body:not(.is-mobile) :is(input, textarea) {
+  --background-modifier-border: var(--color-base-35);
+  --background-modifier-border-hover: var(--color-base-50);
+  --background-modifier-border-focus: var(--vignette-focus);
+}
+
+body:not(.is-mobile) {
+  --vignette-focus: color-mix(in srgb, var(--vignette-accent) 40%, transparent);
+}
+
+textarea:is(:focus, :active),
+input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="number"], [type="date"], [type="datetime-local"]):is(:focus, :active) {
+  border-color: var(--vignette-accent);
+}
+
+:is(select, .combobox-button, .dropdown):focus-visible {
+  box-shadow: inset 0 0 0 1px var(--vignette-accent), 0 0 0 2px var(--vignette-focus, var(--vignette-accent));
+}
+
+/* One arrow down, where Obsidian draws two. */
+.dropdown {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23000' opacity='0.75' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.theme-dark .dropdown {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23FFF' opacity='0.7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* Tooltips and messages are paper, but Obsidian writes on them in a fixed white. The outline follows the tooltip's arrow. */
+.notice,
+.tooltip:not(.mod-error),
+.cm-tooltip:is(.cm-completionInfo, .cm-tooltip-docstring) {
+  color: var(--vignette-ink);
+}
+
+.tooltip:not(.mod-error) {
+  box-shadow: none;
+  filter: drop-shadow(0 0 0.5px var(--color-base-40)) drop-shadow(0 0 0.5px var(--color-base-40)) drop-shadow(0 2px 5px var(--background-modifier-box-shadow));
+}
+
+.notice,
+.cm-tooltip:is(.cm-completionInfo, .cm-tooltip-docstring) {
+  box-shadow: 0 0 0 1px var(--vignette-line), 0 2px 8px var(--background-modifier-box-shadow);
+}
+
+.theme-light .notice progress[value]::-webkit-progress-bar {
+  background-color: var(--vignette-alt);
+  box-shadow: inset 0 0 0 1px var(--vignette-line);
+}
+
+/* Canvas lines. Obsidian 1.12 and later versions store --canvas-color in different formats, so it is not used here. */
+.canvas-edges path.canvas-display-path,
+.canvas-edges polygon.canvas-path-end {
+  stroke: var(--vignette-canvas, var(--vignette-faint));
+}
+
+.canvas-edges polygon.canvas-path-end {
+  fill: var(--vignette-canvas, var(--vignette-faint));
+}
+
+.mod-canvas-color-1 { --vignette-canvas: var(--color-red); }
+.mod-canvas-color-2 { --vignette-canvas: var(--color-orange); }
+.mod-canvas-color-3 { --vignette-canvas: var(--color-yellow); }
+.mod-canvas-color-4 { --vignette-canvas: var(--color-green); }
+.mod-canvas-color-5 { --vignette-canvas: var(--color-cyan); }
+.mod-canvas-color-6 { --vignette-canvas: var(--color-purple); }
+
+/* On a Mac, Obsidian leaves dropdowns in the settings without a background. They match the text boxes. */
+.mod-macos:not(.is-mobile) .mod-settings {
+  --dropdown-background: var(--vignette-page);
+  --dropdown-background-hover: var(--vignette-page);
+  --dropdown-icon-background: transparent;
+  --dropdown-text-align: start;
+}
+
+/* Obsidian joins its own settings into one card. Plugins often add theirs loose, so join those the same way. */
+.vertical-tab-content .setting-item:not(.setting-item-heading):where(:not(.setting-group *)):has(+ .setting-item:not(.setting-item-heading)) {
+  margin-bottom: 0;
+  border-bottom-width: 0;
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.vertical-tab-content .setting-item:not(.setting-item-heading):where(:not(.setting-group *)) + .setting-item:not(.setting-item-heading) {
+  position: relative;
+  border-top-width: 0;
+  border-start-start-radius: 0;
+  border-start-end-radius: 0;
+}
+
+.vertical-tab-content .setting-item:not(.setting-item-heading):where(:not(.setting-group *)) + .setting-item:not(.setting-item-heading)::before {
+  content: "";
+  position: absolute;
+  inset: 0 16px auto;
+  border-top: 1px solid var(--vignette-line);
+}
+
+/* The Style Settings plugin: each theme or snippet is a bar that opens, with plain headings and full-width cards below it. */
+.setting-item:has(> .setting-item-control > .style-settings-import) {
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.setting-item.style-settings-heading[data-level] {
+  margin: 24px 0 8px;
+  padding: 0 16px;
+  border: 0;
+}
+
+.style-settings-container > .setting-item.style-settings-heading[data-level]:first-child {
+  margin-top: 16px;
+}
+
+.setting-item.style-settings-heading[data-level="0"] {
+  margin: 0 0 8px;
+  padding: 8px 16px;
+  border: 1px solid var(--vignette-line);
+  background-color: var(--vignette-alt);
+}
+
+.style-settings-heading[data-level] + .style-settings-container.style-settings-container {
+  padding: 0;
+}
+
+.style-settings-heading[data-level="0"] + .style-settings-container.style-settings-container {
+  padding-bottom: 24px;
+}
+
+/* The Tasks plugin leaves its search box unstyled. */
+.plugin-tasks-toolbar label input {
+  border: 1px solid var(--color-base-35);
+  border-radius: var(--input-radius);
+  background-color: var(--vignette-page);
+  color: var(--vignette-ink);
+  font-family: var(--font-interface);
+}
+
+.plugin-tasks-toolbar label input::placeholder {
+  color: var(--vignette-faint);
+}
+
+.plugin-tasks-toolbar label input:focus-visible {
+  outline: none;
+  border-color: var(--vignette-accent);
+  box-shadow: 0 0 0 2px var(--vignette-focus, var(--vignette-accent));
+}
+
+/* Folders: each top folder gets the next hue, and its icon and guide line use it. */
+.nav-files-container > div > .nav-folder:nth-child(7n + 1) { --vignette-folder: var(--color-red); }
+.nav-files-container > div > .nav-folder:nth-child(7n + 2) { --vignette-folder: var(--color-orange); }
+.nav-files-container > div > .nav-folder:nth-child(7n + 3) { --vignette-folder: var(--color-green); }
+.nav-files-container > div > .nav-folder:nth-child(7n + 4) { --vignette-folder: var(--color-cyan); }
+.nav-files-container > div > .nav-folder:nth-child(7n + 5) { --vignette-folder: var(--color-blue); }
+.nav-files-container > div > .nav-folder:nth-child(7n + 6) { --vignette-folder: var(--color-purple); }
+.nav-files-container > div > .nav-folder:nth-child(7n + 7) { --vignette-folder: var(--color-pink); }
+
+body.vignette-plain-folders .nav-files-container > div > .nav-folder {
+  --vignette-folder: var(--vignette-faint);
+}
+
+.nav-folder-title {
+  --nav-item-color: var(--vignette-ink);
+}
+
+.nav-folder-title .iconize-icon {
+  color: var(--vignette-folder, var(--vignette-faint));
+}
+
+.nav-file-title .iconize-icon {
+  color: var(--vignette-faint);
+}
+
+.nav-file-title.is-active .iconize-icon {
+  color: inherit;
+}
+
+:is(.nav-folder-title, .nav-file-title):not(:has(.iconize-icon), .is-being-renamed) > :is(.nav-folder-title-content, .nav-file-title-content)::before {
+  content: "";
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-inline-end: 7px;
+  vertical-align: -2px;
+  background-color: var(--vignette-folder, var(--vignette-faint));
+  mask: var(--vignette-icon-folder) center / contain no-repeat;
+}
+
+.nav-file-title:not(:has(.iconize-icon), .is-being-renamed) > .nav-file-title-content::before {
+  background-color: currentColor;
+  mask-image: var(--vignette-icon-file);
+}
+
+/* What is open or selected looks the same everywhere: filled and outlined. */
+.tree-item-self:is(.is-active, .is-selected),
+body:not(.is-grabbing) .tree-item-self:is(.is-active, .is-selected):hover,
+body:not(.is-phone) .vertical-tab-nav-item.is-active,
+.suggestion-item.is-selected {
+  box-shadow: inset 0 0 0 1px var(--vignette-accent-line);
+}
+
+body:not(.is-phone) .vertical-tab-nav-item.is-active,
+.suggestion-item.is-selected {
+  background-color: var(--vignette-accent-fill);
+}
+
+body:not(.is-phone) .vertical-tab-nav-item.is-active {
+  border-radius: var(--radius-m);
+  color: var(--vignette-accent);
+  font-weight: 600;
+}
+
+/* The scrollbar takes the place of the right padding, so rows sit evenly between both edges. */
+.styled-scrollbars .nav-files-container {
+  scrollbar-gutter: stable;
+  padding-block-start: 8px;
+  padding-inline-end: 0;
+}
+
+/* The Code Block Customizer plugin sets its own corners and a heavy active line. */
+body.codeblock-customizer:is(.theme-light, .theme-dark) {
+  --border-radius: var(--radius-m);
+}
+
+body.codeblock-customizer .markdown-source-view {
+  --codeblock-customizer-editor-active-line-color: color-mix(in srgb, var(--vignette-accent-line) 14%, transparent);
+}
+
+body.codeblock-customizer :is(.cm-inline-code, :not(pre) > code) {
+  --border-radius: var(--radius-s);
+}
+
+/* Desktop layout: panels lie on the desk. Phones and tablets keep Obsidian's own layout. */
+body:not(.is-mobile) {
+  --divider-color: transparent;
+  --divider-color-hover: var(--vignette-accent-line);
+  --divider-vertical-height: 100%;
+  --tab-container-background: transparent;
+  --sidebar-tab-container-background: transparent;
+  --ribbon-background: transparent;
+  --ribbon-background-collapsed: transparent;
+  --status-bar-background: transparent;
+  --status-bar-border-width: 0;
+  --status-bar-radius: 0;
+  --tab-outline-width: 0px;
+  --tab-curve: 0px;
+  --tab-radius: var(--radius-m);
+  --tab-background-active: transparent;
+  --tab-text-color: var(--vignette-desk-text);
+  --tab-text-color-active: var(--vignette-ink);
+  --tab-text-color-focused: var(--vignette-desk-text);
+  --tab-text-color-focused-active: var(--vignette-ink);
+  --tab-text-color-focused-active-current: var(--vignette-accent);
+  --tab-inner-border-width: 0;
+  --tab-divider-color: transparent;
+}
+
+body:not(.is-mobile) .app-container {
+  background-color: var(--vignette-desk);
+  background-image:
+    linear-gradient(var(--vignette-wash), var(--vignette-wash)),
+    var(--vignette-grain);
+}
+
+body.vignette-no-grain .app-container {
+  background-image: none;
+}
+
+body:not(.is-mobile) .workspace {
+  padding-inline-end: calc(var(--vignette-gap) / 2);
+  padding-bottom: 28px;
+}
+
+body:not(.is-mobile) :is(.workspace, .workspace-split, .workspace-tabs, .workspace-ribbon.mod-primary, .sidebar-toggle-button) {
+  background-color: transparent;
+}
+
+body:not(.is-mobile) .workspace-ribbon.mod-primary::before {
+  background-color: transparent;
+}
+
+body:not(.is-mobile) .workspace-tab-container {
+  margin-inline: calc(var(--vignette-gap) / 2);
+  border: 1px solid var(--vignette-line);
+  border-radius: var(--radius-l);
+  background-color: var(--vignette-side);
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-container {
+  background-color: var(--vignette-page);
+}
+
+body:not(.is-mobile) .workspace-split.mod-horizontal > .workspace-tabs:not(:last-child) .workspace-tab-container {
+  margin-bottom: var(--vignette-gap);
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  font-weight: 600;
+}
+
+body:not(.is-mobile) :is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header.is-active,
+body:not(.is-mobile) .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
+  border-radius: var(--tab-radius);
+  background-color: var(--vignette-side);
+  box-shadow: inset 0 0 0 1px var(--vignette-line);
+}
+
+body:not(.is-mobile).is-focused .mod-root .mod-active .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: var(--vignette-accent-fill);
+  box-shadow: inset 0 0 0 1px var(--vignette-accent-line);
+}
+
+body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-sidedock-vault-profile {
+  background-color: transparent;
+  border-top: 0;
+}
+
+body:not(.is-mobile) .status-bar {
+  height: 28px;
+  align-items: center;
+}
+
+body:not(.is-mobile) :is(.workspace-ribbon, .workspace-tab-header-container, .workspace-sidedock-vault-profile, .status-bar) {
+  --icon-color: var(--vignette-desk-text);
+}
+
+/* Paper shadows. The sidebars collapse by clipping, so only the note area can let one spill out. */
+body:not(.is-mobile) .mod-root :is(.workspace-tabs, .workspace-split) {
+  overflow: visible;
+}
+
+body:not(.is-mobile) .mod-root .workspace-tab-container {
+  box-shadow: var(--vignette-shadow);
+}
+
+body:not(.is-mobile, .vignette-buttons-top) .mod-left-split .workspace-leaf-content > .nav-header {
+  order: 2;
+  border-top: 1px solid var(--vignette-line);
+}
+
+/* Focus mode */
+body.vignette-focus:not(.is-mobile) :is(.workspace-ribbon, .mod-left-split, .mod-right-split, .mod-root .workspace-tab-header-container, .view-header, .status-bar) {
+  opacity: 0.2;
+  transition: opacity 250ms 700ms;
+}
+
+body.vignette-focus:not(.is-mobile) :is(.workspace-ribbon, .mod-left-split, .mod-right-split, .mod-root .workspace-tab-header-container, .view-header, .status-bar):is(:hover, :focus-within) {
+  opacity: 1;
+  transition-delay: 0ms;
+}
+
+/* Side panels with nothing to show: a birch leaf, or a feather where something was searched for. */
+body:not(.is-mobile, .vignette-plain-empty) :is(.mod-left-split, .mod-right-split) :is(.view-content > .pane-empty, .search-empty-state) {
+  margin: 0;
+  padding: 48px 16px 24px;
+  text-align: center;
+}
+
+body:not(.is-mobile, .vignette-plain-empty) :is(.mod-left-split, .mod-right-split) :is(.view-content > .pane-empty, .search-empty-state)::before {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 12px;
+  background: var(--vignette-empty, var(--vignette-leaf)) center / contain no-repeat;
+}
+
+.search-empty-state {
+  --vignette-empty: var(--vignette-feather);
+}
+
+/* New tab: a picture along the bottom, or in the corner. build.mjs adds the pictures. */
+body:not(.is-mobile, .vignette-art-off) .mod-root .workspace-leaf-content[data-type="empty"] > .view-content {
+  container-type: size;
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+
+body:not(.is-mobile, .vignette-art-off) .mod-root .workspace-leaf-content[data-type="empty"] .empty-state::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: min(56cqh, 62cqw, 560px);
+  background-position: center bottom;
+  background-size: cover;
+  background-repeat: no-repeat;
+  mask-image: linear-gradient(transparent, #000 22%);
+  pointer-events: none;
+}
+
+body:not(.is-mobile, .vignette-art-off) .mod-root .workspace-leaf-content[data-type="empty"] .empty-state-container {
+  position: relative;
+  translate: 0 -16cqh;
+}
+
+body.vignette-art-painted:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="empty"] .empty-state::before {
+  mask-image: linear-gradient(transparent, #000 45%);
+}
+
+body.vignette-art-objects:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="empty"] .empty-state::before {
+  left: auto;
+  width: min(640px, 62cqw, 82cqh);
+  height: auto;
+  aspect-ratio: 20 / 17;
+  background-size: contain;
+  mask-image: none;
+}
+
+/* Too little room for both: the buttons win. */
+@container (height < 480px) or (width < 420px) {
+  body:not(.is-mobile, .vignette-art-off) .mod-root .workspace-leaf-content[data-type="empty"] .empty-state::before {
+    display: none;
+  }
+
+  body:not(.is-mobile, .vignette-art-off) .mod-root .workspace-leaf-content[data-type="empty"] .empty-state-container {
+    translate: none;
+  }
+}

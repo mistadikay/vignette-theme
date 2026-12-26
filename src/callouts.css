@@ -1,0 +1,105 @@
+/* Callouts. --vignette-callout is one colour: it gives the title, a pale fill and a mid-tone border.
+   Obsidian 1.12 and later versions store --callout-color in different formats, so it is not used here.
+   The lists hold Obsidian's own types and those of the nick-milo-callouts snippet; anything else is blue. */
+body .callout {
+  --vignette-callout: var(--color-blue);
+  --table-border-color: oklch(from var(--vignette-callout) var(--vignette-callout-line) h);
+  background-color: color-mix(in oklab, oklch(from var(--vignette-callout) var(--vignette-callout-fill) h) 60%, var(--vignette-page));
+  border-color: var(--table-border-color);
+}
+
+/* Lightness and share of the colour's strength. The fill is then warmed with some of the page's colour. */
+.theme-light {
+  --vignette-callout-fill: 0.9 calc(c * 0.3);
+  --vignette-callout-line: 0.78 calc(c * 0.45);
+}
+
+.theme-dark {
+  --vignette-callout-fill: 0.33 calc(c * 0.35);
+  --vignette-callout-line: 0.5 calc(c * 0.45);
+}
+
+body .callout :is(.callout-title, .callout-icon .svg-icon) {
+  color: var(--vignette-callout);
+}
+
+/* Obsidian 1.12 leaves the first and last margins inside a callout; later versions already remove them. */
+.callout-title-inner > :is(h1, h2, h3, h4, h5, h6),
+.callout-content > :last-child {
+  margin-block: 0;
+}
+
+.callout-content > :first-child {
+  margin-top: 4px;
+}
+
+body .callout:is(
+  [data-callout="activity"], [data-callout="joystick"], [data-callout="looks"], [data-callout="milestone"],
+  [data-callout="rainbow"], [data-callout="tower"]
+) {
+  --vignette-callout: var(--color-pink);
+}
+
+body .callout:is(
+  [data-callout="danger"], [data-callout="error"], [data-callout="bug"], [data-callout="failure"],
+  [data-callout="fail"], [data-callout="missing"], [data-callout="award"], [data-callout="cone"],
+  [data-callout="fingerprint"], [data-callout="fun"], [data-callout="watch"]
+) {
+  --vignette-callout: var(--color-red);
+}
+
+body .callout:is(
+  [data-callout="success"], [data-callout="check"], [data-callout="done"], [data-callout="bike"],
+  [data-callout="contact"], [data-callout="finances"], [data-callout="leaf"], [data-callout="sprout"],
+  [data-callout="train"], [data-callout="training"], [data-callout="trees"]
+) {
+  --vignette-callout: var(--color-green);
+}
+
+body .callout:is(
+  [data-callout="tip"], [data-callout="hint"], [data-callout="important"], [data-callout="blocks"],
+  [data-callout="cable-car"], [data-callout="camera"], [data-callout="castle"], [data-callout="combo"],
+  [data-callout="map"], [data-callout="planet"], [data-callout="play"], [data-callout="radar"],
+  [data-callout="recycle"], [data-callout="rocket"], [data-callout="user"]
+) {
+  --vignette-callout: var(--color-cyan);
+}
+
+body .callout:is(
+  [data-callout="question"], [data-callout="help"], [data-callout="faq"], [data-callout="warning"],
+  [data-callout="caution"], [data-callout="attention"], [data-callout="book"], [data-callout="boxes"],
+  [data-callout="career"], [data-callout="castleo"], [data-callout="compass"], [data-callout="keaton"],
+  [data-callout="shell"], [data-callout="tram-front"]
+) {
+  --vignette-callout: var(--color-orange);
+}
+
+body .callout:is(
+  [data-callout="quote"], [data-callout="cite"], [data-callout="box"], [data-callout="command"],
+  [data-callout="cross"], [data-callout="hexagon"], [data-callout="link"], [data-callout="mental"],
+  [data-callout="notes"], [data-callout="script"]
+) {
+  --vignette-callout: var(--vignette-faint);
+}
+
+body .callout:is(
+  [data-callout="example"], [data-callout="calendar"], [data-callout="globe"], [data-callout="industry"],
+  [data-callout="network"], [data-callout="orbit"], [data-callout="venetian"], [data-callout="video"]
+) {
+  --vignette-callout: var(--color-purple);
+}
+
+body .callout:is(
+  [data-callout="combine"], [data-callout="connect"], [data-callout="puzzle"], [data-callout="social"],
+  [data-callout="sparkles"], [data-callout="sun"], [data-callout="talk"]
+) {
+  --vignette-callout: var(--color-yellow);
+}
+
+body .callout:is(
+  [data-callout="abstract"], [data-callout="summary"], [data-callout="tldr"]
+) {
+  --vignette-callout: var(--vignette-accent);
+  --table-border-color: var(--vignette-accent-line);
+  background-color: color-mix(in oklab, var(--vignette-accent-fill) 50%, var(--vignette-page));
+}

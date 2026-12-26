@@ -1,0 +1,183 @@
+// Checks theme.css and the palettes. Run after a build: node test.mjs
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+const read = (file) => readFileSync(new URL(file, import.meta.url), 'utf8');
+const css = read('theme.css');
+const settings = read('src/settings.yaml');
+const palettes = JSON.parse(read('src/palettes.json'));
+const accents = JSON.parse(read('src/accents.json'));
+
+const channels = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const luminance = (rgb) => {
+  const [r, g, b] = rgb.map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrast = (a, b) => {
+  const [dark, light] = [luminance(a), luminance(b)].sort((x, y) => x - y);
+  return (light + 0.05) / (dark + 0.05);
+};
+const toLab = (rgb) => {
+  const [r, g, b] = rgb.map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+  const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+  const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  return [
+    0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+    1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+    0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+  ];
+};
+const fromLab = ([L, a, b]) => {
+  const [l, m, s] = [L + 0.3963377774 * a + 0.2158037573 * b, L - 0.1055613458 * a - 0.0638541728 * b, L - 0.0894841775 * a - 1.291485548 * b].map((v) => v ** 3);
+  return [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ].map((v) => Math.min(1, Math.max(0, v))).map((v) => 255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055));
+};
+// The colour behind a callout title, made the same way as in src/callouts.css.
+const calloutFill = (rgb, page, theme) => {
+  const [, lightness, strength] = css.match(new RegExp(`\\.theme-${theme} \\{\\s+--vignette-callout-fill: ([\\d.]+) calc\\(c \\* ([\\d.]+)\\)`)).map(Number);
+  const share = Number(css.match(/--vignette-callout-fill\) h\) (\d+)%/)[1]) / 100;
+  const [, a, b] = toLab(rgb);
+  const pale = [lightness, a * strength, b * strength];
+  return fromLab(toLab(page).map((v, i) => pale[i] * share + v * (1 - share)));
+};
+
+for (const [name, themes] of Object.entries(palettes)) {
+  for (const theme of ['light', 'dark']) {
+    const c = Object.fromEntries(Object.entries(themes[theme]).filter(([, v]) => typeof v === 'string').map(([k, v]) => [k, channels(v)]));
+    const hues = Object.entries(themes[theme].hues).map(([hue, hex]) => [hue, channels(hex)]);
+
+    test(`${name} ${theme}: text is readable (4.5 to 1)`, () => {
+      const pairs = [
+        ['deskText', 'desk'],
+        ...['sheet', 'side', 'alt'].flatMap((bg) => ['ink', 'muted', 'faint', 'accent'].map((fg) => [fg, bg])),
+        ['second', 'sheet'], ['bold', 'sheet'], ['italic', 'sheet'],
+        ['ink', 'mark'], ['accent', 'accentFill'],
+      ];
+      const low = pairs.map(([fg, bg]) => [`${fg} on ${bg}`, contrast(c[fg], c[bg]).toFixed(2)]).filter(([, ratio]) => ratio < 4.5);
+      assert.deepEqual(low, []);
+    });
+
+    test(`${name} ${theme}: hues are readable on the sheet, in code and as callout titles`, () => {
+      const low = [...hues, ['faint', c.faint]].flatMap(([hue, rgb]) => [
+        [`${hue} on sheet`, contrast(rgb, c.sheet)],
+        [`${hue} on alt`, contrast(rgb, c.alt)],
+        [`${hue} on its callout`, contrast(rgb, calloutFill(rgb, c.sheet, theme))],
+      ]).filter(([, ratio]) => ratio < 4.5).map(([pair, ratio]) => `${pair} ${ratio.toFixed(2)}`);
+      assert.deepEqual(low, []);
+    });
+  }
+}
+
+test('every picture is offered, and exactly one shows for each choice', () => {
+  const shared = ['scene', { meadow: 'stack', fells: 'sand', archipelago: 'linen', birches: 'kraft' }];
+  const styles = { paper: ['paper', { stockholm: 'stack', cranes: 'sand', village: 'linen', moose: 'kraft' }], painted: shared, objects: shared };
+  const classes = Object.entries(styles).flatMap(([style, [setting, scenes]]) => [`vignette-art-${style}`, ...Object.keys(scenes).map((s) => `vignette-${setting}-${s}`)]);
+  for (const value of [...classes, 'vignette-art-off']) {
+    assert.ok(settings.includes(`value: ${value}\n`), `${value} is not offered`);
+  }
+  // Selectors are a list of classes with :not() and one :is(): enough to work out which picture a body gets.
+  const rules = [...css.matchAll(/^(\.theme-\S.*?) \.mod-root .*::before \{\n  background-image: url\("data:image\/webp;base64,([\w+/=]+)"/gm)].map((m) => [m[1], m[2]]);
+  assert.equal(rules.length, 24);
+  assert.equal(new Set(rules.map(([, data]) => data)).size, 24);
+  const matches = (selector, classes) => {
+    const is = selector.match(/:is\((\.[\w-]+), (.*)\)$/);
+    if (is) return matches(selector.slice(0, is.index), classes) && (matches(is[1], classes) || matches(is[2], classes));
+    const without = [...selector.matchAll(/:not\(([^)]*)\)/g)].flatMap((m) => m[1].split(', '));
+    const needed = selector.replace(/:not\([^)]*\)/g, '').match(/\.[\w-]+/g) ?? [];
+    return needed.every((c) => classes.includes(c.slice(1))) && !without.some((c) => classes.includes(c.slice(1)));
+  };
+  const shown = (...classes) => rules.filter(([selector]) => matches(selector, classes)).map(([, data]) => data);
+  const file = (name) => readFileSync(new URL(`src/art/${name}.webp`, import.meta.url), 'base64');
+  for (const theme of ['light', 'dark']) {
+    assert.deepEqual(shown(`theme-${theme}`), [file(`paper-stockholm-${theme}`)], 'without Style Settings');
+    for (const [style, [setting, scenes]] of Object.entries(styles)) {
+      for (const [scene, variant] of Object.entries(scenes)) {
+        const picked = `vignette-${setting}-${scene}`;
+        const other = setting === 'paper' ? 'vignette-scene-birches' : 'vignette-paper-moose';
+        const expected = [file(`${style}-${scene}-${theme}`)];
+        assert.deepEqual(shown(`theme-${theme}`, `vignette-art-${style}`, `vignette-${setting}-variant`, other, `vignette-${theme}-${variant}`), expected);
+        assert.deepEqual(shown(`theme-${theme}`, `vignette-art-${style}`, picked, other, `vignette-${theme}-linen`), expected);
+        assert.deepEqual(shown(`theme-${theme}`, 'vignette-art-off', picked), []);
+        assert.deepEqual(shown(`theme-${theme}`, 'is-mobile', picked), []);
+      }
+    }
+  }
+});
+
+test('every accent is readable in every variant', () => {
+  const low = Object.entries(accents).flatMap(([name, themes]) => ['light', 'dark'].flatMap((theme) => Object.entries(palettes).flatMap(([variant, p]) => {
+    const { accent, accentFill } = Object.fromEntries(Object.entries(themes[theme]).map(([k, v]) => [k, channels(v)]));
+    const c = Object.fromEntries(['sheet', 'side', 'alt', 'desk'].map((k) => [k, channels(p[theme][k])]));
+    return [
+      ...['sheet', 'side', 'alt'].map((bg) => [`on ${bg}`, contrast(accent, c[bg]), 4.5]),
+      ['on its fill', contrast(accent, accentFill), 4.5],
+      ['on desk', contrast(accent, c.desk), 3],
+    ].filter(([, ratio, least]) => ratio < least).map(([pair, ratio]) => `${name} ${theme}, ${variant}: ${pair} ${ratio.toFixed(2)}`);
+  })));
+  assert.deepEqual(low, []);
+});
+
+test('focus outlines stand out (3 to 1)', () => {
+  const low = Object.entries(palettes).flatMap(([name, themes]) => ['light', 'dark'].flatMap((theme) => {
+    const c = themes[theme];
+    return ['sheet', 'side', 'alt', 'desk'].map((bg) => [`${name} ${theme}: accent on ${bg}`, contrast(channels(c.accent), channels(c[bg]))]);
+  })).filter(([, ratio]) => ratio < 3);
+  assert.deepEqual(low, []);
+});
+
+test('tooltips and messages do not keep the white text Obsidian gives them', () => {
+  const rule = css.match(/\.notice,\s*\.tooltip:not\(\.mod-error\),\s*\.cm-tooltip:is\(\.cm-completionInfo, \.cm-tooltip-docstring\)\s*\{([^}]*)\}/);
+  assert.match(rule?.[1] ?? '', /color: var\(--vignette-ink\)/);
+});
+
+test('buttons and fields look different, and all buttons are drawn the same way', () => {
+  const shared = css.match(/\nbutton \{([^}]*)\}/)?.[1] ?? '';
+  assert.match(shared, /--interactive-normal: var\(--vignette-button\)/);
+  assert.match(shared, /--input-shadow: none/);
+  assert.match(css, /--dropdown-background: var\(--vignette-page\)/);
+  for (const theme of ['light', 'dark']) assert.match(css, new RegExp(`\\.theme-${theme} \\{[^}]*--vignette-button: `));
+});
+
+test('works offline: no remote files', () => {
+  assert.deepEqual(css.match(/url\(\s*["']?(?!["']?data:)[^)]{0,60}/g) ?? [], []);
+  assert.doesNotMatch(css, /@import/);
+});
+
+test('no !important', () => {
+  assert.doesNotMatch(css, /!important/);
+});
+
+test('every --vignette-* value that is used is set', () => {
+  const set = new Set(css.match(/--vignette-[\w-]+(?=\s*:)/g));
+  const withoutFallback = [...css.matchAll(/var\((--vignette-[\w-]+)\)/g)].map((m) => m[1]);
+  assert.deepEqual([...new Set(withoutFallback)].filter((name) => !set.has(name)), []);
+});
+
+test('every font that is used is in the theme', () => {
+  const included = new Set([...css.matchAll(/@font-face \{\s+font-family: "([^"]+)"/g)].map((m) => m[1]));
+  const used = [...css.replace(/@font-face \{[^}]*\}/g, '').matchAll(/(?:font[\w-]*|--vignette-font[\w-]*): [^;{}]*?"([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(used.length > 0);
+  assert.deepEqual([...new Set(used)].filter((font) => !included.has(font)), []);
+});
+
+test('every setting has a rule, and every variant and accent is offered in the settings', () => {
+  const rules = css.slice(css.indexOf('*/', css.indexOf('@settings')));
+  const toggles = [...settings.matchAll(/id: (\S+)\n(?:(?!\n    -)[\s\S])*?type: class-toggle/g)].map((m) => m[1]);
+  assert.ok(toggles.length > 0);
+  assert.deepEqual(toggles.filter((id) => !rules.includes(`.${id}`)), []);
+  for (const name of Object.keys(accents)) {
+    assert.ok(settings.includes(`value: vignette-accent-${name}`), `vignette-accent-${name} is not offered`);
+    assert.ok(rules.includes(`.vignette-accent-${name}`), `vignette-accent-${name} has no colours`);
+  }
+  for (const name of Object.keys(palettes)) {
+    for (const theme of ['light', 'dark']) {
+      assert.ok(settings.includes(`value: vignette-${theme}-${name}`), `vignette-${theme}-${name} is not offered`);
+      assert.ok(rules.includes(`.vignette-${theme}-${name}`), `vignette-${theme}-${name} has no colours`);
+    }
+  }
+});

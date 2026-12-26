@@ -1,0 +1,213 @@
+name: Vignette
+id: vignette
+settings:
+    -
+        id: vignette-looks
+        title: Look
+        type: heading
+        level: 1
+    -
+        id: vignette-light
+        title: Light variant
+        type: class-select
+        allowEmpty: false
+        default: vignette-light-stack
+        options:
+            -
+                label: Stack
+                value: vignette-light-stack
+            -
+                label: Sand
+                value: vignette-light-sand
+            -
+                label: Linen
+                value: vignette-light-linen
+            -
+                label: Kraft
+                value: vignette-light-kraft
+    -
+        id: vignette-dark
+        title: Dark variant
+        type: class-select
+        allowEmpty: false
+        default: vignette-dark-stack
+        options:
+            -
+                label: Stack
+                value: vignette-dark-stack
+            -
+                label: Sand
+                value: vignette-dark-sand
+            -
+                label: Linen
+                value: vignette-dark-linen
+            -
+                label: Kraft
+                value: vignette-dark-kraft
+    -
+        id: vignette-accent
+        title: Accent colour
+        description: For links, tags and what is selected, in every variant. Vignette does not use the accent picked in Obsidian's own Appearance settings.
+        type: class-select
+        allowEmpty: false
+        default: vignette-accent-amber
+        options:
+            -
+                label: Amber
+                value: vignette-accent-amber
+            -
+                label: Clay
+                value: vignette-accent-clay
+            -
+                label: Moss
+                value: vignette-accent-moss
+            -
+                label: Blue
+                value: vignette-accent-blue
+            -
+                label: Plum
+                value: vignette-accent-plum
+            -
+                label: Graphite
+                value: vignette-accent-graphite
+    -
+        id: vignette-font
+        title: Text font
+        description: A font picked in Obsidian's own Appearance settings still wins.
+        type: class-select
+        allowEmpty: false
+        default: vignette-font-variant
+        options:
+            -
+                label: Same as the variant
+                value: vignette-font-variant
+            -
+                label: Source Serif
+                value: vignette-font-serif
+            -
+                label: Inter
+                value: vignette-font-inter
+            -
+                label: Source Sans
+                value: vignette-font-sans
+    -
+        id: vignette-no-grain
+        title: Turn off the paper grain
+        type: class-toggle
+    -
+        id: vignette-art-heading
+        title: New tab picture
+        description: Shown in an empty new tab on a computer, never behind a note.
+        type: heading
+        level: 1
+    -
+        id: vignette-art
+        title: Style
+        type: class-select
+        allowEmpty: false
+        default: vignette-art-paper
+        options:
+            -
+                label: Cut paper
+                value: vignette-art-paper
+            -
+                label: Painted
+                value: vignette-art-painted
+            -
+                label: Small objects
+                value: vignette-art-objects
+            -
+                label: No picture
+                value: vignette-art-off
+    -
+        id: vignette-paper
+        title: Cut paper scene
+        type: class-select
+        allowEmpty: false
+        default: vignette-paper-variant
+        options:
+            -
+                label: Same as the variant
+                value: vignette-paper-variant
+            -
+                label: Stockholm rooftops
+                value: vignette-paper-stockholm
+            -
+                label: Cranes by the lake
+                value: vignette-paper-cranes
+            -
+                label: Winter village
+                value: vignette-paper-village
+            -
+                label: Moose in the forest
+                value: vignette-paper-moose
+    -
+        id: vignette-scene
+        title: Painted or Small objects scene
+        description: In brackets is what Small objects shows.
+        type: class-select
+        allowEmpty: false
+        default: vignette-scene-variant
+        options:
+            -
+                label: Same as the variant
+                value: vignette-scene-variant
+            -
+                label: Meadow (wild flowers)
+                value: vignette-scene-meadow
+            -
+                label: Archipelago (coffee and a bun)
+                value: vignette-scene-archipelago
+            -
+                label: Birch forest (chanterelles)
+                value: vignette-scene-birches
+            -
+                label: Mountain lake (cloudberries)
+                value: vignette-scene-fells
+    -
+        id: vignette-writing
+        title: Writing
+        type: heading
+        level: 1
+    -
+        id: file-line-width
+        title: Line width
+        type: variable-number
+        default: 700
+        format: px
+    -
+        id: vignette-plain-emphasis
+        title: Plain bold and italic
+        description: Turns off the coloured bold and italic text.
+        type: class-toggle
+    -
+        id: vignette-plain-marks
+        title: Plain highlights
+        description: Even boxes in place of the slanted ends of a marker pen.
+        type: class-toggle
+    -
+        id: vignette-focus
+        title: Focus mode
+        description: Fades everything except the note until you point at it. You can give it a hotkey in Obsidian's Hotkeys settings.
+        type: class-toggle
+        addCommand: true
+    -
+        id: vignette-sidebar
+        title: Sidebar
+        type: heading
+        level: 1
+    -
+        id: vignette-buttons-top
+        title: File buttons at the top
+        description: The buttons above the file list, such as "New note". Off puts them below it.
+        type: class-toggle
+    -
+        id: vignette-plain-empty
+        title: Plain empty panels
+        description: Turns off the leaf and the feather in panels with nothing to show.
+        type: class-toggle
+    -
+        id: vignette-plain-folders
+        title: Plain folder icons
+        description: Turns off the folder colours.
+        type: class-toggle

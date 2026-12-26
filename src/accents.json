@@ -1,0 +1,22 @@
+{
+  "clay": {
+    "light": { "accent": "#96401F", "accentFill": "#F7DFD2", "accentLine": "#DDA58C" },
+    "dark": { "accent": "#F0AC8B", "accentFill": "#4C3226", "accentLine": "#8A5B46" }
+  },
+  "moss": {
+    "light": { "accent": "#42601F", "accentFill": "#E3EACB", "accentLine": "#A3B878" },
+    "dark": { "accent": "#B4D088", "accentFill": "#303A1D", "accentLine": "#66803B" }
+  },
+  "blue": {
+    "light": { "accent": "#2F5687", "accentFill": "#DCE6F0", "accentLine": "#93AECB" },
+    "dark": { "accent": "#A3C0EA", "accentFill": "#26344A", "accentLine": "#506D95" }
+  },
+  "plum": {
+    "light": { "accent": "#7C3B66", "accentFill": "#F1DDE8", "accentLine": "#CB9BB8" },
+    "dark": { "accent": "#E3A8CB", "accentFill": "#45293B", "accentLine": "#85536F" }
+  },
+  "graphite": {
+    "light": { "accent": "#4A4038", "accentFill": "#E6DCCB", "accentLine": "#A99A85" },
+    "dark": { "accent": "#DCCFBF", "accentFill": "#3F352C", "accentLine": "#7C6D5C" }
+  }
+}
