@@ -914,7 +914,8 @@ body:not(.vignette-plain-marks) :is(.markdown-rendered mark, .cm-s-obsidian span
 }
 
 /* A quote is set like an excerpt in a book: larger, no line beside it, a quotation mark in the margin. Quotes inside a
-   callout, a list or another quote stay small and keep the line. */
+   callout, a list or another quote stay small and keep the line. The editor indents the first line of each quote, so
+   the mark is on a second one. */
 body:not(.vignette-plain-details) .markdown-rendered blockquote:not(:is(.callout, li, blockquote) blockquote) {
   --blockquote-color: var(--vignette-ink);
   position: relative;
@@ -926,13 +927,13 @@ body:not(.vignette-plain-details) .markdown-rendered blockquote:not(:is(.callout
 
 body:not(.vignette-plain-details) .markdown-rendered blockquote:not(:is(.callout, li, blockquote) blockquote)::before,
 body:not(.vignette-plain-details) .is-live-preview .cm-content > :is(:first-child, :not(.HyperMD-quote, .cm-gap) + *).HyperMD-quote-1:not(.HyperMD-list-line, .HyperMD-callout)::after {
-  content: "\201C";
+  content: "\A\201C";
   position: absolute;
-  inset-block-start: 0.02em;
+  inset-block-start: -0.98em;
   inset-inline-start: var(--vignette-quote-start, 0);
   color: var(--vignette-accent-line);
   font: 600 3.4em / 1 "Vignette Serif";
-  text-indent: 0;
+  white-space: pre;
   pointer-events: none;
 }
 

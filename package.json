@@ -1,0 +1,16 @@
+{
+  "name": "vignette-theme",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test.mjs",
+    "lint": "stylelint theme.css --max-warnings 0"
+  },
+  "devDependencies": {
+    "stylelint": "^17.16.0",
+    "stylelint-config-obsidianmd": "^0.1.0"
+  }
+}
