@@ -42,8 +42,8 @@ body.is-mobile:is(.theme-light, .theme-dark) {
   --interactive-hover: var(--vignette-alt);
   --dropdown-background: var(--vignette-page);
   --dropdown-background-hover: var(--vignette-page);
-  --input-shadow: inset 0 0 0 1px var(--color-base-35);
-  --input-shadow-hover: inset 0 0 0 1px var(--color-base-50);
+  --input-shadow: inset 0 0 0 1px var(--vignette-field-line), var(--vignette-cut);
+  --input-shadow-hover: inset 0 0 0 1px var(--vignette-field-line-hover), var(--vignette-cut);
   --text-highlight-bg: var(--vignette-mark);
   --text-selection: color-mix(in srgb, var(--vignette-accent-line) 45%, transparent);
   --highlight-mix-blend-mode: normal;
@@ -103,8 +103,9 @@ body {
   --font-ui-small: 14px;
   --font-ui-medium: 16px;
   --line-height-normal: 1.6;
-  /* An average line has just under 90 characters. Each font needs a width of its own for that. */
-  --file-line-width: var(--vignette-measure-picked, var(--vignette-measure));
+  /* One width in every variant, so the page stays still when you switch. The narrowest font, Source Sans, gets
+     just under 90 characters on an average line, Inter about 85 and Source Serif about 84. */
+  --file-line-width: 650px;
 
   --h1-font: "Vignette Serif";
   --h2-font: "Vignette Serif";
@@ -125,8 +126,8 @@ body {
   --h5-letter-spacing: 0.08em;
   --inline-title-letter-spacing: -0.01em;
   --h1-letter-spacing: -0.01em;
-  --h1-weight: var(--vignette-heading-weight);
-  --h2-weight: var(--vignette-heading-weight);
+  --h1-weight: 600;
+  --h2-weight: 600;
   --h3-weight: 600;
   --h4-weight: 600;
   --h5-weight: 600;
@@ -184,17 +185,14 @@ body {
 
 body.vignette-font-serif {
   --vignette-font-picked: "Vignette Serif";
-  --vignette-measure-picked: 700px;
 }
 
 body.vignette-font-inter {
   --vignette-font-picked: "Vignette Inter";
-  --vignette-measure-picked: 680px;
 }
 
 body.vignette-font-sans {
   --vignette-font-picked: "Vignette Sans";
-  --vignette-measure-picked: 650px;
 }
 
 /* Text */
@@ -402,7 +400,8 @@ body:not(.vignette-plain-details) .markdown-source-view.mod-cm6 .task-list-label
   font-family: inherit;
 }
 
-.metadata-property[data-property-key="tags"] {
+.metadata-property[data-property-key="tags"],
+.multi-select-container:where(:not(.metadata-property *)) {
   --pill-color: var(--vignette-accent);
   --pill-background: var(--vignette-label);
   --pill-border-color: transparent;
@@ -510,6 +509,18 @@ body .callout-title + .callout-content {
   --code-background: var(--vignette-code);
 }
 
+/* Obsidian indents lists by the width of a zero, which differs in every font. This is that indent in Inter. */
+.markdown-rendered ul > li,
+.markdown-rendered ol > li {
+  margin-inline-start: 1.9em;
+}
+
+/* A tag is a label, not a word in the sentence, so it has the interface font. It also keeps its height in every variant. */
+a.tag,
+.cm-hashtag {
+  font-family: var(--font-interface);
+}
+
 /* Dataview draws a heavy line and larger text in its header. */
 .table-view-table.table-view-table > thead > tr > th {
   border-bottom: 0;
@@ -600,60 +611,145 @@ body:not(.is-mobile) .mod-root .embedded-backlinks > .nav-header > .nav-buttons-
   top: calc(21.8px - 23.33%);
 }
 
-/* Buttons and fields. A field (text box, dropdown) is a light page with an outline: something to fill in.
-   A button is a flat fill without an outline, and only the fill says how much it matters: the accent for the main one,
-   darker paper for the rest. The values are set on the button itself, so plugins that style their own buttons still can. */
+/* Buttons and fields. A button is an ink stamp on the page: an outline and words in ink, and the main one is solid ink.
+   It lies flat, so its life is in the ink. Point at it and more ink comes, press and the stamp goes down,
+   let go and a little ink runs out around it and dries.
+   A field (text box, dropdown) is cut into the page, with an outline: something to fill in.
+   The values are set on the button itself, so plugins that style their own buttons still can. */
 .theme-light {
-  --vignette-button: color-mix(in oklab, var(--vignette-line) 58%, var(--vignette-alt));
-  --vignette-button-hover: color-mix(in oklab, var(--vignette-line) 82%, var(--vignette-alt));
-  --vignette-button-pressed: var(--vignette-line);
-  --vignette-accent-pressed: color-mix(in oklab, var(--vignette-accent) 70%, var(--vignette-ink));
-  --vignette-danger-pressed: color-mix(in oklab, var(--color-red) 70%, var(--vignette-ink));
+  /* The outline of a field has a contrast of 3 to 1 with its paper, in every variant. */
+  --vignette-field-line: color-mix(in srgb, var(--vignette-line) 62%, var(--vignette-ink));
+  --vignette-main: color-mix(in oklab, var(--vignette-accent-line) 74%, var(--vignette-accent-fill));
+  --vignette-main-hover: color-mix(in oklab, var(--vignette-main) 94%, var(--vignette-accent));
+  --vignette-main-pressed: color-mix(in oklab, var(--vignette-main) 86%, var(--vignette-accent));
+  --vignette-main-text: var(--vignette-ink);
+  --vignette-danger: var(--color-red);
+  --vignette-stamp-hue: 100%;
+  --vignette-cut: inset 0 1px 3px rgba(70, 45, 10, 0.26);
 }
 
 .theme-dark {
-  --vignette-button: color-mix(in oklab, var(--vignette-line) 82%, var(--vignette-alt));
-  --vignette-button-hover: color-mix(in oklab, var(--vignette-line) 86%, var(--vignette-ink));
-  --vignette-button-pressed: color-mix(in oklab, var(--vignette-line) 40%, var(--vignette-alt));
-  --vignette-accent-pressed: color-mix(in oklab, var(--vignette-accent) 84%, var(--vignette-page));
-  --vignette-danger-pressed: color-mix(in oklab, var(--color-red) 84%, var(--vignette-page));
+  --vignette-field-line: color-mix(in srgb, var(--vignette-line) 70%, var(--vignette-ink));
+  --vignette-main: var(--vignette-accent);
+  --vignette-main-hover: color-mix(in oklab, var(--vignette-main) 90%, #FFF);
+  --vignette-main-pressed: color-mix(in oklab, var(--vignette-main) 86%, var(--vignette-desk));
+  --vignette-main-text: #191714;
+  --vignette-danger: #B3513E;
+  /* On the lighter dark cards the accent alone is too dim for words. */
+  --vignette-stamp-hue: 84%;
+  --vignette-cut: inset 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
-button {
-  --interactive-normal: var(--vignette-button);
-  --interactive-hover: var(--vignette-button-hover);
-  --input-shadow: none;
-  --input-shadow-hover: none;
-  --background-modifier-error-hover: color-mix(in oklab, var(--color-red) 82%, var(--vignette-ink));
+/* Obsidian animates the knob of a switch and a slider like glass on a Mac. Here it is a solid piece of paper:
+   it goes down when you press it, and a slider's knob gets a ring of ink. */
+body:not(.is-mobile) {
+  --input-height: 32px;
+  --toggle-background-hover: color-mix(in srgb, var(--background-modifier-border-hover) 82%, var(--vignette-ink));
+  --toggle-background-enabled-hover: color-mix(in srgb, var(--vignette-accent) 84%, var(--vignette-ink));
+  --toggle-thumb-color: #FFFCF6;
+  --toggle-thumb-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --toggle-thumb-shadow-active: 0 0 1px rgba(0, 0, 0, 0.3);
+  --toggle-thumb-opacity-active: 1;
+  --toggle-thumb-scale-active: 0.86;
+  --slider-thumb-background: #FFFCF6;
+  --slider-thumb-shadow: 0 0 0 0.5px rgba(40, 25, 5, 0.3), 0 1px 3px rgba(40, 25, 5, 0.3), 0 0 0 0 transparent;
+  --slider-thumb-shadow-hover: 0 0 0 0.5px rgba(40, 25, 5, 0.3), 0 1px 3px rgba(40, 25, 5, 0.3), 0 0 0 4px color-mix(in srgb, var(--vignette-accent) 18%, transparent);
+  --slider-thumb-shadow-active: 0 0 0 0.5px rgba(40, 25, 5, 0.3), 0 1px 3px rgba(40, 25, 5, 0.3), 0 0 0 7px color-mix(in srgb, var(--vignette-accent) 26%, transparent);
+  --slider-thumb-opacity-active: 1;
+  --slider-thumb-scale-active: 1.05;
+}
+
+button,
+.stepper {
+  --vignette-stamp: color-mix(in srgb, var(--vignette-accent) var(--vignette-stamp-hue), var(--vignette-ink));
+  --text-color: var(--vignette-stamp);
+  --interactive-normal: color-mix(in srgb, var(--vignette-stamp) 5%, transparent);
+  --interactive-hover: color-mix(in srgb, var(--vignette-stamp) 14%, transparent);
+  --input-shadow: inset 0 0 0 1.25px color-mix(in srgb, var(--vignette-stamp) 60%, transparent), 0 0 0 6px transparent;
+  --input-shadow-hover: inset 0 0 0 1.5px var(--vignette-stamp), 0 0 0 6px transparent;
 }
 
 button:not(.clickable-icon) {
-  --input-font-weight: 560;
+  --input-font-weight: 600;
+  transition: background-color 0.3s ease-out, color 0.2s ease-out, box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1), scale 0.35s cubic-bezier(0.34, 1.7, 0.5, 1);
 }
 
-button:active {
-  --interactive-hover: var(--vignette-button-pressed);
-  --interactive-accent-hover: var(--vignette-accent-pressed);
-  --background-modifier-error-hover: var(--vignette-danger-pressed);
+button:not(.clickable-icon):hover {
+  --text-color: color-mix(in srgb, var(--vignette-stamp) 65%, var(--vignette-ink));
+  transition-duration: 0.12s, 0.12s, 0.55s, 0.35s;
+}
+
+body:not(.is-mobile) button:not(.clickable-icon, .stepper-button) {
+  padding-inline: 14px;
+}
+
+button:active,
+.stepper:active {
+  --interactive-hover: color-mix(in srgb, var(--vignette-stamp) 22%, transparent);
+  --input-shadow-hover: inset 0 0 0 1.5px var(--vignette-stamp), 0 0 0 1px color-mix(in srgb, var(--vignette-stamp) 50%, transparent);
+}
+
+button:not(.clickable-icon):active {
+  --text-color: color-mix(in srgb, var(--vignette-stamp) 20%, var(--vignette-ink));
+}
+
+button:not(.clickable-icon, .stepper-button, :disabled, [aria-disabled="true"]):active {
+  scale: 0.96;
+  transition-duration: 0.05s;
+}
+
+button.mod-cta {
+  --interactive-accent: var(--vignette-main);
+  --interactive-accent-hover: var(--vignette-main-hover);
+  --text-on-accent: var(--vignette-main-text);
+}
+
+button.mod-cta:active {
+  --interactive-accent-hover: var(--vignette-main-pressed);
+}
+
+button:is(.mod-warning, .mod-destructive.mod-cta) {
+  --vignette-stamp: var(--vignette-danger);
+  --background-modifier-error: var(--vignette-danger);
+  --background-modifier-error-hover: color-mix(in oklab, var(--vignette-danger) 92%, #000);
+  --text-on-accent: #FFF8EF;
+  --text-color: #FFF8EF;
+}
+
+button:is(.mod-warning, .mod-destructive.mod-cta):active {
+  --background-modifier-error-hover: color-mix(in oklab, var(--vignette-danger) 82%, #000);
+}
+
+button:is(.mod-cta, .mod-warning) {
+  --input-shadow: inset 0 0 0 1.5px transparent, 0 0 0 6px transparent;
+}
+
+button.mod-cta:not(.mod-destructive):is(:hover, :active) {
+  --text-color: var(--vignette-main-text);
+}
+
+button:is(.mod-warning, .mod-destructive.mod-cta):is(:hover, :active) {
+  --text-color: #FFF8EF;
+}
+
+button.mod-destructive {
+  --text-color: var(--vignette-stamp);
 }
 
 button.mod-destructive:not(.mod-cta) {
-  --text-color: color-mix(in oklab, var(--text-error) 75%, var(--vignette-ink));
-  background-color: color-mix(in oklab, var(--color-red) 14%, var(--vignette-alt));
+  --vignette-stamp: color-mix(in oklab, var(--text-error) 75%, var(--vignette-ink));
+  background-color: var(--interactive-normal);
 }
 
 button.mod-destructive:not(.mod-cta):hover {
-  background-color: color-mix(in oklab, var(--color-red) 18%, var(--vignette-alt));
-}
-
-button.mod-destructive:not(.mod-cta):active {
-  background-color: color-mix(in oklab, var(--color-red) 22%, var(--vignette-alt));
+  background-color: var(--interactive-hover);
 }
 
 button:is(:disabled, [aria-disabled="true"]) {
-  --interactive-hover: var(--vignette-button);
-  --interactive-accent-hover: var(--vignette-accent);
+  --interactive-hover: var(--interactive-normal);
+  --interactive-accent-hover: var(--vignette-main);
   --background-modifier-error-hover: var(--background-modifier-error);
+  --input-shadow-hover: var(--input-shadow);
 }
 
 :is(button, input, textarea):disabled,
@@ -661,20 +757,210 @@ button[aria-disabled="true"] {
   opacity: 0.5;
 }
 
-button:not(.clickable-icon):focus-visible {
-  outline: 2px solid var(--vignette-accent);
-  outline-offset: 2px;
+body:not(.is-mobile) :is(.setting-item-control, .search-input-container) > input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="number"]):not(:focus, :active),
+body:not(.is-mobile) .setting-item-control > textarea:not(:focus, :active) {
+  box-shadow: var(--vignette-cut);
+}
+
+/* Minus and plus are one stamp in two halves. The half you use takes the ink, the outline belongs to both. */
+.stepper {
+  --stepper-background: var(--interactive-normal);
+  --stepper-background-hover: var(--interactive-hover);
+  --stepper-divider-color: color-mix(in srgb, var(--vignette-stamp) 45%, transparent);
+}
+
+.stepper::after {
+  transition: box-shadow 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stepper:hover::after {
+  box-shadow: var(--input-shadow-hover);
+}
+
+.stepper:active::after {
+  transition-duration: 0.05s;
+}
+
+.stepper .stepper-button {
+  color: var(--text-color);
+}
+
+.stepper .stepper-button:focus-visible {
+  outline-offset: -3px;
   box-shadow: none;
 }
 
-body:not(.is-mobile) :is(input, textarea) {
-  --background-modifier-border: var(--color-base-35);
-  --background-modifier-border-hover: var(--color-base-50);
+/* Filters are small stamps too: the chosen one is solid ink, like the main button. */
+.setting-group-filter:not(.is-active, .mod-error) {
+  border-color: color-mix(in srgb, var(--vignette-accent) 45%, transparent);
+  color: var(--vignette-accent);
+}
+
+.setting-group-filter:not(.mod-error),
+.setting-hotkey.mod-active,
+.setting-item-control.mod-hotkey input {
+  --interactive-accent: var(--vignette-main);
+  --text-on-accent: var(--vignette-main-text);
+}
+
+.setting-group-filter:not(.is-active, .mod-error):hover {
+  border-color: var(--vignette-accent);
+  background-color: color-mix(in srgb, var(--vignette-accent) 10%, transparent);
+}
+
+/* What is too small or too quiet for a stamp still goes down: icons, filters, toolbar buttons, colours and the cross in a search box. */
+:is(.setting-group-filter, .text-icon-button, input[type="color"], .search-input-clear-button),
+:is(.setting-item-control .clickable-icon, .input-right-decorator, .setting-add-hotkey-button, .setting-restore-hotkey-button, .setting-hotkey-icon, .multi-select-pill-remove-button, .canvas-control-item, .stepper-button) > svg {
+  transition: background-color 0.14s ease-out, border-color 0.14s ease-out, color 0.14s ease-out, opacity 0.14s ease-out, scale 0.35s cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+
+:is(.setting-group-filter, .text-icon-button:not(.is-disabled)):active {
+  scale: 0.96;
+  transition-duration: 0.05s;
+}
+
+:is(input[type="color"], .search-input-clear-button):active,
+:is(.setting-item-control .clickable-icon, .input-right-decorator, .setting-add-hotkey-button, .setting-restore-hotkey-button, .setting-hotkey-icon, .multi-select-pill-remove-button, .canvas-control-item, .stepper-button):not([aria-disabled="true"], :disabled):active > svg {
+  scale: 0.8;
+  transition-duration: 0.05s;
+}
+
+/* A dropdown takes a little ink while you press it. */
+:is(select, .combobox-button, .dropdown):not(:disabled, .mod-disabled):active {
+  background-color: color-mix(in srgb, var(--vignette-accent) 10%, var(--vignette-page));
+}
+
+/* These float above a canvas or a list. They are paper, not a field cut into it. */
+.canvas-control-group,
+.canvas-card-menu,
+.search-result-file-match-destination-file {
+  --input-shadow: 0 2px 6px -1px var(--background-modifier-box-shadow);
+  --input-shadow-hover: var(--input-shadow);
+}
+
+/* Fields that Obsidian leaves to the system. No weight, so a plugin's own style wins. */
+:where(input:not([type]), input:is([type="url"], [type="tel"], [type="time"], [type="month"], [type="week"])) {
+  height: var(--input-height);
+  padding: var(--input-padding);
+  border: 1px solid var(--vignette-field-line);
+  border-radius: var(--input-radius);
+  background-color: var(--vignette-page);
+  color: var(--vignette-ink);
+  font-family: inherit;
+  font-size: var(--font-ui-small);
+}
+
+:where(input:not([type]), input:is([type="url"], [type="tel"], [type="time"], [type="month"], [type="week"])):hover {
+  border-color: var(--vignette-field-line-hover, var(--vignette-field-line));
+}
+
+:where(input[type="file"]) {
+  color: var(--vignette-muted);
+  font-family: var(--font-interface);
+  font-size: var(--font-ui-small);
+}
+
+:where(input:not([type]), input:is([type="url"], [type="tel"], [type="time"], [type="month"], [type="week"])):focus {
+  border-color: var(--vignette-accent);
+  outline: 2px solid var(--vignette-focus, var(--vignette-accent));
+  outline-offset: 0;
+}
+
+:where(input[type="file"])::file-selector-button {
+  height: var(--input-height);
+  margin-inline-end: 10px;
+  padding-inline: 14px;
+  border: 1.25px solid color-mix(in srgb, var(--vignette-accent) 60%, transparent);
+  border-radius: var(--input-radius);
+  background-color: color-mix(in srgb, var(--vignette-accent) 5%, transparent);
+  color: var(--vignette-accent);
+  font: 600 var(--font-ui-small) var(--font-interface);
+}
+
+:where(input[type="file"])::file-selector-button:hover {
+  border-color: var(--vignette-accent);
+  background-color: color-mix(in srgb, var(--vignette-accent) 14%, transparent);
+}
+
+/* A tick box goes down when you press it, also in a note. */
+input:is([type="checkbox"], [type="radio"]) {
+  transition: box-shadow 0.15s ease-in-out, background-color 0.15s ease-out, scale 0.35s cubic-bezier(0.34, 1.7, 0.5, 1);
+}
+
+input:is([type="checkbox"], [type="radio"]):not(:checked):hover {
+  background-color: color-mix(in srgb, var(--vignette-accent) 14%, transparent);
+}
+
+input:is([type="checkbox"], [type="radio"]):active {
+  scale: 0.84;
+  transition-duration: 0.05s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:not(.clickable-icon),
+  button:not(.clickable-icon):hover,
+  .stepper::after,
+  :is(.setting-group-filter, .text-icon-button, input[type="color"], .search-input-clear-button),
+  :is(.setting-item-control .clickable-icon, .input-right-decorator, .setting-add-hotkey-button, .setting-restore-hotkey-button, .setting-hotkey-icon, .multi-select-pill-remove-button, .canvas-control-item, .stepper-button) > svg,
+  input:is([type="checkbox"], [type="radio"]) {
+    transition: none;
+  }
+
+  button:not(.clickable-icon, .stepper-button, :disabled, [aria-disabled="true"]):active,
+  :is(.setting-group-filter, .text-icon-button:not(.is-disabled)):active,
+  :is(input[type="color"], .search-input-clear-button):active,
+  :is(.setting-item-control .clickable-icon, .input-right-decorator, .setting-add-hotkey-button, .setting-restore-hotkey-button, .setting-hotkey-icon, .multi-select-pill-remove-button, .canvas-control-item, .stepper-button):not([aria-disabled="true"], :disabled):active > svg,
+  input:is([type="checkbox"], [type="radio"]):active {
+    scale: none;
+  }
+}
+
+button:not(.clickable-icon):focus-visible,
+:is(.checkbox-container, .clickable-icon, .text-icon-button, .setting-group-filter, .vertical-tab-nav-item):focus-visible,
+input[type="color"]:focus-visible {
+  outline: 2px solid var(--vignette-accent);
+  outline-offset: 2px;
+}
+
+button:not(.clickable-icon):focus-visible {
+  box-shadow: var(--input-shadow);
+}
+
+/* One ring for keyboard focus, so Obsidian's own is off. */
+:is(.clickable-icon, .text-icon-button, .text-icon-button.mod-pill, .vertical-tab-nav-item):focus-visible {
+  box-shadow: none;
+}
+
+input[type="color"] {
+  --input-border-width-focus: 0px;
+  border-radius: 50%;
+}
+
+input[type="radio"] {
+  --checkbox-color-hover: var(--vignette-accent);
+}
+
+:is(.multi-select-container, .formula-editor):is(:focus, :focus-within, :active) {
+  border-color: var(--vignette-accent);
+}
+
+.combobox-button:is(.has-focus, :focus-visible) {
+  background-color: var(--vignette-page);
+}
+
+.stepper .stepper-button:is(:disabled, [aria-disabled="true"]) > svg {
+  opacity: 0.4;
+}
+
+body:not(.is-mobile) :is(input, textarea, .multi-select-container, .formula-editor) {
+  --background-modifier-border: var(--vignette-field-line);
+  --background-modifier-border-hover: var(--vignette-field-line-hover);
   --background-modifier-border-focus: var(--vignette-focus);
 }
 
 body:not(.is-mobile) {
   --vignette-focus: color-mix(in srgb, var(--vignette-accent) 40%, transparent);
+  --vignette-field-line-hover: color-mix(in srgb, var(--vignette-line) 25%, var(--vignette-ink));
 }
 
 textarea:is(:focus, :active),
@@ -710,6 +996,25 @@ input:is([type="text"], [type="search"], [type="email"], [type="password"], [typ
 .notice,
 .cm-tooltip:is(.cm-completionInfo, .cm-tooltip-docstring) {
   box-shadow: 0 0 0 1px var(--vignette-line), 0 2px 8px var(--background-modifier-box-shadow);
+}
+
+/* Messages start 10 px below the tabs or the title bar, the same gap as to the edge of the window.
+   Obsidian counts from the top of the window, so there they lie half on the bar. */
+body:not(.is-mobile, .starter) .notice-container {
+  top: var(--header-height);
+}
+
+body.is-frameless:not(.is-mobile, .starter, .is-hidden-frameless, .is-fullscreen) .notice-container {
+  top: calc(var(--titlebar-height) + var(--header-height));
+}
+
+/* Settings in a window of their own have no tabs. */
+body.is-popout-modal:not(.is-mobile, .starter) .notice-container {
+  top: 0;
+}
+
+body.is-popout-modal.is-frameless:not(.is-mobile, .starter, .is-fullscreen) .notice-container {
+  top: var(--titlebar-height);
 }
 
 .theme-light .notice progress[value]::-webkit-progress-bar {
@@ -806,7 +1111,7 @@ input:is([type="text"], [type="search"], [type="email"], [type="password"], [typ
 
 /* The Tasks plugin leaves its search box unstyled. */
 .plugin-tasks-toolbar label input {
-  border: 1px solid var(--color-base-35);
+  border: 1px solid var(--vignette-field-line);
   border-radius: var(--input-radius);
   background-color: var(--vignette-page);
   color: var(--vignette-ink);
@@ -873,8 +1178,9 @@ body.vignette-plain-folders .nav-files-container > div > .nav-folder {
   display: none;
 }
 
-/* What is selected has a soft tint. The open note and its tab have a look of their own, picked in the settings: a slip of
-   paper (without a class, so also without Style Settings), a pen line, a brush stroke, a sheet with a lifted
+/* Two things look different on purpose. What you pass while choosing, in a menu or the command palette, has a soft tint.
+   What is open now has a look picked in the settings, wherever it is: the note in a list, its tab, and the page in the
+   settings window. It is a slip of paper (without a class, so also without Style Settings), a pen line, a brush stroke, a sheet with a lifted
    corner, or a fill with an outline. */
 body {
   --vignette-selected: color-mix(in srgb, var(--vignette-accent-fill) 60%, transparent);
@@ -907,36 +1213,35 @@ body.vignette-open-outline {
   --vignette-slip-shadow: inset 0 0 0 1px var(--vignette-line);
 }
 
-body.vignette-open-outline .nav-file-title.is-active,
+body.vignette-open-outline :is(.tree-item-self, .nav-file-title, .vertical-tab-nav-item:where(body:not(.is-phone) *), .modal-sidebar-list-item, .version-group-item).is-active,
 body.vignette-open-outline.is-focused .mod-root .mod-active .workspace-tab-header.is-active .workspace-tab-header-inner {
   --vignette-slip: var(--vignette-accent-fill);
   --vignette-slip-shadow: inset 0 0 0 1px var(--vignette-accent-line);
 }
 
-body:not(.is-phone) .vertical-tab-nav-item.is-active,
 .suggestion-item.is-selected {
   background-color: var(--vignette-selected);
 }
 
-body:not(.vignette-open-pen, .vignette-open-wash, .vignette-open-corner) .nav-file-title.is-active,
-body:not(.vignette-open-pen, .vignette-open-wash, .vignette-open-corner, .is-grabbing) .nav-file-title.is-active:hover {
+body:not(.vignette-open-pen, .vignette-open-wash, .vignette-open-corner) :is(.tree-item-self, .nav-file-title, .vertical-tab-nav-item:where(body:not(.is-phone) *), .modal-sidebar-list-item, .version-group-item).is-active,
+body:not(.vignette-open-pen, .vignette-open-wash, .vignette-open-corner, .is-grabbing) :is(.tree-item-self, .nav-file-title, .vertical-tab-nav-item:where(body:not(.is-phone) *), .modal-sidebar-list-item, .version-group-item).is-active:hover {
   background-color: var(--vignette-slip);
   box-shadow: var(--vignette-slip-shadow);
 }
 
 /* The line starts under the name, after the page icon. A picked icon is outside the name, so there it starts at once. */
-body.vignette-open-pen .nav-file-title.is-active,
-body.vignette-open-pen:not(.is-grabbing) .nav-file-title.is-active:hover {
+body.vignette-open-pen :is(.tree-item-self, .nav-file-title, .vertical-tab-nav-item:where(body:not(.is-phone) *), .modal-sidebar-list-item, .version-group-item).is-active,
+body.vignette-open-pen:not(.is-grabbing) :is(.tree-item-self, .nav-file-title, .vertical-tab-nav-item:where(body:not(.is-phone) *), .modal-sidebar-list-item, .version-group-item).is-active:hover {
   background-color: transparent;
 }
 
-body.vignette-open-pen .nav-file-title.is-active > .nav-file-title-content {
+body.vignette-open-pen :is(.tree-item-self, .nav-file-title, .vertical-tab-nav-item:where(body:not(.is-phone) *), .modal-sidebar-list-item, .version-group-item).is-active > :is(.tree-item-inner, .nav-file-title-content, .vertical-tab-nav-item-title) {
   position: relative;
   margin-block-end: -4px;
   padding-block-end: 4px;
 }
 
-body.vignette-open-pen .nav-file-title.is-active:not(.is-being-renamed) > .nav-file-title-content::after,
+body.vignette-open-pen :is(.tree-item-self, .nav-file-title, .vertical-tab-nav-item:where(body:not(.is-phone) *), .modal-sidebar-list-item, .version-group-item).is-active:not(.is-being-renamed) > :is(.tree-item-inner, .nav-file-title-content, .vertical-tab-nav-item-title)::after,
 body.vignette-open-pen:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title::after {
   content: "";
   position: absolute;
@@ -969,14 +1274,14 @@ body.vignette-open-pen:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacke
 }
 
 /* The shape is behind the name, so the ring for keyboard focus stays whole around the row. */
-body:is(.vignette-open-wash, .vignette-open-corner) .nav-file-title.is-active,
-body:is(.vignette-open-wash, .vignette-open-corner):not(.is-grabbing) .nav-file-title.is-active:hover {
+body:is(.vignette-open-wash, .vignette-open-corner) :is(.tree-item-self, .nav-file-title, .vertical-tab-nav-item:where(body:not(.is-phone) *), .modal-sidebar-list-item, .version-group-item).is-active,
+body:is(.vignette-open-wash, .vignette-open-corner):not(.is-grabbing) :is(.tree-item-self, .nav-file-title, .vertical-tab-nav-item:where(body:not(.is-phone) *), .modal-sidebar-list-item, .version-group-item).is-active:hover {
   position: relative;
   isolation: isolate;
   background-color: transparent;
 }
 
-body:is(.vignette-open-wash, .vignette-open-corner) .nav-file-title.is-active::before {
+body:is(.vignette-open-wash, .vignette-open-corner) :is(.tree-item-self, .nav-file-title, .vertical-tab-nav-item:where(body:not(.is-phone) *), .modal-sidebar-list-item, .version-group-item).is-active::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -985,16 +1290,16 @@ body:is(.vignette-open-wash, .vignette-open-corner) .nav-file-title.is-active::b
 }
 
 /* A brush stroke that fades out after the name. */
-body.vignette-open-wash .nav-file-title.is-active::before {
+body.vignette-open-wash :is(.tree-item-self, .nav-file-title, .vertical-tab-nav-item:where(body:not(.is-phone) *), .modal-sidebar-list-item, .version-group-item).is-active::before {
   background-color: color-mix(in srgb, var(--vignette-accent-line) 75%, var(--vignette-accent-fill));
   mask: var(--vignette-stroke) center / 100% 100% no-repeat;
 }
 
-.theme-dark.vignette-open-wash .nav-file-title.is-active::before {
+.theme-dark.vignette-open-wash :is(.tree-item-self, .nav-file-title, .vertical-tab-nav-item:where(body:not(.is-phone) *), .modal-sidebar-list-item, .version-group-item).is-active::before {
   background-color: color-mix(in srgb, var(--vignette-accent-line) 65%, var(--vignette-accent-fill));
 }
 
-body.vignette-open-wash.mod-rtl .nav-file-title.is-active::before {
+body.vignette-open-wash.mod-rtl :is(.tree-item-self, .nav-file-title, .vertical-tab-nav-item:where(body:not(.is-phone) *), .modal-sidebar-list-item, .version-group-item).is-active::before {
   scale: -1 1;
 }
 
@@ -1019,13 +1324,13 @@ body.vignette-open-corner {
   --vignette-sheet-under: rgba(0, 0, 0, 0.95);
 }
 
-body.vignette-open-corner .nav-file-title.is-active::before {
+body.vignette-open-corner :is(.tree-item-self, .nav-file-title, .vertical-tab-nav-item:where(body:not(.is-phone) *), .modal-sidebar-list-item, .version-group-item).is-active::before {
   border-radius: var(--radius-m) var(--radius-m) 72px var(--radius-m) / var(--radius-m) var(--radius-m) 7px var(--radius-m);
   background-image: linear-gradient(to right, var(--vignette-sheet) 55%, var(--vignette-sheet-lit));
   box-shadow: 0 0 1px rgba(70, 45, 10, 0.45), 0 1px 2px rgba(70, 45, 10, 0.16);
 }
 
-body.vignette-open-corner .nav-file-title.is-active::after {
+body.vignette-open-corner :is(.tree-item-self, .nav-file-title, .vertical-tab-nav-item:where(body:not(.is-phone) *), .modal-sidebar-list-item, .version-group-item).is-active::after {
   content: "";
   position: absolute;
   z-index: -2;
@@ -1039,10 +1344,29 @@ body.vignette-open-corner .nav-file-title.is-active::after {
   transform-origin: 0 100%;
 }
 
-body:not(.is-phone) .vertical-tab-nav-item.is-active {
+:is(.tree-item-self, .nav-file-title, .vertical-tab-nav-item:where(body:not(.is-phone) *), .modal-sidebar-list-item, .version-group-item).is-active {
+  --text-on-accent: var(--vignette-muted);
+  --nav-collapse-icon-color: var(--vignette-accent);
   border-radius: var(--radius-m);
   color: var(--vignette-accent);
   font-weight: 600;
+}
+
+/* The settings have the same paper as the main window: the list of pages on the paper of the sidebar, the page itself on the
+   paper of a note. */
+body:not(.is-mobile) .modal {
+  --modal-sidebar-background: var(--vignette-side);
+}
+
+body:not(.is-mobile) .modal.mod-settings {
+  --divider-color: var(--vignette-line);
+}
+
+/* The chosen theme or plugin in the list of community ones. */
+body .community-item.is-selected,
+body .community-item:hover.is-selected:hover {
+  border-color: var(--vignette-accent-line);
+  background-color: var(--vignette-selected);
 }
 
 /* The scrollbar takes the place of the right padding, so rows sit evenly between both edges. */
@@ -1063,6 +1387,12 @@ body.codeblock-customizer .markdown-source-view {
 
 body.codeblock-customizer :is(.cm-inline-code, :not(pre) > code) {
   --codeblock-customizer-inline-code-background-color: var(--vignette-code);
+}
+
+/* Its search box lies in a card of the settings, which would draw a second outline around it. */
+.cbc-settings-firstrow-search > .setting-item {
+  border: 0;
+  background-color: transparent;
 }
 
 /* Desktop layout: panels lie on the desk. Phones and tablets keep Obsidian's own layout. */

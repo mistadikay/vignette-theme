@@ -50,13 +50,15 @@ Amber is the default, because it is the paper's own colour, only deeper. The acc
 
 The accent has one job: it marks what you can follow and where you are.
 
-![A file name at rest, pointed at, and selected](docs/states.webp)
+![A name at rest, pointed at, next in a menu, and open](docs/states.webp)
 
-Pointing at something only darkens it. Selecting it adds a soft tint of the accent, without an outline. This is the same in settings, menus and the command palette, so you learn it once.
+Pointing at something only darkens it. While you choose from a menu or the command palette, a soft tint of the accent shows what Enter will pick. It passes, so it stays light.
+
+What is open stays, so it gets the stronger look described next. That goes for the open note, its tab and the open page in settings. One look means one thing, so you learn it once.
 
 ### The open note
 
-The note you have open is the one thing you look for all day, so it gets a look of its own. The file list and the tabs always match, because it is one note.
+The note you have open is the one thing you look for all day, so it gets a look of its own. The file list and the tabs always match, because it is one note. The list of pages in settings follows the same look.
 
 ![The same note in two looks. On the left a brush stroke behind its name in the file list and a brush line under its name in the tabs. On the right a sheet with a lifted corner, and tabs like a pile of paper. Light above, dark below](docs/pairs.webp)
 
@@ -86,9 +88,9 @@ Butterick would [stop at two or three levels](https://practicaltypography.com/he
 
 ### Length of a line
 
-An average line has just under 90 characters. At the end of each line your eye travels back to find the next one, and the longer the way, the easier it is to land on the wrong line. Butterick advises [an average of 45 to 90 characters](https://practicaltypography.com/line-length.html). Vignette uses the top of that range, so you scroll less.
+An average line has between 80 and 90 characters, depending on the font. At the end of each line your eye travels back to find the next one, and the longer the way, the easier it is to land on the wrong line. Butterick advises [an average of 45 to 90 characters](https://practicaltypography.com/line-length.html). Vignette uses the top of that range, so you scroll less.
 
-Letters are not equally wide in every font, so the width follows the font: 680 px in Inter, 700 px in Source Serif and 650 px in Source Sans. You can set your own in the settings.
+The page is 650 px wide in every variant. Letters are not equally wide in every font, and this is the width where the narrowest of the three, Source Sans, stays under 90. You can set your own in the settings.
 
 ### Space between lines
 
@@ -119,11 +121,25 @@ There are three corner sizes. Paper that lies on the page is cut almost square, 
 
 ## Buttons and fields
 
-![Two outlined fields beside two flat buttons, in light and in dark](docs/controls.webp)
+![A text box and a dropdown beside two buttons, and the same button pointed at, pressed and let go, in light and in dark](docs/controls.webp)
 
-A field is light with an outline, like a line on a form. A button is a flat patch of colour without one.
+A button is an ink stamp. It is printed on the page, so it has no shadow and no paper of its own: only an outline and words in the accent. That keeps it apart from the things that are paper, such as an open tab, and from the fields.
 
-All buttons are one family: same corners, same height, same weight of letter. Only the fill changes. The main action gets the accent, the others get darker paper, and deleting gets red.
+The main button is a stamp in solid ink, softened so that dark text is easy to read on it. Deleting is red.
+
+A flat button still has to feel like something you can press, and [it should show that it heard you](https://www.nngroup.com/articles/button-states-communicate-interaction/). Here the ink does that:
+
+- **Point at it** and more ink comes. The outline and the fill get stronger.
+- **Press it** and the stamp goes down in a twentieth of a second. Anything [faster than a tenth](https://www.nngroup.com/articles/powers-of-10-time-scales-in-ux/) feels like your own hand did it.
+- **Let go** and it springs back, while a ring of ink runs out around it and dries. This part is slower, about half a second, because nobody is waiting for it.
+
+Switches and tick boxes go down the same way, and the knob of a slider gets a ring of ink. If you asked your computer for less motion, buttons and tick boxes stay where they are.
+
+A field is cut into the page, with a shadow inside its edge and an outline around the place to fill in. The outline has [a contrast of at least 3 to 1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast) with its paper, so it is easy to find. Fields and buttons have the same height and the same corners, so a row of them stands on one line.
+
+## One layout
+
+The variants differ in paper, colour and text font. Everything else, such as sizes, spacing, the width of the page and the place of every button, is the same in all four, in light and in dark. You can switch in the evening and nothing moves.
 
 ## Print and pen
 
@@ -171,6 +187,9 @@ A panel with nothing in it can look broken. A leaf or a feather says that it is 
 - Matthew Butterick, *Practical Typography*: [Headings](https://practicaltypography.com/headings.html), [Line length](https://practicaltypography.com/line-length.html) and [Line spacing](https://practicaltypography.com/line-spacing.html).
 - W3C, [Understanding WCAG 2.2: Visual Presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation). Line spacing that more people can read.
 - Chrome for Developers, [CSS text-wrap: balance](https://developer.chrome.com/docs/css-ui/css-text-wrap-balance). Even lines in headings.
+- Kelley Gordon, Nielsen Norman Group, [Button States](https://www.nngroup.com/articles/button-states-communicate-interaction/). What a button should show when you point at it and press it.
+- Jakob Nielsen, Nielsen Norman Group, [Powers of 10: Time Scales in User Experience](https://www.nngroup.com/articles/powers-of-10-time-scales-in-ux/). Why a press is answered within a tenth of a second.
+- W3C, [Understanding WCAG 2.2: Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast). Fields that more people can find.
 - Aurora Harley, Nielsen Norman Group, [Proximity Principle in Visual Design](https://www.nngroup.com/articles/gestalt-proximity/). Why space ties a heading to its text.
 - Adobe, [Introducing Source Serif](https://blog.typekit.com/2014/05/20/source-serif-pro/). How it was matched to Source Sans.
 - Rasmus Andersson, [Inter](https://rsms.me/inter/). A typeface with small letters made for legibility.

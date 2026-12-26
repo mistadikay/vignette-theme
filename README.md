@@ -27,7 +27,7 @@ There are three styles of picture: **Cut paper** (default), **Painted** and **Sm
 
 ![The same note in two looks. On the left a brush stroke behind its name in the file list and a brush line under its name in the tabs. On the right a sheet with a lifted corner, and tabs like a pile of paper. Light above, dark below](docs/pairs.webp)
 
-The note you are in should be easy to find, in the file list and in the tabs. In Vignette the two always match.
+The note you are in should be easy to find, in the file list and in the tabs. In Vignette the two always match, and the open page in settings follows the same look.
 
 - **Watercolor wash** puts a brush stroke behind the name in the list. The tabs lose their shape, and the open one is a bold name over a line of the same brush.
 - **Lifted corner** makes the row a sheet of paper with one end raised. The tabs become a pile of sheets behind the page, with the open one on top.
@@ -39,6 +39,12 @@ The default is quieter: a slip of paper in both places. There is also a pen line
 ![A note with properties, a callout and a table, in light and in dark](docs/blocks.webp)
 
 Properties, callouts, tables, code and backlinks are slips of slightly lighter paper on the page. They have a faint shadow and no outline, and a title gets a soft tone behind it.
+
+## Buttons and fields
+
+![A text box and a dropdown beside two buttons, and the same button pointed at, pressed and let go, in light and in dark](docs/controls.webp)
+
+A button is an ink stamp: an outline and words in ink, and the main one is solid ink. It lies flat on the page, but it answers. Point at it and more ink comes, press it and the stamp goes down, let go and a little ink runs out around it and dries. The small controls do the same: plus and minus, filters, switches and sliders. A field is cut into the page. All of it takes your accent colour.
 
 ## Print and pen
 
