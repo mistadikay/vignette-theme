@@ -111,11 +111,12 @@ test('every picture is offered, and exactly one shows for each choice', () => {
 
 test('every accent is readable in every variant', () => {
   const low = Object.entries(accents).flatMap(([name, themes]) => ['light', 'dark'].flatMap((theme) => Object.entries(palettes).flatMap(([variant, p]) => {
-    const { accent, accentFill } = Object.fromEntries(Object.entries(themes[theme]).map(([k, v]) => [k, channels(v)]));
+    const { accent, accentFill, accentLine: line } = Object.fromEntries(Object.entries(themes[theme]).map(([k, v]) => [k, channels(v)]));
     const c = Object.fromEntries(['sheet', 'side', 'alt', 'desk'].map((k) => [k, channels(p[theme][k])]));
     return [
       ...['sheet', 'side', 'alt'].map((bg) => [`on ${bg}`, contrast(accent, c[bg]), 4.5]),
       ['on its fill', contrast(accent, accentFill), 4.5],
+      ['on a paper slip', contrast(accent, theme === 'light' ? [255, 254, 251] : c.sheet.map((v, i) => v * 0.82 + line[i] * 0.18)), 4.5],
       ['on desk', contrast(accent, c.desk), 3],
     ].filter(([, ratio, least]) => ratio < least).map(([pair, ratio]) => `${name} ${theme}, ${variant}: ${pair} ${ratio.toFixed(2)}`);
   })));
@@ -174,6 +175,9 @@ test('every setting has a rule, and every variant and accent is offered in the s
   const toggles = [...settings.matchAll(/id: (\S+)\n(?:(?!\n    -)[\s\S])*?type: class-toggle/g)].map((m) => m[1]);
   assert.ok(toggles.length > 0);
   assert.deepEqual(toggles.filter((id) => !rules.includes(`.${id}`)), []);
+  for (const id of ['vignette-open-pen', 'vignette-open-leaf']) {
+    assert.ok(settings.includes(`value: ${id}`) && rules.includes(`.${id}`), `${id} is not offered or has no rules`);
+  }
   for (const name of Object.keys(accents)) {
     assert.ok(settings.includes(`value: vignette-accent-${name}`), `vignette-accent-${name} is not offered`);
     assert.ok(rules.includes(`.vignette-accent-${name}`), `vignette-accent-${name} has no colours`);

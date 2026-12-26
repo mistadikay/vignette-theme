@@ -36,7 +36,11 @@ The accent has one job: it marks what you can follow and where you are.
 
 ![A file name at rest, pointed at, and selected](docs/states.webp)
 
-Pointing at something only darkens it. Selecting it fills and outlines it. This is the same for files, tabs, settings and the command palette, so you learn it once.
+Pointing at something only darkens it. Selecting it adds a soft tint of the accent, without an outline. This is the same in settings, menus and the command palette, so you learn it once.
+
+The note you have open is the one thing you look for all day, so it gets a look of its own, in the file list and in its tab together. We tried a bookmark with a notched end and a tab shaped like an index card. Both had hard angles, and next to the rounded panels they looked pasted on. What stayed are three quiet versions, and you choose:
+
+![The open note and its tab as a paper slip, with a pen line, and with a birch leaf, each in light and dark](docs/open.webp)
 
 ## Typography
 
@@ -69,6 +73,14 @@ All buttons are one family: same corners, same height, same weight of letter. On
 ![Three versions of a highlight: tight, with room, and like a marker](docs/marks.webp)
 
 Highlights changed the most. A tight box was tidier on paper and worse to read, so the room around the words came back. The last step was the ends: slanted and a little uneven, as if a pen had been put down and lifted. Bold words and links inside a highlight do not break it.
+
+## Small marks
+
+![A quote, a divider and three tasks, in light and in dark](docs/details.webp)
+
+A few marks in a note borrow from print instead of from software. A quote is set like an excerpt in a book, with the quotation mark in the margin and no line beside it. A divider is a small sprig between two strokes. A finished task is ticked with a pen, and the stroke runs past the corner of the box, as it does on paper.
+
+They only appear when a note uses them, so an ordinary page stays plain. A quote inside a callout, a list or another quote keeps the small line, because there it has to stay out of the way. One setting turns all three off.
 
 ## Pictures
 

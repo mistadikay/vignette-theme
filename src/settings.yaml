@@ -71,6 +71,23 @@ settings:
                 label: Graphite
                 value: vignette-accent-graphite
     -
+        id: vignette-open
+        title: Open note
+        description: How the open note stands out in the file list and in its tab.
+        type: class-select
+        allowEmpty: false
+        default: vignette-open-slip
+        options:
+            -
+                label: Paper slip
+                value: vignette-open-slip
+            -
+                label: Pen line
+                value: vignette-open-pen
+            -
+                label: Birch leaf
+                value: vignette-open-leaf
+    -
         id: vignette-font
         title: Text font
         description: A font picked in Obsidian's own Appearance settings still wins.
@@ -184,6 +201,11 @@ settings:
         id: vignette-plain-marks
         title: Plain highlights
         description: Even boxes in place of the slanted ends of a marker pen.
+        type: class-toggle
+    -
+        id: vignette-plain-details
+        title: Plain quotes, dividers and ticks
+        description: A line beside quotes, a straight divider and filled boxes for finished tasks.
         type: class-toggle
     -
         id: vignette-focus

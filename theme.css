@@ -75,6 +75,23 @@ settings:
                 label: Graphite
                 value: vignette-accent-graphite
     -
+        id: vignette-open
+        title: Open note
+        description: How the open note stands out in the file list and in its tab.
+        type: class-select
+        allowEmpty: false
+        default: vignette-open-slip
+        options:
+            -
+                label: Paper slip
+                value: vignette-open-slip
+            -
+                label: Pen line
+                value: vignette-open-pen
+            -
+                label: Birch leaf
+                value: vignette-open-leaf
+    -
         id: vignette-font
         title: Text font
         description: A font picked in Obsidian's own Appearance settings still wins.
@@ -188,6 +205,11 @@ settings:
         id: vignette-plain-marks
         title: Plain highlights
         description: Even boxes in place of the slanted ends of a marker pen.
+        type: class-toggle
+    -
+        id: vignette-plain-details
+        title: Plain quotes, dividers and ticks
+        description: A line beside quotes, a straight divider and filled boxes for finished tasks.
         type: class-toggle
     -
         id: vignette-focus
@@ -733,9 +755,9 @@ body {
   --nav-item-radius: var(--radius-m);
   --nav-item-color: var(--vignette-muted);
   --nav-item-color-active: var(--vignette-accent);
-  --nav-item-background-active: var(--vignette-accent-fill);
+  --nav-item-background-active: var(--vignette-selected);
   --nav-item-color-selected: var(--vignette-accent);
-  --nav-item-background-selected: var(--vignette-accent-fill);
+  --nav-item-background-selected: var(--vignette-selected);
   --nav-item-weight-active: 600;
 
   --tag-size: 0.8em;
@@ -883,6 +905,81 @@ body:not(.vignette-plain-marks) :is(.markdown-rendered mark, .cm-s-obsidian span
 
 .markdown-rendered blockquote {
   padding-inline-start: 12px;
+}
+
+/* A quote is set like an excerpt in a book: larger, no line beside it, a quotation mark in the margin. Quotes inside a
+   callout, a list or another quote stay small and keep the line. */
+body:not(.vignette-plain-details) .markdown-rendered blockquote:not(:is(.callout, li, blockquote) blockquote) {
+  --blockquote-color: var(--vignette-ink);
+  position: relative;
+  margin: 24px 0;
+  padding-inline: 40px 16px;
+  border-inline-start-width: 0;
+  font-size: 1.15em;
+}
+
+body:not(.vignette-plain-details) .markdown-rendered blockquote:not(:is(.callout, li, blockquote) blockquote)::before,
+body:not(.vignette-plain-details) .is-live-preview .cm-content > :is(:first-child, :not(.HyperMD-quote, .cm-gap) + *).HyperMD-quote-1:not(.HyperMD-list-line, .HyperMD-callout)::after {
+  content: "\201C";
+  position: absolute;
+  inset-block-start: 0.02em;
+  inset-inline-start: var(--vignette-quote-start, 0);
+  color: var(--vignette-accent-line);
+  font: 600 3.4em / 1 "Vignette Serif";
+  text-indent: 0;
+  pointer-events: none;
+}
+
+/* The editor sets the padding of each line itself, so the margin for the mark is a clear border. */
+body:not(.vignette-plain-details) .is-live-preview .HyperMD-quote:not(.HyperMD-list-line) {
+  --blockquote-color: var(--vignette-ink);
+  --vignette-quote-start: -26px;
+  border-inline-start: 26px solid transparent;
+  font-size: 1.15em;
+}
+
+body:not(.vignette-plain-details) .is-live-preview .HyperMD-quote:not(.HyperMD-list-line)::before {
+  border-inline-start-width: 0;
+}
+
+/* Obsidian measures the sign in the note's own font, and wrapped lines only line up when it is shown in it. */
+body:not(.vignette-plain-details) .is-live-preview .HyperMD-quote:not(.HyperMD-list-line) .cm-formatting-quote {
+  font-family: var(--font-text);
+  font-size: calc(1em / 1.15);
+  font-style: normal;
+}
+
+/* A divider is a sprig between two strokes. */
+body:not(.vignette-plain-details) :is(.markdown-rendered, .markdown-source-view) hr {
+  height: 32px;
+  margin-block: 24px;
+  border-top-width: 0;
+  background-color: var(--vignette-accent-line);
+  mask: var(--vignette-divider) center / 240px 32px no-repeat;
+}
+
+/* The editor shows the blank lines around it, which are space enough. */
+body:not(.vignette-plain-details) .markdown-source-view .cm-line > hr {
+  margin-block: 0;
+}
+
+/* A finished task is ticked with a pen, and the stroke runs past the corner of the box. */
+body:not(.vignette-plain-details) input[type="checkbox"]:is(:checked, :checked:hover) {
+  border-color: var(--checkbox-border-color);
+  background-color: transparent;
+}
+
+body:not(.vignette-plain-details) input[type="checkbox"]:checked::after {
+  inset-block-start: calc(var(--checkbox-size) * -0.32);
+  inset-inline-start: calc(var(--checkbox-size) * 0.03);
+  width: calc(var(--checkbox-size) * 1.15);
+  height: calc(var(--checkbox-size) * 1.15);
+  background-color: var(--vignette-second);
+  mask: var(--vignette-tick) center / contain no-repeat;
+}
+
+body:not(.vignette-plain-details) .markdown-source-view.mod-cm6 .task-list-label .task-list-item-checkbox {
+  margin-inline-end: 0.4em;
 }
 
 .markdown-rendered .callout blockquote {
@@ -1259,17 +1356,96 @@ body.vignette-plain-folders .nav-files-container > div > .nav-folder {
   display: none;
 }
 
-/* What is open or selected looks the same everywhere: filled and outlined. */
-.tree-item-self:is(.is-active, .is-selected),
-body:not(.is-grabbing) .tree-item-self:is(.is-active, .is-selected):hover,
-body:not(.is-phone) .vertical-tab-nav-item.is-active,
-.suggestion-item.is-selected {
-  box-shadow: inset 0 0 0 1px var(--vignette-accent-line);
+/* What is selected has a soft tint. The open note and its tab have a look of their own, picked in the settings: a slip of
+   paper (without a class, so also without Style Settings), a pen line or a birch leaf. */
+body {
+  --vignette-selected: color-mix(in srgb, var(--vignette-accent-fill) 60%, transparent);
+  --vignette-slip: color-mix(in srgb, var(--vignette-page) 35%, #FFFEFB);
+  --vignette-slip-shadow: 0 0 1px rgba(70, 45, 10, 0.35), 0 1px 3px rgba(70, 45, 10, 0.2), 0 3px 8px -3px rgba(70, 45, 10, 0.25);
+}
+
+.theme-dark {
+  --vignette-slip: color-mix(in srgb, var(--vignette-page) 82%, var(--vignette-accent-line));
+  --vignette-slip-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 3px 8px -3px rgba(0, 0, 0, 0.6);
+}
+
+body:is(.vignette-open-pen, .vignette-open-leaf) {
+  --vignette-slip: var(--vignette-page);
+  --vignette-slip-shadow: none;
+}
+
+.theme-dark:is(.vignette-open-pen, .vignette-open-leaf) {
+  --vignette-slip: color-mix(in srgb, var(--vignette-accent-fill) 80%, transparent);
 }
 
 body:not(.is-phone) .vertical-tab-nav-item.is-active,
 .suggestion-item.is-selected {
-  background-color: var(--vignette-accent-fill);
+  background-color: var(--vignette-selected);
+}
+
+body:not(.vignette-open-pen, .vignette-open-leaf) .nav-file-title.is-active,
+body:not(.vignette-open-pen, .vignette-open-leaf, .is-grabbing) .nav-file-title.is-active:hover {
+  background-color: var(--vignette-slip);
+  box-shadow: var(--vignette-slip-shadow);
+}
+
+/* The line starts under the name, after the page icon. A picked icon is outside the name, so there it starts at once. */
+body.vignette-open-pen .nav-file-title.is-active,
+body.vignette-open-pen:not(.is-grabbing) .nav-file-title.is-active:hover {
+  background-color: transparent;
+}
+
+body.vignette-open-pen .nav-file-title.is-active > .nav-file-title-content {
+  position: relative;
+  margin-block-end: -4px;
+  padding-block-end: 4px;
+}
+
+body.vignette-open-pen .nav-file-title.is-active:not(.is-being-renamed) > .nav-file-title-content::after,
+body.vignette-open-pen:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 var(--vignette-pen-start, 0);
+  height: 5px;
+  background-color: var(--vignette-accent-line);
+  mask: var(--vignette-pen) center / 100% 100% no-repeat;
+}
+
+body.vignette-open-pen .nav-file-title-content {
+  --vignette-pen-start: 22px;
+}
+
+body.vignette-open-pen .iconize-icon ~ .nav-file-title-content {
+  --vignette-pen-start: 0;
+}
+
+body.vignette-open-pen:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+body.vignette-open-pen:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  position: relative;
+  flex: 0 1 auto;
+  width: auto;
+  margin-inline-end: auto;
+  padding-block: 4px;
+  color: var(--vignette-ink);
+}
+
+body.vignette-open-leaf .nav-file-title.is-active:not(.is-being-renamed) > .nav-file-title-content::before {
+  mask-image: var(--vignette-icon-leaf);
+}
+
+body.vignette-open-leaf:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active[data-type="markdown"] .workspace-tab-header-inner-title::before {
+  content: "";
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-inline-end: 7px;
+  vertical-align: -2px;
+  background-color: currentColor;
+  mask: var(--vignette-icon-leaf) center / contain no-repeat;
 }
 
 body:not(.is-phone) .vertical-tab-nav-item.is-active {
@@ -1369,13 +1545,8 @@ body:not(.is-mobile) .mod-root .workspace-tab-header.is-active .workspace-tab-he
 body:not(.is-mobile) :is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header.is-active,
 body:not(.is-mobile) .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
   border-radius: var(--tab-radius);
-  background-color: var(--vignette-side);
-  box-shadow: inset 0 0 0 1px var(--vignette-line);
-}
-
-body:not(.is-mobile).is-focused .mod-root .mod-active .workspace-tab-header.is-active .workspace-tab-header-inner {
-  background-color: var(--vignette-accent-fill);
-  box-shadow: inset 0 0 0 1px var(--vignette-accent-line);
+  background-color: var(--vignette-slip);
+  box-shadow: var(--vignette-slip-shadow);
 }
 
 body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-sidedock-vault-profile {
@@ -1596,6 +1767,10 @@ body {
   --vignette-grain: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAADAFBMVEVcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiJcQiKe29rpAAABAHRSTlMAAQIDBAUGBwgJCgsMDQ4PEBESExQVFhcYGRobHB0eHyAhIiMkJSYnKCkqKywtLi8wMTIzNDU2Nzg5Ojs8PT4/QEFCQ0RFRkdISUpLTE1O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");
   --vignette-icon-folder: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%207a2%202%200%200%201%202-2h4l2%202h8a2%202%200%200%201%202%202v8a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2z%22%2F%3E%3C%2Fsvg%3E");
   --vignette-icon-file: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.75%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%203h8l4%204v14H6z%22%2F%3E%3Cpath%20d%3D%22M14%203v4h4%22%2F%3E%3C%2Fsvg%3E");
+  --vignette-icon-leaf: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20fill-rule%3D%22evenodd%22%20d%3D%22M20.6%202.8C21.6%209.4%2019.8%2015.2%2014.4%2017.6C11.4%2018.9%208.6%2018.4%206.9%2017.6C5.8%2018.7%204.8%2020%203.9%2021.5C3.4%2022.2%202.3%2021.6%202.7%2020.8C3.5%2019.1%204.6%2017.6%205.8%2016.3C4.4%2013.6%204.6%209.8%207.6%207.2C11%204.2%2016.4%204.4%2020.6%202.8ZM7.6%2015.9C9.7%2014%2012.4%2011.6%2015.6%208.6C15.9%208.3%2015.6%207.9%2015.2%208.1C11.6%2010.1%208.8%2012.6%206.8%2015.2C7%2015.5%207.3%2015.8%207.6%2015.9Z%22%2F%3E%3C%2Fsvg%3E");
+  --vignette-pen: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20120%205%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20d%3D%22M1%203.1C16%201.7%2042%201.4%2066%201.7C88%202%20106%201.9%20119%201.1C119.8%201.1%20119.8%201.9%20119%202.1C104%203.5%2084%203.9%2062%203.7C40%203.5%2018%203.4%201.4%204.2C.4%204.2%20.2%203.3%201%203.1Z%22%2F%3E%3C%2Fsvg%3E");
+  --vignette-divider: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%2032%22%3E%3Cpath%20d%3D%22M8%2017.4C30%2014.6%2058%2015.2%2092%2016.2C96%2016.3%2097%2017.6%2092.6%2017.9C62%2019.2%2034%2017.2%208%2017.4Z%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M232%2015.6C208%2018.4%20182%2017.6%20149%2016.4C145%2016.2%20144%2015%20148.4%2014.7C178%2013.6%20206%2015.8%20232%2015.6Z%22%20opacity%3D%22.8%22%2F%3E%3Cpath%20d%3D%22M103%2022.6C111%2020.6%20124%2017%20137%209.4C138.2%208.8%20138.8%209.8%20137.8%2010.6C126%2018.6%20113%2022.4%20103.4%2023.6C102.4%2023.7%20102%2022.9%20103%2022.6Z%22%2F%3E%3Cpath%20transform%3D%22translate(112%2020.4)%20rotate(-62)%20scale(0.95)%22%20d%3D%22M0%200C2%20-4.6%206.6%20-6%2012.4%20-4.6C12.6%20.6%208.6%204%203%202.6Z%22%2F%3E%3Cpath%20transform%3D%22translate(121%2017.2)%20rotate(-66)%20scale(0.85)%22%20d%3D%22M0%200C2%20-4.6%206.6%20-6%2012.4%20-4.6C12.6%20.6%208.6%204%203%202.6Z%22%2F%3E%3Cpath%20transform%3D%22translate(118%2019)%20rotate(38)%20scale(0.9)%22%20d%3D%22M0%200C2%20-4.6%206.6%20-6%2012.4%20-4.6C12.6%20.6%208.6%204%203%202.6Z%22%2F%3E%3Cpath%20transform%3D%22translate(127.6%2015.2)%20rotate(30)%20scale(0.8)%22%20d%3D%22M0%200C2%20-4.6%206.6%20-6%2012.4%20-4.6C12.6%20.6%208.6%204%203%202.6Z%22%2F%3E%3C%2Fsvg%3E");
+  --vignette-tick: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M3.2%2012.9C4.6%2011.6%206%2011.9%206.9%2013.2C7.9%2014.7%208.6%2016.2%209.3%2017.9C12%2011.6%2015.8%206.6%2021.6%202.6C22.4%202.1%2023%202.9%2022.4%203.6C17.4%208.8%2013.6%2014.4%2010.9%2021C10.4%2022.2%208.8%2022.2%208.3%2021C7%2018%205.6%2015.6%203.3%2014C2.8%2013.7%202.8%2013.2%203.2%2012.9Z%22%2F%3E%3C%2Fsvg%3E");
 }
 
 .theme-light {

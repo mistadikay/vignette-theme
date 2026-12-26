@@ -25,7 +25,9 @@ There are three styles of picture, each with four scenes, by day for light mode 
 
 ## Small things
 
+- **The open note** looks like a slip of paper in the file list and in its tab. You can have a pen line or a birch leaf instead.
 - **Highlights** have the soft, slanted ends of a marker pen.
+- **Quotes, dividers and finished tasks** look like print and pen: an excerpt from a book, a sprig between two strokes, a tick.
 - **Empty panels** show a birch leaf or a feather.
 - **Six accent colours:** Amber, Clay, Moss, Blue, Plum and Graphite.
 - **Folder colours** are quiet, and shared with callouts and canvas.

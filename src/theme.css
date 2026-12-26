@@ -131,9 +131,9 @@ body {
   --nav-item-radius: var(--radius-m);
   --nav-item-color: var(--vignette-muted);
   --nav-item-color-active: var(--vignette-accent);
-  --nav-item-background-active: var(--vignette-accent-fill);
+  --nav-item-background-active: var(--vignette-selected);
   --nav-item-color-selected: var(--vignette-accent);
-  --nav-item-background-selected: var(--vignette-accent-fill);
+  --nav-item-background-selected: var(--vignette-selected);
   --nav-item-weight-active: 600;
 
   --tag-size: 0.8em;
@@ -281,6 +281,81 @@ body:not(.vignette-plain-marks) :is(.markdown-rendered mark, .cm-s-obsidian span
 
 .markdown-rendered blockquote {
   padding-inline-start: 12px;
+}
+
+/* A quote is set like an excerpt in a book: larger, no line beside it, a quotation mark in the margin. Quotes inside a
+   callout, a list or another quote stay small and keep the line. */
+body:not(.vignette-plain-details) .markdown-rendered blockquote:not(:is(.callout, li, blockquote) blockquote) {
+  --blockquote-color: var(--vignette-ink);
+  position: relative;
+  margin: 24px 0;
+  padding-inline: 40px 16px;
+  border-inline-start-width: 0;
+  font-size: 1.15em;
+}
+
+body:not(.vignette-plain-details) .markdown-rendered blockquote:not(:is(.callout, li, blockquote) blockquote)::before,
+body:not(.vignette-plain-details) .is-live-preview .cm-content > :is(:first-child, :not(.HyperMD-quote, .cm-gap) + *).HyperMD-quote-1:not(.HyperMD-list-line, .HyperMD-callout)::after {
+  content: "\201C";
+  position: absolute;
+  inset-block-start: 0.02em;
+  inset-inline-start: var(--vignette-quote-start, 0);
+  color: var(--vignette-accent-line);
+  font: 600 3.4em / 1 "Vignette Serif";
+  text-indent: 0;
+  pointer-events: none;
+}
+
+/* The editor sets the padding of each line itself, so the margin for the mark is a clear border. */
+body:not(.vignette-plain-details) .is-live-preview .HyperMD-quote:not(.HyperMD-list-line) {
+  --blockquote-color: var(--vignette-ink);
+  --vignette-quote-start: -26px;
+  border-inline-start: 26px solid transparent;
+  font-size: 1.15em;
+}
+
+body:not(.vignette-plain-details) .is-live-preview .HyperMD-quote:not(.HyperMD-list-line)::before {
+  border-inline-start-width: 0;
+}
+
+/* Obsidian measures the sign in the note's own font, and wrapped lines only line up when it is shown in it. */
+body:not(.vignette-plain-details) .is-live-preview .HyperMD-quote:not(.HyperMD-list-line) .cm-formatting-quote {
+  font-family: var(--font-text);
+  font-size: calc(1em / 1.15);
+  font-style: normal;
+}
+
+/* A divider is a sprig between two strokes. */
+body:not(.vignette-plain-details) :is(.markdown-rendered, .markdown-source-view) hr {
+  height: 32px;
+  margin-block: 24px;
+  border-top-width: 0;
+  background-color: var(--vignette-accent-line);
+  mask: var(--vignette-divider) center / 240px 32px no-repeat;
+}
+
+/* The editor shows the blank lines around it, which are space enough. */
+body:not(.vignette-plain-details) .markdown-source-view .cm-line > hr {
+  margin-block: 0;
+}
+
+/* A finished task is ticked with a pen, and the stroke runs past the corner of the box. */
+body:not(.vignette-plain-details) input[type="checkbox"]:is(:checked, :checked:hover) {
+  border-color: var(--checkbox-border-color);
+  background-color: transparent;
+}
+
+body:not(.vignette-plain-details) input[type="checkbox"]:checked::after {
+  inset-block-start: calc(var(--checkbox-size) * -0.32);
+  inset-inline-start: calc(var(--checkbox-size) * 0.03);
+  width: calc(var(--checkbox-size) * 1.15);
+  height: calc(var(--checkbox-size) * 1.15);
+  background-color: var(--vignette-second);
+  mask: var(--vignette-tick) center / contain no-repeat;
+}
+
+body:not(.vignette-plain-details) .markdown-source-view.mod-cm6 .task-list-label .task-list-item-checkbox {
+  margin-inline-end: 0.4em;
 }
 
 .markdown-rendered .callout blockquote {
@@ -657,17 +732,96 @@ body.vignette-plain-folders .nav-files-container > div > .nav-folder {
   display: none;
 }
 
-/* What is open or selected looks the same everywhere: filled and outlined. */
-.tree-item-self:is(.is-active, .is-selected),
-body:not(.is-grabbing) .tree-item-self:is(.is-active, .is-selected):hover,
-body:not(.is-phone) .vertical-tab-nav-item.is-active,
-.suggestion-item.is-selected {
-  box-shadow: inset 0 0 0 1px var(--vignette-accent-line);
+/* What is selected has a soft tint. The open note and its tab have a look of their own, picked in the settings: a slip of
+   paper (without a class, so also without Style Settings), a pen line or a birch leaf. */
+body {
+  --vignette-selected: color-mix(in srgb, var(--vignette-accent-fill) 60%, transparent);
+  --vignette-slip: color-mix(in srgb, var(--vignette-page) 35%, #FFFEFB);
+  --vignette-slip-shadow: 0 0 1px rgba(70, 45, 10, 0.35), 0 1px 3px rgba(70, 45, 10, 0.2), 0 3px 8px -3px rgba(70, 45, 10, 0.25);
+}
+
+.theme-dark {
+  --vignette-slip: color-mix(in srgb, var(--vignette-page) 82%, var(--vignette-accent-line));
+  --vignette-slip-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 3px 8px -3px rgba(0, 0, 0, 0.6);
+}
+
+body:is(.vignette-open-pen, .vignette-open-leaf) {
+  --vignette-slip: var(--vignette-page);
+  --vignette-slip-shadow: none;
+}
+
+.theme-dark:is(.vignette-open-pen, .vignette-open-leaf) {
+  --vignette-slip: color-mix(in srgb, var(--vignette-accent-fill) 80%, transparent);
 }
 
 body:not(.is-phone) .vertical-tab-nav-item.is-active,
 .suggestion-item.is-selected {
-  background-color: var(--vignette-accent-fill);
+  background-color: var(--vignette-selected);
+}
+
+body:not(.vignette-open-pen, .vignette-open-leaf) .nav-file-title.is-active,
+body:not(.vignette-open-pen, .vignette-open-leaf, .is-grabbing) .nav-file-title.is-active:hover {
+  background-color: var(--vignette-slip);
+  box-shadow: var(--vignette-slip-shadow);
+}
+
+/* The line starts under the name, after the page icon. A picked icon is outside the name, so there it starts at once. */
+body.vignette-open-pen .nav-file-title.is-active,
+body.vignette-open-pen:not(.is-grabbing) .nav-file-title.is-active:hover {
+  background-color: transparent;
+}
+
+body.vignette-open-pen .nav-file-title.is-active > .nav-file-title-content {
+  position: relative;
+  margin-block-end: -4px;
+  padding-block-end: 4px;
+}
+
+body.vignette-open-pen .nav-file-title.is-active:not(.is-being-renamed) > .nav-file-title-content::after,
+body.vignette-open-pen:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 var(--vignette-pen-start, 0);
+  height: 5px;
+  background-color: var(--vignette-accent-line);
+  mask: var(--vignette-pen) center / 100% 100% no-repeat;
+}
+
+body.vignette-open-pen .nav-file-title-content {
+  --vignette-pen-start: 22px;
+}
+
+body.vignette-open-pen .iconize-icon ~ .nav-file-title-content {
+  --vignette-pen-start: 0;
+}
+
+body.vignette-open-pen:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+body.vignette-open-pen:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title {
+  position: relative;
+  flex: 0 1 auto;
+  width: auto;
+  margin-inline-end: auto;
+  padding-block: 4px;
+  color: var(--vignette-ink);
+}
+
+body.vignette-open-leaf .nav-file-title.is-active:not(.is-being-renamed) > .nav-file-title-content::before {
+  mask-image: var(--vignette-icon-leaf);
+}
+
+body.vignette-open-leaf:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active[data-type="markdown"] .workspace-tab-header-inner-title::before {
+  content: "";
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-inline-end: 7px;
+  vertical-align: -2px;
+  background-color: currentColor;
+  mask: var(--vignette-icon-leaf) center / contain no-repeat;
 }
 
 body:not(.is-phone) .vertical-tab-nav-item.is-active {
@@ -767,13 +921,8 @@ body:not(.is-mobile) .mod-root .workspace-tab-header.is-active .workspace-tab-he
 body:not(.is-mobile) :is(.mod-left-split, .mod-right-split) .workspace-tab-header-container .workspace-tab-header.is-active,
 body:not(.is-mobile) .mod-root .workspace-tab-header.is-active .workspace-tab-header-inner {
   border-radius: var(--tab-radius);
-  background-color: var(--vignette-side);
-  box-shadow: inset 0 0 0 1px var(--vignette-line);
-}
-
-body:not(.is-mobile).is-focused .mod-root .mod-active .workspace-tab-header.is-active .workspace-tab-header-inner {
-  background-color: var(--vignette-accent-fill);
-  box-shadow: inset 0 0 0 1px var(--vignette-accent-line);
+  background-color: var(--vignette-slip);
+  box-shadow: var(--vignette-slip-shadow);
 }
 
 body:not(.is-mobile) .workspace-split:is(.mod-left-split, .mod-primary-split) .workspace-sidedock-vault-profile {
