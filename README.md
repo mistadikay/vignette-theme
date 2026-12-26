@@ -19,9 +19,9 @@ Every variant has a light and a dark side, and you choose the two separately.
 
 ## A view from the empty tab
 
-![Four empty tabs: a moose in the forest, a village in snow, Stockholm at night, cranes by a lake](docs/tabs.webp)
+![Empty tabs in the three styles, by day and by night. Cut paper: a moose and a calf, and Stockholm by the water. Painted: a summer meadow, and autumn in the fells. Small objects: coffee and a cinnamon bun, and chanterelles](docs/tabs.webp)
 
-There are three styles of picture, each with four scenes, by day for light mode and by night for dark mode. The picture never sits behind your notes. It steps aside when the pane is small, and you can turn it off. The design page shows [all 24](DESIGN.md#pictures).
+There are three styles of picture: **Cut paper** (default), **Painted** and **Small objects**. Each has four scenes, by day for light mode and by night for dark mode. The picture never sits behind your notes. It steps aside when the pane is small, and you can turn it off. The design page shows [all 24](DESIGN.md#pictures).
 
 ## The note you have open
 
