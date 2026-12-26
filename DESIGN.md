@@ -86,9 +86,9 @@ Butterick would [stop at two or three levels](https://practicaltypography.com/he
 
 ### Length of a line
 
-An average line has just under 90 characters. At the end of each line your eye travels back to find the next one, and the longer the way, the easier it is to land on the wrong line. Butterick advises [an average of 45 to 90 characters](https://practicaltypography.com/line-length.html). Vignette uses the top of that range, so you scroll less.
+An average line has between 80 and 90 characters, depending on the font. At the end of each line your eye travels back to find the next one, and the longer the way, the easier it is to land on the wrong line. Butterick advises [an average of 45 to 90 characters](https://practicaltypography.com/line-length.html). Vignette uses the top of that range, so you scroll less.
 
-Letters are not equally wide in every font, so the width follows the font: 680 px in Inter, 700 px in Source Serif and 650 px in Source Sans. You can set your own in the settings.
+The page is 650 px wide in every variant. Letters are not equally wide in every font, and this is the width where the narrowest of the three, Source Sans, stays under 90. You can set your own in the settings.
 
 ### Space between lines
 
@@ -119,11 +119,17 @@ There are three corner sizes. Paper that lies on the page is cut almost square, 
 
 ## Buttons and fields
 
-![Two outlined fields beside two flat buttons, in light and in dark](docs/controls.webp)
+![A text box and a dropdown beside two raised buttons, and the same button pointed at and pressed, in light and in dark](docs/controls.webp)
 
-A field is light with an outline, like a line on a form. A button is a flat patch of colour without one.
+A button is a small piece of paper lying on the page, so it has a shadow. Point at it and it rises a little. Press it and it sinks at once, because [a button should show that it heard you](https://www.nngroup.com/articles/button-states-communicate-interaction/). It moves by one pixel, and not at all if you asked your computer for less motion.
 
-All buttons are one family: same corners, same height, same weight of letter. Only the fill changes. The main action gets the accent, the others get darker paper, and deleting gets red.
+The main button takes the accent, softened so that dark text is easy to read on it. Deleting is red. All others are plain paper.
+
+A field is the opposite: cut into the page, with an outline around the place to fill in. The outline has [a contrast of at least 3 to 1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast) with its paper, so it is easy to find. Fields and buttons have the same height, so a row of them stands on one line.
+
+## One layout
+
+The variants differ in paper, colour and text font. Everything else, such as sizes, spacing, the width of the page and the place of every button, is the same in all four, in light and in dark. You can switch in the evening and nothing moves.
 
 ## Print and pen
 
@@ -171,6 +177,8 @@ A panel with nothing in it can look broken. A leaf or a feather says that it is 
 - Matthew Butterick, *Practical Typography*: [Headings](https://practicaltypography.com/headings.html), [Line length](https://practicaltypography.com/line-length.html) and [Line spacing](https://practicaltypography.com/line-spacing.html).
 - W3C, [Understanding WCAG 2.2: Visual Presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation). Line spacing that more people can read.
 - Chrome for Developers, [CSS text-wrap: balance](https://developer.chrome.com/docs/css-ui/css-text-wrap-balance). Even lines in headings.
+- Kelley Gordon, Nielsen Norman Group, [Button States](https://www.nngroup.com/articles/button-states-communicate-interaction/). What a button should show when you point at it and press it.
+- W3C, [Understanding WCAG 2.2: Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast). Fields that more people can find.
 - Aurora Harley, Nielsen Norman Group, [Proximity Principle in Visual Design](https://www.nngroup.com/articles/gestalt-proximity/). Why space ties a heading to its text.
 - Adobe, [Introducing Source Serif](https://blog.typekit.com/2014/05/20/source-serif-pro/). How it was matched to Source Sans.
 - Rasmus Andersson, [Inter](https://rsms.me/inter/). A typeface with small letters made for legibility.

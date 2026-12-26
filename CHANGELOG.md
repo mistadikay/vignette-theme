@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.0
+
+- Buttons are small raised pieces of paper. They rise a little when you point at them and sink when you press them. The main one is softened amber, or the accent you picked, with dark text.
+- Fields are cut into the page, with a clearer outline, and have the same height as buttons. Switches and sliders have a solid paper knob.
+- The layout is the same in every variant: one page width of 650 px, the same heading weight and the same list indent. If you set your own line width, it stays.
+- Buttons on phones have the same look.
+- The settings page of the Code Block Customizer plugin no longer has a double outline around its search box.
+
 ## 0.10.0
 
 - Each variant has a dark paper of its own: warm brown cotton paper in Stack, lighter recycled paper in Sand, grey woven cloth in Linen, and black paper on brown cardboard in Kraft. The surface is made of faint light fibres. "Turn off the paper grain" hides them.

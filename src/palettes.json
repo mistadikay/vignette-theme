@@ -29,7 +29,6 @@
       }
     },
     "font": "\"Vignette Inter\"",
-    "headingWeight": 600,
     "dark": {
       "desk": "#130E0A",
       "deskText": "#C2B7AB",
@@ -89,7 +88,6 @@
       }
     },
     "font": "\"Vignette Inter\"",
-    "headingWeight": 600,
     "dark": {
       "desk": "#231F1A",
       "deskText": "#D8D1C8",
@@ -149,7 +147,6 @@
       }
     },
     "font": "\"Vignette Serif\"",
-    "headingWeight": 500,
     "dark": {
       "desk": "#191918",
       "deskText": "#B7B3AE",
@@ -209,7 +206,6 @@
       }
     },
     "font": "\"Vignette Sans\"",
-    "headingWeight": 600,
     "dark": {
       "desk": "#463A2B",
       "deskText": "#F5EAD8",

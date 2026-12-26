@@ -40,6 +40,12 @@ The default is quieter: a slip of paper in both places. There is also a pen line
 
 Properties, callouts, tables, code and backlinks are slips of slightly lighter paper on the page. They have a faint shadow and no outline, and a title gets a soft tone behind it.
 
+## Buttons and fields
+
+![A text box and a dropdown beside two raised buttons, and the same button pointed at and pressed, in light and in dark](docs/controls.webp)
+
+A button is a small piece of paper that sinks when you press it. A field is cut into the page. The main button takes your accent colour.
+
 ## Print and pen
 
 ![A quote, a divider and three tasks, in light and in dark](docs/details.webp)

@@ -73,14 +73,9 @@ const palette = (name, theme) => {
   --vignette-shadow: ${name === 'stack' ? pile : soft};
   --vignette-fibre: ${light ? 'none' : png(name)};
   --vignette-font-variant: ${palettes[name].font};
-  --vignette-measure: ${measure[palettes[name].font]}px;
-  --vignette-heading-weight: ${palettes[name].headingWeight};
 ${Object.entries(c.hues).map(([hue, hex]) => `  --color-${hue}: ${hex};\n  --color-${hue}-rgb: ${rgb(hex)};`).join('\n')}
 }`;
 };
-
-// Line widths with just under 90 characters on an average line.
-const measure = { '"Vignette Inter"': 680, '"Vignette Serif"': 700, '"Vignette Sans"': 650 };
 
 // Pictures for the empty new tab, in src/art/<style>-<scene>-<theme>.webp. Each scene belongs to a variant.
 // Cut paper has scenes and a setting of its own, the other two styles share theirs.
