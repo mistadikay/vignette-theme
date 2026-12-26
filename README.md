@@ -25,11 +25,11 @@ There are three styles of picture, each with four scenes, by day for light mode 
 
 ## The note you have open
 
-![The same note in two looks. On the left a brush stroke behind its name in the file list and a brushed title in the tabs. On the right a sheet with a lifted corner, and tabs like a pile of paper. Light above, dark below](docs/pairs.webp)
+![The same note in two looks. On the left a brush stroke behind its name in the file list and a brush line under its name in the tabs. On the right a sheet with a lifted corner, and tabs like a pile of paper. Light above, dark below](docs/pairs.webp)
 
 The note you are in should be easy to find, in the file list and in the tabs. In Vignette the two always match.
 
-- **Watercolor wash** puts a brush stroke behind the name in the list. The tabs lose their shape, and the open one is set like a heading over a line of the same brush.
+- **Watercolor wash** puts a brush stroke behind the name in the list. The tabs lose their shape, and the open one is a bold name over a line of the same brush.
 - **Lifted corner** makes the row a sheet of paper with one end raised. The tabs become a pile of sheets behind the page, with the open one on top.
 
 The default is quieter: a slip of paper in both places. There is also a pen line and an outline.
@@ -61,7 +61,7 @@ On phones and tablets Vignette changes colours and fonts, and leaves the layout 
 
 ## Why it looks like this
 
-The [design page](DESIGN.md) shows the thinking: the layers, the colours, the type, the pictures, and what we tried and dropped.
+The [design page](DESIGN.md) shows the thinking: the layers, the colours, the type, the marks and the pictures.
 
 ## Changing it
 

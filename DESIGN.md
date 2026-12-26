@@ -4,7 +4,7 @@
 
 A vignette is a small picture in a book that has no frame. Its edges fade until only paper is left. That is the idea of the whole theme: something warm around your words, which never asks for attention.
 
-Three questions settled most choices:
+Three questions settle most choices:
 
 1. Would this be true of paper?
 2. Does it help you read, or find your place?
@@ -26,11 +26,11 @@ There is no pure white and no pure black. Light mode is cream paper and brown in
 
 The softness stops at the text. Main text has a contrast of at least 12 to 1 on the note, and even the faintest text stays above 4.5 to 1. A test checks this each time the theme is built.
 
-### One accent, and why it is amber
+### The accent
 
-![The same card with a green, a pink and an amber accent](docs/accent.webp)
+![The same small card in the six accents: Amber, Clay, Moss, Blue, Plum and Graphite](docs/accent.webp)
 
-At first each variant had its own accent. Green and pink both looked fine as swatches, and out of place in a real note. Amber works because it is the paper's own colour, only deeper. It became the default everywhere, and the accent became a setting of its own, so that you can disagree.
+Amber is the default, because it is the paper's own colour, only deeper. The accent is a setting of its own, so any of the six goes with any paper.
 
 The accent has one job: it marks what you can follow and where you are.
 
@@ -38,19 +38,17 @@ The accent has one job: it marks what you can follow and where you are.
 
 Pointing at something only darkens it. Selecting it adds a soft tint of the accent, without an outline. This is the same in settings, menus and the command palette, so you learn it once.
 
-The note you have open is the one thing you look for all day, so it gets a look of its own.
-
 ### The open note
 
-The rule here is that the file list and the tabs say the same thing. They are far apart on the screen, and it is one note.
+The note you have open is the one thing you look for all day, so it gets a look of its own. The file list and the tabs always match, because it is one note.
 
-![The same note in two looks. On the left a brush stroke behind its name in the file list and a brushed title in the tabs. On the right a sheet with a lifted corner, and tabs like a pile of paper. Light above, dark below](docs/pairs.webp)
+![The same note in two looks. On the left a brush stroke behind its name in the file list and a brush line under its name in the tabs. On the right a sheet with a lifted corner, and tabs like a pile of paper. Light above, dark below](docs/pairs.webp)
 
-The two boldest looks are pairs, each with one material. The first is paint. A stroke of watercolor starts strong, passes behind the name and runs dry. In the tabs a wash over an ordinary tab had no idea of its own, so the tab went away: there are only names, and the open one is a heading with a line of the same brush.
+**Watercolor wash** is paint. In the list a stroke starts strong, passes behind the name and runs dry. The tabs have no shape, only names, and the open one has a line of the same brush under it.
 
-The second is paper. One end of the sheet is lifted, with a small shadow below it. The tabs are the rest of the pile, tucked behind the page. The open sheet is on top and is one piece with the page. From there the pile falls away to both sides, so a glance tells you where you are, with four tabs or with forty. The open sheet keeps its width and stays in view, and the others get narrow first.
+**Lifted corner** is paper. In the list it is a sheet with one end raised and a small shadow below it. The sheet is white where the list is tan. Where the list is as light as the page, and in dark mode, it takes the accent. The tabs are a pile tucked behind the page, with the open sheet on top. The pile falls away to both sides, so a glance tells you where you are, with four tabs or with forty. The open sheet keeps its width and stays in view.
 
-The other three are quieter, and one of them is the default:
+The other three are quieter, and the paper slip is the default:
 
 ![The open note and its tab as a paper slip, with a pen line, and with an outline, each in light and dark](docs/open.webp)
 
@@ -76,23 +74,19 @@ There are three corner sizes, and the bigger the thing, the rounder the corner. 
 
 ![Two outlined fields beside two flat buttons, in light and in dark](docs/controls.webp)
 
-At first a dropdown and a button were both light paper with an outline, and only a small arrow told them apart. Now each has its own look. A field is light with an outline, like a line on a form. A button is a flat patch of colour without one.
+A field is light with an outline, like a line on a form. A button is a flat patch of colour without one.
 
 All buttons are one family: same corners, same height, same weight of letter. Only the fill changes. The main action gets the accent, the others get darker paper, and deleting gets red.
 
-## Highlights
-
-![Three versions of a highlight: tight, with room, and like a marker](docs/marks.webp)
-
-Highlights changed the most. A tight box was tidier on paper and worse to read, so the room around the words came back. The last step was the ends: slanted and a little uneven, as if a pen had been put down and lifted. Bold words and links inside a highlight do not break it.
-
-## Small marks
+## Print and pen
 
 ![A quote, a divider and three tasks, in light and in dark](docs/details.webp)
 
 A few marks in a note borrow from print instead of from software. A quote is set like an excerpt in a book, with the quotation mark in the margin and no line beside it. A divider is a small sprig between two strokes. A finished task is ticked with a pen, and the stroke runs past the corner of the box, as it does on paper.
 
-They only appear when a note uses them, so an ordinary page stays plain. A quote inside a callout, a list or another quote keeps the small line, because there it has to stay out of the way. One setting turns all three off.
+A highlight has room around the words, and ends that are slanted and a little uneven, as if a pen had been put down and lifted. Bold words and links inside it do not break it.
+
+These marks only appear when a note uses them, so an ordinary page stays plain. A quote inside a callout, a list or another quote keeps the small line, because there it has to stay out of the way. You can turn the marks and the marker ends off.
 
 ## Pictures
 
@@ -104,24 +98,10 @@ The scenes are Swedish, but not the postcard kind. There is a moose in the fog, 
 
 Each scene has a day and a night. The night version is not a darker copy: windows light up, the moon rises, and cranes that danced by day fly past it.
 
-### Making objects belong to the page
-
-![Coffee and a bun: first flat and floating, then in soft strokes on a background that fades out](docs/dissolve.webp)
-
-The first small objects were clean and flat, and they looked like stickers. Two changes fixed it. Soft pastel strokes gave them the same grain as the paper. A hint of a table and a wall, fading out to nothing, gave them somewhere to stand. That fade is also where the name comes from.
+The objects have soft pastel strokes, with the same grain as the paper. They stand on a hint of a table and a wall that fades out to nothing. That fade is also where the name comes from.
 
 ### Empty panels
 
 ![A small leaf and a feather in panels with nothing to show](docs/panels.webp)
 
 A panel with nothing in it can look broken. A leaf or a feather says that it is simply empty.
-
-## Tried and dropped
-
-- **A different accent for each variant.** Four personalities, and no family.
-- **Raised and tinted buttons.** A shadow under every button, or a pale amber fill. Flat paper was calmer.
-- **Tight highlights.** Neater, and harder to read.
-- **Flat objects.** Stickers on a page.
-- **Bookmarks, index cards and folded corners on tabs.** Hard angles beside round panels looked pasted on, and the fold got in the way of the close button.
-- **The same scenes in every style.** Cut paper likes clear shapes and layers, so it got scenes of its own.
-- **Dozens of settings.** Each one is a decision handed to you. The ones that stayed change something you can see.

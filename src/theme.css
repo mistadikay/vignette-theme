@@ -741,8 +741,13 @@ body {
   --vignette-slip-shadow: 0 0 1px rgba(70, 45, 10, 0.35), 0 1px 3px rgba(70, 45, 10, 0.2), 0 3px 8px -3px rgba(70, 45, 10, 0.25);
 }
 
+/* In these three papers the list is as light as the slip, so there the edge has to show it. */
+.theme-light:where(.vignette-light-sand, .vignette-light-linen, .vignette-light-kraft) {
+  --vignette-slip-shadow: inset 0 0 0 1px var(--vignette-line), 0 1px 3px rgba(70, 45, 10, 0.2), 0 3px 8px -3px rgba(70, 45, 10, 0.3);
+}
+
 .theme-dark {
-  --vignette-slip: color-mix(in srgb, var(--vignette-page) 82%, var(--vignette-accent-line));
+  --vignette-slip: color-mix(in srgb, var(--vignette-page) 74%, var(--vignette-accent-line));
   --vignette-slip-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 3px 8px -3px rgba(0, 0, 0, 0.6);
 }
 
@@ -854,13 +859,21 @@ body.vignette-open-wash.mod-rtl .nav-file-title.is-active::before {
 
 /* A sheet of paper with one end lifted a little off the list, and the shadow under that end. */
 body.vignette-open-corner {
-  --vignette-sheet: color-mix(in srgb, var(--vignette-accent-fill) 52%, var(--vignette-side));
-  --vignette-sheet-lit: color-mix(in srgb, #FFF 18%, var(--vignette-sheet));
+  --vignette-sheet: color-mix(in srgb, var(--vignette-page) 35%, #FFFEFB);
+  --vignette-sheet-lit: var(--vignette-sheet);
   --vignette-sheet-under: rgba(90, 58, 14, 0.55);
   --vignette-sheet-width: 190px;
 }
 
+/* A white sheet needs a darker list behind it. In these three papers the list is as light as the page, so there the sheet
+   takes the accent, as it does in dark mode. */
+.theme-light.vignette-open-corner:is(.vignette-light-sand, .vignette-light-linen, .vignette-light-kraft) {
+  --vignette-sheet: var(--vignette-accent-fill);
+  --vignette-sheet-lit: color-mix(in srgb, #FFF 25%, var(--vignette-sheet));
+}
+
 .theme-dark.vignette-open-corner {
+  --vignette-sheet: var(--vignette-accent-fill);
   --vignette-sheet-lit: color-mix(in srgb, var(--vignette-accent-line) 18%, var(--vignette-sheet));
   --vignette-sheet-under: rgba(0, 0, 0, 0.95);
 }
@@ -868,6 +881,7 @@ body.vignette-open-corner {
 body.vignette-open-corner .nav-file-title.is-active::before {
   border-radius: var(--radius-m) var(--radius-m) 72px var(--radius-m) / var(--radius-m) var(--radius-m) 7px var(--radius-m);
   background-image: linear-gradient(to right, var(--vignette-sheet) 55%, var(--vignette-sheet-lit));
+  box-shadow: 0 0 1px rgba(70, 45, 10, 0.45), 0 1px 2px rgba(70, 45, 10, 0.16);
 }
 
 body.vignette-open-corner .nav-file-title.is-active::after {
@@ -985,7 +999,7 @@ body:not(.is-mobile) .mod-root .workspace-tab-header.is-active .workspace-tab-he
   box-shadow: var(--vignette-slip-shadow);
 }
 
-/* Watercolor wash: the tabs have no shape. The open one is set like a heading over a brush stroke. The place of the X is also
+/* Watercolor wash: the tabs have no shape. The open one is set in bold over a brush stroke. The place of the X is also
    the space between two names. It gives way first when there are many tabs, so a narrow tab cannot be closed by mistake. */
 body:is(.vignette-open-wash, .vignette-open-corner) {
   --vignette-fade: to right;
@@ -1043,8 +1057,6 @@ body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stack
 
 body.vignette-open-wash:not(.is-mobile) .mod-root .workspace-tabs:not(.mod-stacked) .workspace-tab-header.is-active .workspace-tab-header-inner-title {
   padding-inline-end: 0;
-  font-family: "Vignette Serif", var(--font-text);
-  font-size: calc(var(--tab-font-size) * 1.15);
   text-overflow: ellipsis;
   mask: none;
 }
