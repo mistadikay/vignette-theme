@@ -195,8 +195,9 @@ settings:
     -
         id: file-line-width
         title: Line width
+        description: In pixels. Without a change, a line has just under 90 characters. That is 680 in Inter, 700 in Source Serif and 650 in Source Sans.
         type: variable-number
-        default: 700
+        default: 680
         format: px
     -
         id: vignette-plain-emphasis

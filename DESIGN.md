@@ -54,24 +54,40 @@ The other three are quieter, and the paper slip is the default:
 
 ## Typography
 
-![The sizes from title to text, and the four fonts with their roles](docs/type.webp)
+![The sizes from the title to heading 6 and text, and the four fonts with their roles](docs/type.webp)
 
 ### Sizes
 
 One ratio sets the sizes. Text is 16 px, heading 3 is 1.2 times that, and heading 2, heading 1 and the title each grow by 1.2 again. This is called a [modular scale](https://alistapart.com/article/more-meaningful-typography): the sizes relate to each other the way notes do in music. That is why they are not round numbers. Change the text size in Obsidian, and every heading keeps its proportion.
 
-The ratio is small on purpose. A note is mostly text, and a heading only has to be clearly different from it. Matthew Butterick goes even further, and advises [the smallest step you can see](https://practicaltypography.com/headings.html). The smaller headings use half steps.
+The ratio is small on purpose. A note is mostly text, and a heading only has to be clearly different from it. Matthew Butterick goes even further, and advises [the smallest step you can see](https://practicaltypography.com/headings.html).
+
+### The small headings
+
+Between heading 3 and the text there is little room left. With size alone, headings 4 to 6 would be a pixel or two apart, and you could not tell which one you are looking at. So each has a style: heading 4 is italic, heading 5 is small spaced capitals, and heading 6 is a quiet sans serif.
+
+Butterick would [stop at two or three levels](https://practicaltypography.com/headings.html), and avoid italics and capitals in headings. For most notes the first three levels are enough. Obsidian has six, and this is for notes that need them.
+
+### Length of a line
+
+An average line has just under 90 characters. At the end of each line your eye travels back to find the next one, and the longer the way, the easier it is to land on the wrong line. Butterick advises [an average of 45 to 90 characters](https://practicaltypography.com/line-length.html). Vignette uses the top of that range, so you scroll less.
+
+Letters are not equally wide in every font, so the width follows the font: 680 px in Inter, 700 px in Source Serif and 650 px in Source Sans. You can set your own in the settings.
 
 ### Space between lines
 
 The space from one line of text to the next is 1.6 times the text size. The web accessibility guidelines ask for [at least 1.5](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation), because that makes the next line easier to find. Books are often set tighter, but [a font that looks large for its size needs more room](https://practicaltypography.com/line-spacing.html), and Inter is one of those.
+
+### Line breaks in headings
+
+A long heading breaks into lines of [about the same length](https://developer.chrome.com/docs/css-ui/css-text-wrap-balance). Otherwise one word can end up alone on the last line, and the heading no longer reads as one piece.
 
 ### Fonts
 
 Each font has a clear role.
 
 - **Source Serif** sets the headings. It gives the page the voice of a book.
-- **Source Sans** sets buttons, menus and file names. Source Serif was [drawn as its counterpart](https://blog.typekit.com/2014/05/20/source-serif-pro/), with matching proportions, so the two look related.
+- **Source Sans** sets buttons, menus, file names and the two smallest headings. Source Serif was [drawn as its counterpart](https://blog.typekit.com/2014/05/20/source-serif-pro/), with matching proportions, so the two look related.
 - **Inter** sets the text in Stack and Sand. Its small letters are [tall, which keeps them legible](https://rsms.me/inter/) on a screen. Linen uses Source Serif for text and Kraft uses Source Sans, and you can pick another in the settings.
 - **IBM Plex Mono** sets code, and nothing else.
 
@@ -136,8 +152,9 @@ A panel with nothing in it can look broken. A leaf or a feather says that it is 
 ## References
 
 - Tim Brown, [More Meaningful Typography](https://alistapart.com/article/more-meaningful-typography). Sizes from one ratio, with the text size as the start.
-- Matthew Butterick, *Practical Typography*: [Headings](https://practicaltypography.com/headings.html) and [Line spacing](https://practicaltypography.com/line-spacing.html).
+- Matthew Butterick, *Practical Typography*: [Headings](https://practicaltypography.com/headings.html), [Line length](https://practicaltypography.com/line-length.html) and [Line spacing](https://practicaltypography.com/line-spacing.html).
 - W3C, [Understanding WCAG 2.2: Visual Presentation](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation). Line spacing that more people can read.
+- Chrome for Developers, [CSS text-wrap: balance](https://developer.chrome.com/docs/css-ui/css-text-wrap-balance). Even lines in headings.
 - Aurora Harley, Nielsen Norman Group, [Proximity Principle in Visual Design](https://www.nngroup.com/articles/gestalt-proximity/). Why space ties a heading to its text.
 - Adobe, [Introducing Source Serif](https://blog.typekit.com/2014/05/20/source-serif-pro/). How it was matched to Source Sans.
 - Rasmus Andersson, [Inter](https://rsms.me/inter/). A typeface with small letters made for legibility.

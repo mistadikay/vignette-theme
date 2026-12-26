@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0
+
+- Lines are a little shorter: an average line has just under 90 characters. The width follows the text font, 680 px in Inter, 700 px in Source Serif and 650 px in Source Sans. If you set your own line width, it stays.
+- Headings 4, 5 and 6 are easier to tell apart: italic, small spaced capitals and a quiet sans serif.
+- Long headings break into lines of about the same length.
+- The design page has all the pictures, and the reasons and sources behind the typography.
+
 ## 0.8.3
 
 - The large quotation mark no longer uses a CSS property that older versions of Obsidian support only in part. It looks the same.

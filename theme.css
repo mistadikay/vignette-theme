@@ -199,8 +199,9 @@ settings:
     -
         id: file-line-width
         title: Line width
+        description: In pixels. Without a change, a line has just under 90 characters. That is 680 in Inter, 700 in Source Serif and 650 in Source Sans.
         type: variable-number
-        default: 700
+        default: 680
         format: px
     -
         id: vignette-plain-emphasis
@@ -268,6 +269,7 @@ settings:
   --vignette-wash: color-mix(in srgb, #DED0B5 72%, transparent);
   --vignette-shadow: 0 4px 0 -2px #F1E8D6, 0 4px 0 -1px #CDBB9B, 0 8px 0 -4px #F1E8D6, 0 8px 0 -3px #CDBB9B, 0 1px 2px rgba(52, 40, 18, 0.1), 0 14px 34px -20px rgba(52, 40, 18, 0.45);
   --vignette-font-variant: "Vignette Inter";
+  --vignette-measure: 680px;
   --vignette-heading-weight: 600;
   --color-red: #A8402A;
   --color-red-rgb: 168, 64, 42;
@@ -309,6 +311,7 @@ settings:
   --vignette-wash: color-mix(in srgb, #15100D 0%, transparent);
   --vignette-shadow: 0 4px 0 -2px #352B23, 0 4px 0 -1px #4C3E31, 0 8px 0 -4px #352B23, 0 8px 0 -3px #4C3E31, 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -20px rgba(0, 0, 0, 0.8);
   --vignette-font-variant: "Vignette Inter";
+  --vignette-measure: 680px;
   --vignette-heading-weight: 600;
   --color-red: #EE957A;
   --color-red-rgb: 238, 149, 122;
@@ -349,6 +352,7 @@ settings:
   --vignette-wash: color-mix(in srgb, #E5D8BF 72%, transparent);
   --vignette-shadow: 0 1px 2px rgba(52, 40, 18, 0.1), 0 14px 34px -20px rgba(52, 40, 18, 0.45);
   --vignette-font-variant: "Vignette Inter";
+  --vignette-measure: 680px;
   --vignette-heading-weight: 600;
   --color-red: #A8402A;
   --color-red-rgb: 168, 64, 42;
@@ -389,6 +393,7 @@ settings:
   --vignette-wash: color-mix(in srgb, #1B1511 0%, transparent);
   --vignette-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -20px rgba(0, 0, 0, 0.8);
   --vignette-font-variant: "Vignette Inter";
+  --vignette-measure: 680px;
   --vignette-heading-weight: 600;
   --color-red: #EE957A;
   --color-red-rgb: 238, 149, 122;
@@ -429,6 +434,7 @@ settings:
   --vignette-wash: color-mix(in srgb, #ECE5D8 72%, transparent);
   --vignette-shadow: 0 1px 2px rgba(52, 40, 18, 0.1), 0 14px 34px -20px rgba(52, 40, 18, 0.45);
   --vignette-font-variant: "Vignette Serif";
+  --vignette-measure: 700px;
   --vignette-heading-weight: 500;
   --color-red: #A8402A;
   --color-red-rgb: 168, 64, 42;
@@ -469,6 +475,7 @@ settings:
   --vignette-wash: color-mix(in srgb, #211D19 0%, transparent);
   --vignette-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -20px rgba(0, 0, 0, 0.8);
   --vignette-font-variant: "Vignette Serif";
+  --vignette-measure: 700px;
   --vignette-heading-weight: 500;
   --color-red: #EE957A;
   --color-red-rgb: 238, 149, 122;
@@ -509,6 +516,7 @@ settings:
   --vignette-wash: color-mix(in srgb, #D3BC94 72%, transparent);
   --vignette-shadow: 0 1px 2px rgba(52, 40, 18, 0.1), 0 14px 34px -20px rgba(52, 40, 18, 0.45);
   --vignette-font-variant: "Vignette Sans";
+  --vignette-measure: 650px;
   --vignette-heading-weight: 600;
   --color-red: #A8402A;
   --color-red-rgb: 168, 64, 42;
@@ -549,6 +557,7 @@ settings:
   --vignette-wash: color-mix(in srgb, #2B2116 0%, transparent);
   --vignette-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 18px 40px -20px rgba(0, 0, 0, 0.8);
   --vignette-font-variant: "Vignette Sans";
+  --vignette-measure: 650px;
   --vignette-heading-weight: 600;
   --color-red: #EE957A;
   --color-red-rgb: 238, 149, 122;
@@ -733,21 +742,26 @@ body {
   --font-ui-small: 14px;
   --font-ui-medium: 16px;
   --line-height-normal: 1.6;
+  /* An average line has just under 90 characters. Each font needs a width of its own for that. */
+  --file-line-width: var(--vignette-measure-picked, var(--vignette-measure));
 
   --h1-font: "Vignette Serif";
   --h2-font: "Vignette Serif";
   --h3-font: "Vignette Serif";
   --h4-font: "Vignette Serif";
-  --h5-font: "Vignette Serif";
-  --h6-font: "Vignette Serif";
-  /* Each size is 1.2 times the next one; from h4 down the steps are half as big. */
+  --h5-font: "Vignette Sans";
+  --h6-font: "Vignette Sans";
+  /* From the title to h3 each size is 1.2 times the next one. Under that there is little room left, so h4 to h6 have a style
+     of their own instead: italic, spaced capitals, and quiet sans serif. */
   --inline-title-size: 2.074em;
   --h1-size: 1.728em;
   --h2-size: 1.44em;
   --h3-size: 1.2em;
   --h4-size: 1.095em;
-  --h5-size: 1em;
-  --h6-size: 0.913em;
+  --h5-size: 0.875em;
+  --h6-size: 0.95em;
+  --h4-style: italic;
+  --h5-letter-spacing: 0.08em;
   --inline-title-letter-spacing: -0.01em;
   --h1-letter-spacing: -0.01em;
   --h1-weight: var(--vignette-heading-weight);
@@ -801,9 +815,20 @@ body {
   --icon-color: var(--vignette-muted);
 }
 
-body.vignette-font-serif { --vignette-font-picked: "Vignette Serif"; }
-body.vignette-font-inter { --vignette-font-picked: "Vignette Inter"; }
-body.vignette-font-sans { --vignette-font-picked: "Vignette Sans"; }
+body.vignette-font-serif {
+  --vignette-font-picked: "Vignette Serif";
+  --vignette-measure-picked: 700px;
+}
+
+body.vignette-font-inter {
+  --vignette-font-picked: "Vignette Inter";
+  --vignette-measure-picked: 680px;
+}
+
+body.vignette-font-sans {
+  --vignette-font-picked: "Vignette Sans";
+  --vignette-measure-picked: 650px;
+}
 
 /* Text */
 .cm-s-obsidian span.cm-quote.cm-strong {
@@ -813,6 +838,23 @@ body.vignette-font-sans { --vignette-font-picked: "Vignette Sans"; }
 :is(.markdown-rendered, .markdown-preview-view) :is(strong em, em strong),
 .cm-s-obsidian span.cm-strong.cm-em {
   color: var(--vignette-second);
+}
+
+/* A long heading breaks into lines of about the same length, so no word is left alone. */
+.markdown-rendered :is(h1, h2, h3, h4, h5, h6),
+.HyperMD-header,
+.inline-title {
+  text-wrap: balance;
+}
+
+.markdown-rendered h5,
+.HyperMD-header-5 {
+  text-transform: uppercase;
+}
+
+.markdown-rendered h5 code,
+.HyperMD-header-5 .cm-inline-code {
+  text-transform: none;
 }
 
 :is(h1, h2, h3, h4, h5, h6, mark, .callout-title, .HyperMD-header, .inline-title) :is(strong, em, .cm-strong, .cm-em) {

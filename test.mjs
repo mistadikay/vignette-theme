@@ -189,3 +189,8 @@ test('every setting has a rule, and every variant and accent is offered in the s
     }
   }
 });
+
+test('Style Settings can read the settings (no colon inside plain text)', () => {
+  const broken = settings.split('\n').filter((line) => /^\s*(?:title|label|description): (?!['"]).*:(?:\s|$)/.test(line));
+  assert.deepEqual(broken, []);
+});
