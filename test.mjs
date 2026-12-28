@@ -199,6 +199,41 @@ test('the outline of a field is easy to see', () => {
   assert.deepEqual(low, []);
 });
 
+test('diagrams stand out from the page, and their words are readable, with every accent', () => {
+  const over = (x, y, share) => x.map((v, i) => v * share + y[i] * (1 - share));
+  const percent = (pattern) => Number(css.match(new RegExp(pattern))[1]) / 100;
+  const active = percent('\\.pele-active > rect \\{[^}]*var\\(--vignette-accent-line\\) (\\d+)%');
+  const task = percent('\\.pele-task > rect \\{[^}]*var\\(--vignette-accent-line\\) (\\d+)%');
+  const urgent = percent('\\.pele-crit > rect \\{[^}]*var\\(--color-red\\) (\\d+)%');
+  const low = Object.entries(palettes).flatMap(([variant, p]) => ['light', 'dark'].flatMap((theme) => {
+    const c = Object.fromEntries(['ink', 'sheet', 'line', 'faint', 'accentLine'].map((k) => [k, channels(p[theme][k])]));
+    const hues = Object.entries(p[theme].hues).map(([hue, hex]) => [hue, channels(hex)]);
+    const paint = (name) => percent(`\\.theme-${theme} \\{[^}]*--vignette-${name}: (\\d+)%`);
+    const words = theme === 'light' ? c.ink : c.sheet;
+    const lines = { amber: c.accentLine, ...Object.fromEntries(Object.entries(accents).map(([name, themes]) => [name, channels(themes[theme].accentLine)])) };
+    const pairs = [
+      ...hues.flatMap(([hue, rgb]) => ['paint', 'paint-soft'].map((name) => [`words on ${hue} ${name}`, contrast(words, over(rgb, c.sheet, paint(name))), 4.5])),
+      ...Object.entries(lines).flatMap(([name, line]) => [['task', task], ['active task', active]].map(([what, share]) => [`words on ${what} ${name}`, contrast(c.ink, over(line, c.sheet, share)), 4.5])),
+      ['words on an urgent task', contrast(c.ink, over(channels(p[theme].hues.red), c.sheet, urgent)), 4.5],
+    ];
+    if (theme === 'dark') {
+      const box = over(c.sheet, c.ink, percent('--mermaid-surface: color-mix\\(in srgb, var\\(--vignette-page\\) (\\d+)%'));
+      const edge = over(c.line, c.faint, percent('--mermaid-border-color: color-mix\\(in srgb, var\\(--vignette-line\\) (\\d+)%, var\\(--vignette-faint\\)\\);\\n  --mermaid-line-color: var\\(--vignette-ink\\)'));
+      pairs.push(['a box on the page', contrast(box, c.sheet), 1.4], ['the edge of a box', contrast(edge, c.sheet), 3], ['words in a box', contrast(c.ink, box), 4.5]);
+    }
+    return pairs.map(([pair, ratio, least]) => [`${variant} ${theme}: ${pair}`, ratio, least]);
+  })).filter(([, ratio, least]) => ratio < least).map(([pair, ratio]) => `${pair} ${ratio.toFixed(2)}`);
+  assert.deepEqual(low, []);
+});
+
+test('a task with another character than x does not look finished', () => {
+  const signs = JSON.parse(read('src/signs.json'));
+  for (const character of Object.keys(signs).filter((key) => key !== 'other')) {
+    assert.ok(css.includes(`[data-task="${character.replace('"', '\\"')}"] {\n  --vignette-sign: url(`), character);
+  }
+  assert.match(css, /\[data-task\]:not\(\[data-task="x" i\]\)[^{]*:checked::after \{[^}]*mask: var\(--vignette-sign\)/);
+});
+
 test('works offline: no remote files', () => {
   assert.deepEqual(css.match(/url\(\s*["']?(?!["']?data:)[^)]{0,60}/g) ?? [], []);
   assert.doesNotMatch(css, /@import/);

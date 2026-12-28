@@ -47,6 +47,20 @@ Buttons are stamped in ink. Point at one and more ink comes. Press it and the st
 
 Quotes are set as in a book, and a divider is a small sprig. A finished task gets a tick of the pen, and highlights have the soft, slanted ends of a marker. If you like things plainer, turn these off.
 
+## Signs for your tasks
+
+![Twenty tasks, each with its own sign in the box, ten in light and ten in dark](docs/signs.webp)
+
+Not every task is open or done. Write `[/]` for half done, `[!]` for important or `[?]` for a question, and the pen draws it in the box. There are twenty signs, [all listed here](DESIGN.md#signs-for-tasks).
+
+## Diagrams and PDFs
+
+![A flowchart, a timeline and a pie chart, in light and in dark](docs/diagrams.webp)
+
+Mermaid diagrams are drawn on the same paper as the note, in ink by day and chalk by night. This works in Obsidian 1.16 and newer.
+
+A PDF can have your paper too. Open the menu of the PDF and turn on **Adapt to theme**.
+
 ## Emojis to go with it
 
 ![A note with emojis in its name, headings, tasks and a callout, and in the file list, in light and in dark](docs/emojis.webp)

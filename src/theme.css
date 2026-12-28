@@ -392,6 +392,50 @@ body:not(.vignette-plain-details) input[type="checkbox"]:checked::after {
   mask: var(--vignette-tick) center / contain no-repeat;
 }
 
+/* A task with another character, such as [/] or [-], is not finished, so it gets a mark of its own (src/signs.json). */
+:is(
+  .task-list-item[data-task]:not([data-task="x" i]) > input,
+  .task-list-item[data-task]:not([data-task="x" i]) > p > input,
+  .HyperMD-task-line[data-task]:not([data-task="x" i]) .task-list-label > input
+)[type="checkbox"]:checked,
+:is(
+  .task-list-item[data-task]:not([data-task="x" i]) > input,
+  .task-list-item[data-task]:not([data-task="x" i]) > p > input,
+  .HyperMD-task-line[data-task]:not([data-task="x" i]) .task-list-label > input
+)[type="checkbox"]:checked:hover {
+  border-color: var(--checkbox-border-color);
+  background-color: transparent;
+}
+
+:is(
+  .task-list-item[data-task]:not([data-task="x" i]) > input,
+  .task-list-item[data-task]:not([data-task="x" i]) > p > input,
+  .HyperMD-task-line[data-task]:not([data-task="x" i]) .task-list-label > input
+)[type="checkbox"]:checked::after {
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: calc(var(--checkbox-size) * 0.84);
+  height: calc(var(--checkbox-size) * 0.84);
+  background-color: var(--vignette-sign-colour);
+  mask: var(--vignette-sign) center / contain no-repeat;
+}
+
+/* Half of a tick: this stroke runs past the corner too. */
+:is(
+  .task-list-item[data-task="/"] > input,
+  .task-list-item[data-task="/"] > p > input,
+  .HyperMD-task-line[data-task="/"] .task-list-label > input
+)[type="checkbox"]:checked::after {
+  inset-block-start: calc(var(--checkbox-size) * -0.27);
+  width: calc(var(--checkbox-size) * 1.14);
+  height: calc(var(--checkbox-size) * 1.14);
+}
+
+:is(.task-list-item, .HyperMD-task-line)[data-task="-"] {
+  text-decoration: var(--checklist-done-decoration);
+  color: var(--checklist-done-color);
+}
+
 body:not(.vignette-plain-details) .markdown-source-view.mod-cm6 .task-list-label .task-list-item-checkbox {
   margin-inline-end: 0.4em;
 }
@@ -1916,4 +1960,141 @@ body.vignette-art-objects:not(.is-mobile) .mod-root .workspace-leaf-content[data
   body:not(.is-mobile, .vignette-art-off) .mod-root .workspace-leaf-content[data-type="empty"] .empty-state-container {
     translate: none;
   }
+}
+
+/* Diagrams. Obsidian draws them from these colours: boxes are slips of paper, lines are ink. */
+body {
+  --mermaid-surface: var(--vignette-block);
+  --mermaid-surface-alt: var(--vignette-block-head);
+  --mermaid-border-color: color-mix(in srgb, var(--vignette-line) 65%, var(--vignette-faint));
+  --mermaid-line-color: var(--vignette-muted);
+  --mermaid-accent: var(--vignette-accent-line);
+}
+
+.theme-light {
+  --vignette-paint: 50%;
+  --vignette-paint-soft: 30%;
+  --vignette-paint-words: var(--vignette-ink);
+}
+
+/* A slip that is slightly lighter is enough around a block of text, but not for a small box. Colour is chalk here: it
+   covers the paper, with dark words on it. */
+.theme-dark {
+  --mermaid-surface: color-mix(in srgb, var(--vignette-page) 84%, var(--vignette-ink));
+  --mermaid-surface-alt: color-mix(in srgb, var(--vignette-page) 90%, var(--vignette-ink));
+  --mermaid-border-color: color-mix(in srgb, var(--vignette-line) 35%, var(--vignette-faint));
+  --mermaid-line-color: var(--vignette-ink);
+  --vignette-paint: 88%;
+  --vignette-paint-soft: 88%;
+  --vignette-paint-words: var(--vignette-page);
+}
+
+.callout {
+  --mermaid-background: var(--vignette-block);
+}
+
+.pele .pele-nodes > .pele-node:not(.pele-state-start, .pele-state-end) > :first-child,
+.pele .pele-note > rect {
+  filter: drop-shadow(0 1.5px 1.5px var(--vignette-slip-shadow));
+}
+
+.pele.pele-timeline .pele-section > text,
+.pele .pele-period > text,
+.pele .pele-slice-labels {
+  fill: var(--vignette-paint-words);
+}
+
+.pele .pele-period > rect {
+  fill-opacity: var(--vignette-paint-soft);
+}
+
+.pele :is(.pele-slice, .pele-bars, .pele-legend-item > rect) {
+  fill-opacity: var(--vignette-paint);
+}
+
+.pele .pele-slice {
+  stroke-width: 2.5px;
+}
+
+.pele .pele-sections > rect:not([fill="none"]) {
+  fill: var(--vignette-block-head);
+  fill-opacity: 0.55;
+}
+
+/* The line of time runs behind these, so their colour is mixed and not see-through. */
+.pele.pele-timeline .pele-section > rect {
+  --pele-series-1: color-mix(in srgb, var(--mermaid-color-1) var(--vignette-paint), var(--vignette-page));
+  --pele-series-2: color-mix(in srgb, var(--mermaid-color-2) var(--vignette-paint), var(--vignette-page));
+  --pele-series-3: color-mix(in srgb, var(--mermaid-color-3) var(--vignette-paint), var(--vignette-page));
+  --pele-series-4: color-mix(in srgb, var(--mermaid-color-4) var(--vignette-paint), var(--vignette-page));
+  --pele-series-5: color-mix(in srgb, var(--mermaid-color-5) var(--vignette-paint), var(--vignette-page));
+  --pele-series-6: color-mix(in srgb, var(--mermaid-color-6) var(--vignette-paint), var(--vignette-page));
+  --pele-series-7: color-mix(in srgb, var(--mermaid-color-7) var(--vignette-paint), var(--vignette-page));
+  --pele-series-8: color-mix(in srgb, var(--mermaid-color-8) var(--vignette-paint), var(--vignette-page));
+}
+
+/* These cover the lines of the calendar behind them, so they are mixed too. */
+.pele .pele-task > rect {
+  fill: color-mix(in srgb, var(--vignette-accent-line) 34%, var(--vignette-page));
+  fill-opacity: 1;
+}
+
+.pele .pele-task > text {
+  fill: var(--vignette-ink);
+}
+
+.pele .pele-task.pele-active > rect {
+  stroke: var(--vignette-accent);
+  fill: color-mix(in srgb, var(--vignette-accent-line) 56%, var(--vignette-page));
+}
+
+.pele .pele-task.pele-crit > rect {
+  fill: color-mix(in srgb, var(--color-red) 28%, var(--vignette-page));
+}
+
+.pele .pele-task.pele-done > rect {
+  fill: var(--vignette-block-head);
+}
+
+.pele .pele-task.pele-done > text {
+  fill: var(--vignette-muted);
+}
+
+.pele .pele-title {
+  font-family: "Vignette Serif", var(--font-text);
+  font-size: 18px;
+}
+
+/* A PDF with "Adapt to theme" on. Obsidian reads the colour of the page while Style Settings has its classes off, so it
+   would always get the default variant. It draws on plain white or black here, and that lies on our paper like ink. */
+body {
+  --pdf-background: var(--vignette-side);
+  --pdf-sidebar-background: var(--vignette-side);
+  --pdf-shadow: 0 0 0 1px var(--vignette-block-edge), 0 6px 18px -8px var(--vignette-slip-shadow);
+}
+
+.theme-light {
+  --vignette-slip-shadow: rgba(70, 45, 10, 0.2);
+  --vignette-pdf-blend: multiply;
+  --pdf-page-background: #FFF;
+}
+
+.theme-dark {
+  --vignette-slip-shadow: rgba(0, 0, 0, 0.4);
+  --vignette-pdf-blend: screen;
+  --pdf-page-background: #000;
+}
+
+.pdf-container.mod-themed :is(.canvasWrapper, .thumbnail) {
+  isolation: isolate;
+  background: var(--vignette-page) var(--vignette-fibre) 0 0 / 320px;
+}
+
+.pdf-container.mod-themed :is(.canvasWrapper > canvas, .thumbnailImage) {
+  mix-blend-mode: var(--vignette-pdf-blend);
+}
+
+/* Deep blue links all but disappear on dark paper. */
+.theme-dark .pdf-container.mod-themed .linkAnnotation {
+  backdrop-filter: var(--vignette-link-light);
 }

@@ -147,6 +147,47 @@ With the Code Block Customizer plugin, the line you are writing on gets a warm b
 
 Inside a callout, a list or another quote, a quote keeps the small line, to stay out of the way. You can turn the marks and the marker ends off.
 
+## Signs for tasks
+
+![Twenty tasks, each with its own sign in the box, ten in light and ten in dark](docs/signs.webp)
+
+Many people write another character than `x` in a tick box, and several themes and plugins share the same list. So these are the characters you may already use:
+
+| | | | |
+|---|---|---|---|
+| `[/]` | Half done | `[b]` | Bookmark |
+| `[-]` | Cancelled | `[I]` | Idea |
+| `[>]` | Moved | `[S]` | Savings |
+| `[<]` | Scheduled | `[p]` | For |
+| `[!]` | Important | `[c]` | Against |
+| `[?]` | Question | `[f]` | Fire |
+| `[i]` | Information | `[k]` | Key |
+| `["]` | Quote | `[w]` | Won |
+| `[*]` | Star | `[u]` | Up |
+| `[l]` | Place | `[d]` | Down |
+
+Any other character is a dot, so it never looks finished. Only a finished or cancelled task is struck through.
+
+The signs stay inside the box, drawn with the same pen as the tick. The edge of the list stays straight, and you can still see that it is something to tick. Colour helps, but every sign has its own shape, so [colour is never the only clue](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color).
+
+## Diagrams
+
+![A flowchart, a timeline and a pie chart, in light and in dark](docs/diagrams.webp)
+
+A box in a diagram is a small slip of paper, and its lines are ink. By day the colours are thin washes with dark words on them. By night they are chalk, which covers the paper, and the words on them are dark there too.
+
+At night a box is further from the page than other slips are. A block of text is large, so a hint of lighter paper is enough. A small box needs an edge, and its edge has a contrast of [at least 3 to 1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast) with the page. Words on every colour have at least 4.5 to 1.
+
+This needs Obsidian 1.16 or newer. Older versions keep their own colours.
+
+## PDFs
+
+![The first page of a PDF about birds at a feeder, in light and in dark](docs/pdf.webp)
+
+With **Adapt to theme** in the menu of a PDF, its page becomes your paper. By day it is printed on it, so white turns to cream and colours get a little warmer. By night Obsidian turns black and white around, and links are made lighter so you can read them.
+
+A scanned page is a photo, so it stays white at night. Turn the setting off for a PDF that looks better as it was made.
+
 ## Pictures
 
 An empty tab is the one place in Obsidian with nothing to read, so that is where the pictures are. None of them ever sits behind a note.
