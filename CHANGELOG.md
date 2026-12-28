@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0
+
+- Tasks with another character than `x` have a sign in their box, drawn with the pen: half done, cancelled, important, question and sixteen more. An unknown character is a dot. A cancelled task is struck through.
+- Mermaid diagrams have the paper, ink and colours of your variant, in light and in dark. This needs Obsidian 1.16 or newer.
+- PDFs with "Adapt to theme" on have the paper of the variant you picked, instead of always the one from Stack. In dark mode, letters stay clear and links are light enough to read.
+
 ## 0.13.0
 
 - Callouts have the same paper and the same header as Properties and tables. Their colour is in the title and the icon only, so green and blue no longer look grey on warm paper.

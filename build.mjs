@@ -127,6 +127,20 @@ const stroke = '<linearGradient id="m"><stop stop-color="#fff"/><stop offset=".3
 const brush = '<filter id="f" x="-2%" y="-30%" width="104%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".03 .2" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>'
   + '<g filter="url(#f)"><path d="M3 2.4C30 1.4 80 2 128 2.4C160 2.7 182 3.4 197 4.4C182 6.2 160 6.8 130 7.2C84 7.9 32 8.4 4 7.6C1.6 6 1.6 3.6 3 2.4Z" fill-opacity=".78"/><path d="M3 2.6C1.6 4 1.7 6 4 7.5C40 8.3 90 7.8 134 7.1" fill="none" stroke="#000" stroke-opacity=".5" stroke-width=".8"/></g>';
 
+// The pen marks for tasks with another character than x, such as [/] and [!]. One nib draws them all, like the tick.
+const { other, ...signs } = JSON.parse(read('src/signs.json'));
+const sign = ({ colour, path }) => `--vignette-sign: ${picture('0 0 24 24', `<path d="${path}"/>`)};
+  --vignette-sign-colour: var(${colour});`;
+const item = (character) => `:is(.task-list-item, .HyperMD-task-line)[data-task="${character.replace('"', '\\"')}"]`;
+const signRules = [
+  `:is(.task-list-item, .HyperMD-task-line)[data-task] {\n  ${sign(other)}\n}`,
+  ...Object.entries(signs).map(([character, mark]) => `/* ${mark.name} */\n${item(character)} {\n  ${sign(mark)}\n}`),
+];
+
+// For blue links in a PDF on dark paper: it gives red and green a share of the blue, and keeps only what gets
+// lighter, so the paper around the words stays the same.
+const linkLight = `${picture('0 0 1 1', '<filter id="f" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix values=".45 0 .55 0 0 0 .35 .65 0 0 0 0 1 0 0 0 0 0 1 0"/><feBlend mode="lighten" in2="SourceGraphic"/></filter>').slice(0, -2)}#f")`;
+
 const assets = `body {
   --vignette-block-fibre: ${texture('paper/light')};
   --vignette-grain: ${texture('grain')};
@@ -137,6 +151,7 @@ const assets = `body {
   --vignette-stroke: ${picture('0 0 330 34', stroke, ' width="330" height="34" preserveAspectRatio="none"')};
   --vignette-pen: ${picture('0 0 120 5', '<path d="M1 3.1C16 1.7 42 1.4 66 1.7C88 2 106 1.9 119 1.1C119.8 1.1 119.8 1.9 119 2.1C104 3.5 84 3.9 62 3.7C40 3.5 18 3.4 1.4 4.2C.4 4.2 .2 3.3 1 3.1Z"/>', ' preserveAspectRatio="none"')};
   --vignette-divider: ${picture('0 0 240 32', '<path d="M8 17.4C30 14.6 58 15.2 92 16.2C96 16.3 97 17.6 92.6 17.9C62 19.2 34 17.2 8 17.4Z" opacity=".8"/><path d="M232 15.6C208 18.4 182 17.6 149 16.4C145 16.2 144 15 148.4 14.7C178 13.6 206 15.8 232 15.6Z" opacity=".8"/><path d="M103 22.6C111 20.6 124 17 137 9.4C138.2 8.8 138.8 9.8 137.8 10.6C126 18.6 113 22.4 103.4 23.6C102.4 23.7 102 22.9 103 22.6Z"/><path transform="translate(112 20.4) rotate(-62) scale(0.95)" d="M0 0C2 -4.6 6.6 -6 12.4 -4.6C12.6 .6 8.6 4 3 2.6Z"/><path transform="translate(121 17.2) rotate(-66) scale(0.85)" d="M0 0C2 -4.6 6.6 -6 12.4 -4.6C12.6 .6 8.6 4 3 2.6Z"/><path transform="translate(118 19) rotate(38) scale(0.9)" d="M0 0C2 -4.6 6.6 -6 12.4 -4.6C12.6 .6 8.6 4 3 2.6Z"/><path transform="translate(127.6 15.2) rotate(30) scale(0.8)" d="M0 0C2 -4.6 6.6 -6 12.4 -4.6C12.6 .6 8.6 4 3 2.6Z"/>')};
+  --vignette-link-light: ${linkLight};
   --vignette-tick: ${picture('0 0 24 24', '<path d="M3.2 12.9C4.6 11.6 6 11.9 6.9 13.2C7.9 14.7 8.6 16.2 9.3 17.9C12 11.6 15.8 6.6 21.6 2.6C22.4 2.1 23 2.9 22.4 3.6C17.4 8.8 13.6 14.4 10.9 21C10.4 22.2 8.8 22.2 8.3 21C7 18 5.6 15.6 3.3 14C2.8 13.7 2.8 13.2 3.2 12.9Z"/>')};
 }`;
 
@@ -148,6 +163,7 @@ const css = [
   read('src/theme.css').trim(),
   read('src/callouts.css').trim(),
   assets,
+  ...signRules,
   small('leaf'),
   small('feather'),
   ...Object.entries(styles).flatMap(([style, { scenes }]) => Object.keys(scenes).flatMap((scene) => ['light', 'dark'].map((theme) => art(style, scene, theme)))),
