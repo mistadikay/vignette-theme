@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.14.2
+
+- Backlinks under a note look like Properties, with the same header for linked and unlinked mentions. There is more room between the lines, and the names of notes stand out from their excerpts.
+- Titles, icons and text start in the same column in Properties, callouts, backlinks and search queries.
+- Tables have the same space above and below, also next to each other.
+- Search queries, bases and PDFs inside a note are slips of paper with a header too, and so are files. A canvas in a note is drawn as small slips with lines of ink.
+- Properties have the same look in the preview that opens when you point at a link.
+- Words found by a search are marked with the same pen as highlights, in the search panel, in backlinks and when you search in a note.
+- The search result you point at gets a light tint instead of a strong amber.
+
 ## 0.14.1
 
 For phones and tablets:

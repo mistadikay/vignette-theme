@@ -20,9 +20,9 @@ A screen full of lines feels like a form. Paper needs few of them, because you c
 
 ![A note with properties, a callout and a table, in light and in dark](docs/blocks.webp)
 
-Properties, callouts, tables, code, embedded notes and backlinks are slips of paper, a little lighter than the page. On light paper the difference is small, so a thin edge and a small shadow show where a slip ends.
+Properties, callouts, tables, bases, code, embedded notes and backlinks are slips of paper, a little lighter than the page. On light paper the difference is small, so a thin edge and a small shadow show where a slip ends.
 
-A title has a soft tone behind it, which also shows where to click if the slip opens and closes. Callouts keep their colour in the title and the icon, because green and blue turn grey when you mix them into warm paper. A slip inside a slip gets a thin line instead of a second shadow.
+A title has a soft tone behind it, which also shows where to click if the slip opens and closes. Callouts keep their colour in the title and the icon, because green and blue turn grey when you mix them into warm paper. Titles, icons and text start in the same columns in every slip, so your eye finds the beginning of a line without looking for it. A slip inside a slip gets a thin line instead of a second shadow.
 
 ## Colour
 
@@ -135,6 +135,19 @@ A field is cut into the page, with a shadow inside its edge. Its outline has [a 
 
 The variants differ in paper, colour, text font and picture. Sizes, spacing and the place of every button are the same, so you can switch in the evening and nothing moves.
 
+## Phones and tablets
+
+![Four phones: a note in light and in dark, and the menu of a note in light and in dark](docs/phone.webp)
+
+A phone has room for one sheet. The desk and the pile are gone, and the note fills the screen.
+
+What lies on the note is the same as on a computer. A slip keeps its small, almost square corners, because it is still paper. The buttons, menus and fields keep Obsidian's round corners, because they belong to the phone and should feel like the rest of it.
+
+- **Reach:** Obsidian puts the buttons near your thumb, so the theme does not move them. Where icons sit side by side in a note, each has at least [24 by 24 pixels](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum).
+- **Menus** come up from below as a darker sheet with slips on it. Each group is one slip, so you can see where it ends.
+- **Width:** a row of buttons that is too long goes on to the next line, so settings never run off the screen, also in languages with long words.
+- **No pointing:** a finger cannot hover, so nothing important waits for it.
+
 ## Print and pen
 
 ![A quote, a divider and three tasks, in light and in dark](docs/details.webp)
@@ -227,6 +240,7 @@ A panel with nothing in it can look broken. A leaf or a feather says that it is 
 - Kelley Gordon, Nielsen Norman Group, [Button States](https://www.nngroup.com/articles/button-states-communicate-interaction/). What a button should show when you point at it and press it.
 - Jakob Nielsen, Nielsen Norman Group, [Powers of 10: Time Scales in User Experience](https://www.nngroup.com/articles/powers-of-10-time-scales-in-ux/). Why a press is answered within a tenth of a second.
 - W3C, [Understanding WCAG 2.2: Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast). Fields that more people can find.
+- W3C, [Understanding WCAG 2.2: Target Size (Minimum)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum). Icons that a finger can hit.
 - Aurora Harley, Nielsen Norman Group, [Proximity Principle in Visual Design](https://www.nngroup.com/articles/gestalt-proximity/). Why space ties a heading to its text.
 - Adobe, [Introducing Source Serif](https://blog.typekit.com/2014/05/20/source-serif-pro/). How it was matched to Source Sans.
 - Rasmus Andersson, [Inter](https://rsms.me/inter/). A typeface with small letters made for legibility.
