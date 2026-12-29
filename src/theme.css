@@ -282,7 +282,6 @@ body:not(.vignette-plain-marks) :is(.markdown-rendered mark, .cm-s-obsidian span
 }
 
 body:not(.vignette-plain-marks) .search-result-file-matched-text {
-  margin-inline: 0.12em;
   background-color: transparent;
   border: 0 solid transparent;
   border-width: 0.1em 0;
@@ -617,10 +616,33 @@ body .callout-title + .callout-content {
   border-start-end-radius: var(--radius-s);
 }
 
+/* Tables can scroll sideways, and such a box adds its own space to that of its neighbours, which made 32px. This way it
+   is 24px, also between two tables, and the 8px inside leave room for the shadow. */
+.markdown-preview-section > .el-table,
+.markdown-preview-section > .el-pre > .block-language-dataview,
+.markdown-preview-section > .el-table > table,
+.markdown-preview-section > .el-pre > .block-language-dataview > :is(table, ul) {
+  margin-block: 8px;
+}
+
+.markdown-preview-section > .el-pre > .bases-embed {
+  margin-block: 16px;
+}
+
+.markdown-rendered .table-view-table > thead > tr > th {
+  font-weight: var(--table-header-weight);
+}
+
 .inline-embed.markdown-embed > .markdown-embed-title {
   padding: 8px 40px 8px 16px;
+  line-height: 20px;
   border-radius: var(--radius-s) var(--radius-s) 0 0;
   background-color: var(--vignette-block-head);
+}
+
+.inline-embed.markdown-embed > .markdown-embed-link {
+  top: 6px;
+  inset-inline-end: 8px;
 }
 
 /* A base in a note is set like a table. */
@@ -709,6 +731,10 @@ a.tag,
   font-size: inherit;
 }
 
+.search-result-file-match {
+  border-color: var(--vignette-block-line);
+}
+
 .search-result-file-match:hover {
   background-color: var(--background-modifier-hover);
 }
@@ -718,9 +744,20 @@ a.tag,
   color: var(--text-normal);
 }
 
+/* Where text starts in a block: past an icon, which is larger on a phone. Callouts and properties have the same. */
+body {
+  --vignette-block-text: 40px;
+}
+
+body.is-mobile {
+  --vignette-block-text: 44px;
+}
+
 /* Search results and backlinks in the side panels: each excerpt is a small slip. */
 .search-result-file-matches {
   --search-result-background: var(--vignette-block);
+  margin-bottom: 12px;
+  line-height: var(--line-height-normal);
   box-shadow: var(--vignette-block-shadow);
 }
 
@@ -733,7 +770,8 @@ body :is(.markdown-source-view, .markdown-preview-view) .metadata-container:not(
 body :is(.markdown-source-view, .markdown-preview-view) .metadata-container:not(.mod-error) > .metadata-properties-heading {
   display: block;
   margin: 0;
-  padding: 8px 12px 8px 32px;
+  padding: 8px 16px 8px var(--vignette-block-text);
+  line-height: 20px;
   border-radius: var(--radius-s);
   background-color: var(--vignette-block-head);
 }
@@ -744,12 +782,16 @@ body :is(.markdown-source-view, .markdown-preview-view) .metadata-container:not(
 }
 
 body :is(.markdown-source-view, .markdown-preview-view) .metadata-properties-heading > .collapse-indicator {
-  inset-inline-start: 8px;
+  inset-inline-start: calc(var(--vignette-block-text) / 2 - 7px);
   opacity: 1;
 }
 
 body :is(.markdown-source-view, .markdown-preview-view) .metadata-container:not(.mod-error, .is-collapsed) > .metadata-content {
   padding: 8px 12px;
+}
+
+body :is(.markdown-source-view, .markdown-preview-view) .metadata-container .metadata-add-button {
+  gap: 8px;
 }
 
 /* On a phone Obsidian makes a card of the properties alone, wider than the text. */
@@ -773,20 +815,23 @@ body .embedded-backlinks.embedded-backlinks > .backlink-pane {
 body .embedded-backlinks.embedded-backlinks > .backlink-pane > .tree-item-self {
   width: auto;
   margin: 0;
-  padding: 8px 12px 8px 32px;
+  padding: 8px 16px 8px var(--vignette-block-text);
   border-radius: 0;
 }
 
-/* One title, set like the one of Properties. What comes after it is a line in the same list. */
-body .embedded-backlinks.embedded-backlinks > .backlink-pane > .tree-item-self:first-child {
+/* Linked and unlinked mentions are equals, so they have the same title, set like the one of Properties. */
+body .embedded-backlinks.embedded-backlinks > .backlink-pane > .tree-item-self {
   background-color: var(--vignette-block-head);
+  color: var(--text-normal);
+  line-height: 20px;
 }
 
 body .embedded-backlinks.embedded-backlinks > .backlink-pane > .tree-item-self:not(:first-child) {
   border-top: 1px solid var(--vignette-block-line);
 }
 
-/* Notes and excerpts in a block: the names start below the title, and the excerpts below the names. */
+/* Notes and excerpts in a block. Titles, names, excerpts and the lines between them start in one column, as in Properties
+   and callouts. More space above a name than below it, so it belongs to its excerpts. */
 .embedded-backlinks,
 .internal-query {
   font-family: var(--font-interface);
@@ -794,20 +839,38 @@ body .embedded-backlinks.embedded-backlinks > .backlink-pane > .tree-item-self:n
 
 :is(.embedded-backlinks, .internal-query) .search-result-file-title.search-result-file-title {
   margin: 0;
-  padding: 4px 0 4px 32px;
+  padding: 4px 0 4px var(--vignette-block-text);
+  font-weight: var(--font-semibold);
+  line-height: 20px;
+}
+
+:is(.embedded-backlinks, .internal-query) .search-result-file-title .tree-item-flair {
+  font-weight: var(--font-normal);
+}
+
+:is(.embedded-backlinks, .internal-query) .search-result + .search-result {
+  margin-top: 12px;
 }
 
 :is(.embedded-backlinks, .internal-query) .search-result-file-matches.search-result-file-matches {
   --search-result-background: transparent;
-  margin: 0 0 8px 24px;
+  margin: 0 -8px 0 calc(var(--vignette-block-text) - 8px);
   border-radius: 0;
   box-shadow: none;
   font-size: var(--font-ui-small);
 }
 
 :is(.embedded-backlinks, .internal-query) .search-result-file-match {
-  padding: 4px 24px 4px 8px;
-  border-color: var(--vignette-block-line);
+  padding: 2px 32px 8px 8px;
+  border: 0;
+}
+
+:is(.embedded-backlinks, .internal-query) .search-result-file-match + .search-result-file-match {
+  padding-top: 8px;
+  background-image: linear-gradient(var(--vignette-block-line), var(--vignette-block-line));
+  background-position: 8px 0;
+  background-size: calc(100% - 16px) 1px;
+  background-repeat: no-repeat;
 }
 
 :is(.embedded-backlinks, .internal-query) .search-result-file-match:hover {
@@ -816,26 +879,31 @@ body .embedded-backlinks.embedded-backlinks > .backlink-pane > .tree-item-self:n
 
 :is(.embedded-backlinks, .internal-query) .search-empty-state {
   margin: 0;
-  padding: 4px 24px 8px 32px;
+  padding: 4px 24px 4px var(--vignette-block-text);
+  line-height: 20px;
 }
 
 /* A search in a note (a "query" block) is a slip with the words as its title. */
 .internal-query {
+  margin-block: 16px;
   overflow: hidden;
   border-top: 0;
 }
 
 .internal-query .internal-query-header {
-  padding: 8px 12px 8px 10px;
+  --icon-size: 16px;
+  gap: 4px;
+  padding: 8px 16px;
+  line-height: 20px;
   background-color: var(--vignette-block-head);
 }
 
 .internal-query .internal-query-header-title {
-  font-weight: var(--font-semibold);
+  font-weight: var(--font-medium);
 }
 
 .internal-query .search-result-container {
-  padding: 8px 12px 8px 0;
+  padding: 12px 16px 12px 0;
   border: 0;
   border-radius: 0;
   background-color: transparent;
@@ -843,6 +911,10 @@ body .embedded-backlinks.embedded-backlinks > .backlink-pane > .tree-item-self:n
 
 body .embedded-backlinks.embedded-backlinks > .backlink-pane > .tree-item-self > .collapse-icon {
   display: flex;
+}
+
+:is(.embedded-backlinks, .internal-query) .tree-item-self > .collapse-icon {
+  margin-inline-start: calc(var(--vignette-block-text) / -2 - 4px);
 }
 
 /* The count stays next to the title, because the buttons take the other end. */
@@ -855,7 +927,7 @@ body .embedded-backlinks.embedded-backlinks > .backlink-pane > .tree-item-self >
 }
 
 body .embedded-backlinks.embedded-backlinks > .backlink-pane > .search-result-container {
-  padding: 8px 12px 8px 0;
+  padding: 12px 16px 12px 0;
 }
 
 /* The backlink buttons sit in that header, or beside the search box while it is open. */
@@ -863,12 +935,16 @@ body .embedded-backlinks.embedded-backlinks .nav-buttons-container {
   inset-inline-end: 8px;
 }
 
-/* 19px while the search box is closed (the bar above is 12px high), 12px while it is open (42px high). */
+/* 17.2px while the search box is closed (the bar above is 12px high), 16.5px while it is open (42px high). */
 body .embedded-backlinks.embedded-backlinks > .nav-header > .nav-buttons-container {
-  top: calc(21.8px - 23.33%);
+  top: calc(17.5px - 2.33%);
 }
 
 /* A phone has no room for the count, and a long title stops before the buttons. */
+.is-phone .embedded-backlinks.embedded-backlinks > .nav-header > .nav-buttons-container {
+  margin-top: -1px;
+}
+
 .is-phone .embedded-backlinks.embedded-backlinks .nav-buttons-container > .clickable-icon {
   padding-inline: 3px;
 }

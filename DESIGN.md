@@ -22,7 +22,7 @@ A screen full of lines feels like a form. Paper needs few of them, because you c
 
 Properties, callouts, tables, bases, code, embedded notes and backlinks are slips of paper, a little lighter than the page. On light paper the difference is small, so a thin edge and a small shadow show where a slip ends.
 
-A title has a soft tone behind it, which also shows where to click if the slip opens and closes. Callouts keep their colour in the title and the icon, because green and blue turn grey when you mix them into warm paper. There is one title to a slip, and everything under it starts in the same column. A slip inside a slip gets a thin line instead of a second shadow.
+A title has a soft tone behind it, which also shows where to click if the slip opens and closes. Callouts keep their colour in the title and the icon, because green and blue turn grey when you mix them into warm paper. Titles, icons and text start in the same columns in every slip, so your eye finds the beginning of a line without looking for it. A slip inside a slip gets a thin line instead of a second shadow.
 
 ## Colour
 
