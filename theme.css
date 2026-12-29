@@ -1200,6 +1200,7 @@ body .callout {
 }
 
 body .callout-title {
+  gap: 8px;
   padding: 8px 16px;
   background-color: var(--vignette-block-head);
 }
