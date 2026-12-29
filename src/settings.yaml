@@ -120,7 +120,7 @@ settings:
     -
         id: vignette-art-heading
         title: New tab picture
-        description: Shown in an empty new tab on a computer, never behind a note.
+        description: Shown in an empty new tab, never behind a note.
         type: heading
         level: 1
     -

@@ -137,14 +137,15 @@ The variants differ in paper, colour, text font and picture. Sizes, spacing and 
 
 ## Phones and tablets
 
-![Four phones: a note in light and in dark, and the menu of a note in light and in dark](docs/phone.webp)
+![Four phones: a note, an empty tab with a winter village at night, the open tabs, and the settings](docs/phone.webp)
 
-A phone has room for one sheet. The desk and the pile are gone, and the note fills the screen.
+A phone has room for one sheet, so the note fills the screen. You see the desk when you look at all your open tabs: they lie on it side by side.
 
 What lies on the note is the same as on a computer. A slip keeps its small, almost square corners, because it is still paper. The buttons, menus and fields keep Obsidian's round corners, because they belong to the phone and should feel like the rest of it.
 
 - **Reach:** Obsidian puts the buttons near your thumb, so the theme does not move them. Where icons sit side by side in a note, each has at least [24 by 24 pixels](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum).
-- **Menus** come up from below as a darker sheet with slips on it. Each group is one slip, so you can see where it ends.
+- **Menus and settings** come up from below as a darker sheet with slips on it. Each group is one slip, so you can see where it ends. The side panels are the same darker sheet, so you always see what is the note and what is not.
+- **Empty tabs** have the same pictures as on a computer. They stand just above the row of buttons and fade out before it. On a phone held sideways there is no room, so there the buttons win.
 - **Width:** a row of buttons that is too long goes on to the next line, so settings never run off the screen, also in languages with long words.
 - **No pointing:** a finger cannot hover, so nothing important waits for it.
 

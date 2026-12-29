@@ -98,7 +98,7 @@ const art = (style, scene, theme) => {
     ? not(Object.values(scenes).filter((v) => v !== variant).map((v) => `vignette-${theme}-${v}`))
     : `.vignette-${theme}-${variant}`;
   const isScene = `:is(.vignette-${setting}-${scene}, ${not(Object.keys(scenes).map((s) => `vignette-${setting}-${s}`))}${isVariant})`;
-  return `.theme-${theme}:not(.is-mobile)${isStyle}${isScene} .mod-root .workspace-leaf-content[data-type="empty"] .empty-state::before {
+  return `.theme-${theme}${isStyle}${isScene} .mod-root .workspace-leaf-content[data-type="empty"] .empty-state::before {
   background-image: url("data:image/avif;base64,${read(`src/art/${style}-${scene}-${theme}.avif`, 'base64')}");
 }`;
 };
