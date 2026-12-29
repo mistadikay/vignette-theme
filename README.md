@@ -84,7 +84,7 @@ Or do it by hand: put `manifest.json` and `theme.css` from the [latest release](
 
 To choose papers, accents and pictures, add the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin and open **Settings → Style Settings → Vignette**. Without it you get Stack in amber.
 
-On phones and tablets, Vignette brings its colours and fonts and leaves the layout alone.
+On phones and tablets, Vignette brings its paper, colours and fonts, and leaves the layout alone.
 
 ## Why it looks like this
 
