@@ -1340,6 +1340,10 @@ a.tag,
   font-size: inherit;
 }
 
+.search-result-file-match:hover {
+  background-color: var(--background-modifier-hover);
+}
+
 /* The name of a note does not change colour when its excerpts are open. */
 .search-result:not(.is-collapsed) .search-result-file-title {
   color: var(--text-normal);
@@ -1439,7 +1443,6 @@ body .embedded-backlinks.embedded-backlinks > .backlink-pane > .tree-item-self:n
 
 :is(.embedded-backlinks, .internal-query) .search-result-file-match:hover {
   border-radius: var(--radius-s);
-  background-color: var(--background-modifier-hover);
 }
 
 :is(.embedded-backlinks, .internal-query) .search-empty-state {
