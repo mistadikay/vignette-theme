@@ -508,8 +508,8 @@ body {
 .markdown-rendered pre:not(.frontmatter),
 .markdown-rendered table,
 .inline-embed.markdown-embed,
-body:not(.is-mobile) .mod-root .metadata-container:not(.mod-error),
-body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane {
+body .mod-root .metadata-container:not(.mod-error),
+body .mod-root .embedded-backlinks > .backlink-pane {
   border-radius: var(--radius-s);
   background: var(--vignette-block) var(--vignette-block-fibre) 0 0 / 320px;
   box-shadow: var(--vignette-block-shadow);
@@ -612,13 +612,13 @@ a.tag,
   box-shadow: var(--vignette-block-shadow);
 }
 
-body:not(.is-mobile) .mod-root .metadata-container:not(.mod-error) {
+body .mod-root .metadata-container:not(.mod-error) {
   --metadata-border-width: 0;
   --metadata-padding: 0;
   transform: none;
 }
 
-body:not(.is-mobile) .mod-root .metadata-container:not(.mod-error) > .metadata-properties-heading {
+body .mod-root .metadata-container:not(.mod-error) > .metadata-properties-heading {
   display: block;
   margin: 0;
   padding: 8px 12px 8px 32px;
@@ -626,31 +626,39 @@ body:not(.is-mobile) .mod-root .metadata-container:not(.mod-error) > .metadata-p
   background-color: var(--vignette-block-head);
 }
 
-body:not(.is-mobile) .mod-root .metadata-container:not(.mod-error, .is-collapsed) > .metadata-properties-heading {
+body .mod-root .metadata-container:not(.mod-error, .is-collapsed) > .metadata-properties-heading {
   border-end-start-radius: 0;
   border-end-end-radius: 0;
 }
 
-body:not(.is-mobile) .mod-root .metadata-properties-heading > .collapse-indicator {
+body .mod-root .metadata-properties-heading > .collapse-indicator {
   inset-inline-start: 8px;
   opacity: 1;
 }
 
-body:not(.is-mobile) .mod-root .metadata-container:not(.mod-error, .is-collapsed) > .metadata-content {
+body .mod-root .metadata-container:not(.mod-error, .is-collapsed) > .metadata-content {
   padding: 8px 12px;
 }
 
-body:not(.is-mobile) .mod-root .embedded-backlinks {
+/* On a phone Obsidian makes a card of the properties alone, wider than the text. */
+.is-mobile .mod-root .metadata-container:not(.mod-error) > .metadata-content {
+  width: auto;
+  border-radius: 0;
+  background-color: transparent;
+  transform: none;
+}
+
+body .mod-root .embedded-backlinks {
   --search-result-background: transparent;
   border-top: 0;
 }
 
-body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane {
+body .mod-root .embedded-backlinks > .backlink-pane {
   flex: none;
   overflow: hidden;
 }
 
-body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self {
+body .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self {
   width: auto;
   margin: 0;
   padding: 8px 12px 8px 32px;
@@ -658,36 +666,56 @@ body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane > .tree-item
   background-color: var(--vignette-block-head);
 }
 
-body:not(.is-mobile) .mod-root .embedded-backlinks .search-result-file-matches {
+body .mod-root .embedded-backlinks .search-result-file-matches {
   --search-result-background: transparent;
   box-shadow: none;
 }
 
-body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self > .collapse-icon {
+body .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self > .collapse-icon {
   display: flex;
 }
 
 /* The count stays next to the title, because the buttons take the other end. */
-body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self > .tree-item-inner {
+body .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self > .tree-item-inner {
   flex: none;
 }
 
-body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self > .tree-item-flair-outer {
+body .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self > .tree-item-flair-outer {
   margin: 0;
 }
 
-body:not(.is-mobile) .mod-root .embedded-backlinks > .backlink-pane > .search-result-container {
+body .mod-root .embedded-backlinks > .backlink-pane > .search-result-container {
   padding: 8px 12px;
 }
 
 /* The backlink buttons sit in that header, or beside the search box while it is open. */
-body:not(.is-mobile) .mod-root .embedded-backlinks .nav-buttons-container {
+body .mod-root .embedded-backlinks .nav-buttons-container {
   inset-inline-end: 8px;
 }
 
 /* 19px while the search box is closed (the bar above is 12px high), 12px while it is open (42px high). */
-body:not(.is-mobile) .mod-root .embedded-backlinks > .nav-header > .nav-buttons-container {
+body .mod-root .embedded-backlinks > .nav-header > .nav-buttons-container {
   top: calc(21.8px - 23.33%);
+}
+
+/* A phone has no room for the count, and a long title stops before the buttons. */
+.is-phone .mod-root .embedded-backlinks .nav-buttons-container > .clickable-icon {
+  padding-inline: 3px;
+}
+
+.is-phone .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self > .tree-item-inner {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.is-phone .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self:first-child {
+  padding-inline-end: 122px;
+}
+
+.is-phone .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self > .tree-item-flair-outer {
+  display: none;
 }
 
 /* Buttons and fields. A button is an ink stamp on the page: an outline and words in ink, and the main one is solid ink.
@@ -836,8 +864,8 @@ button[aria-disabled="true"] {
   opacity: 0.5;
 }
 
-body:not(.is-mobile) :is(.setting-item-control, .search-input-container) > input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="number"]):not(:focus, :active),
-body:not(.is-mobile) .setting-item-control > textarea:not(:focus, :active) {
+body :is(.setting-item-control, .search-input-container:not(.mod-raised)) > input:is([type="text"], [type="search"], [type="email"], [type="password"], [type="number"]):not(:focus, :active),
+body .setting-item-control > textarea:not(:focus, :active) {
   box-shadow: var(--vignette-cut);
 }
 
@@ -1031,7 +1059,12 @@ input[type="radio"] {
   opacity: 0.4;
 }
 
-body:not(.is-mobile) :is(input, textarea, .multi-select-container, .formula-editor) {
+/* Obsidian has no outline around fields on a phone. What floats above a list keeps its own look. */
+.is-mobile :is(input, textarea):not(.prompt-input, .mod-raised > input, .metadata-container *) {
+  --input-border-width: 1px;
+}
+
+:is(input:not(.prompt-input, .mod-raised > input), textarea, .multi-select-container, .formula-editor) {
   --background-modifier-border: var(--vignette-field-line);
   --background-modifier-border-hover: var(--vignette-field-line-hover);
   --background-modifier-border-focus: var(--vignette-focus);
@@ -1058,6 +1091,47 @@ input:is([type="text"], [type="search"], [type="email"], [type="password"], [typ
 
 .theme-dark .dropdown {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23FFF' opacity='0.7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+/* On a phone Obsidian keeps all buttons of a setting in one row, however long their words are, and then the whole page
+   can be dragged sideways. Here a button that does not fit goes to the next row. */
+.is-phone .modal .setting-item:not(:is(.mod-toggle, .mod-stepper, .mod-navigable, .mod-action, .setting-item-heading, .mod-list *)) > .setting-item-control {
+  flex-wrap: wrap;
+}
+
+.is-phone .modal .setting-item:not(:is(.mod-toggle, .mod-stepper, .mod-navigable, .mod-action, .setting-item-heading, .mod-list *)) > .setting-item-control > button:not(.clickable-icon, .stepper-button) {
+  flex: 1 1 28%;
+  width: auto;
+  min-width: fit-content;
+}
+
+.is-phone .modal .setting-item:not(:is(.mod-toggle, .mod-stepper, .mod-navigable, .mod-action, .setting-item-heading, .mod-list *)) > .setting-item-control > :is(select, .combobox-button, input:not([type="checkbox"], [type="radio"], [type="color"], [type="range"])) {
+  flex: 1 1 50%;
+  width: auto;
+  min-width: 0;
+}
+
+.is-phone .modal :is(.setting-item-control, .modal-button-container) > button:not(.clickable-icon, .stepper-button) {
+  height: auto;
+  min-height: var(--input-height);
+  white-space: normal;
+}
+
+/* Obsidian measures a dropdown with an invisible copy, which is often wider than the screen. From this side it adds no width. */
+.dropdown.is-measuring {
+  inset-inline-end: 0;
+}
+
+/* The groups in a menu are slips on a darker sheet. */
+.is-phone .menu {
+  --menu-background: var(--vignette-side);
+  --interactive-normal: var(--vignette-block);
+  --interactive-hover: var(--vignette-block-head);
+}
+
+/* Except in Stack, the side panels are almost as light as the page. */
+.theme-light.is-phone .menu {
+  --menu-background: color-mix(in srgb, var(--vignette-desk) 50%, var(--vignette-side));
 }
 
 /* Tooltips and messages are paper, but Obsidian writes on them in a fixed white. The outline follows the tooltip's arrow. */

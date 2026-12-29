@@ -234,6 +234,12 @@ test('a task with another character than x does not look finished', () => {
   assert.match(css, /\[data-task\]:not\(\[data-task="x" i\]\)[^{]*:checked::after \{[^}]*mask: var\(--vignette-sign\)/);
 });
 
+test('on a phone, buttons that do not fit go to the next row, so settings cannot be dragged sideways', () => {
+  assert.match(css, /\.is-phone \.modal \.setting-item[^{]*> \.setting-item-control \{[^}]*flex-wrap: wrap/);
+  assert.match(css, /\.setting-item-control > button[^{]*\{[^}]*min-width: fit-content/);
+  assert.match(css, /\.dropdown\.is-measuring \{[^}]*inset-inline-end: 0/);
+});
+
 test('works offline: no remote files', () => {
   assert.deepEqual(css.match(/url\(\s*["']?(?!["']?data:)[^)]{0,60}/g) ?? [], []);
   assert.doesNotMatch(css, /@import/);

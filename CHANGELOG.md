@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.14.1
+
+For phones and tablets:
+
+- Buttons in the settings no longer run off the screen, and the settings can no longer be dragged sideways. A button that does not fit goes to the next row.
+- Text fields have an outline, as on a computer.
+- Properties and backlinks in a note are slips of paper with a clear header.
+- On a phone, each group in a menu is a slip of its own, so you can see where one ends.
+
 ## 0.14.0
 
 - Tasks with another character than `x` have a sign in their box, drawn with the pen: half done, cancelled, important, question and sixteen more. An unknown character is a dot. A cancelled task is struck through.
