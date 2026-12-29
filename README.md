@@ -33,7 +33,7 @@ It looks the same in the file list and in the tabs, so you always know where you
 
 ![A note with properties, a callout and a table, in light and in dark](docs/blocks.webp)
 
-Properties, callouts, tables, code and backlinks lie on the page like slips of lighter paper.
+Properties, callouts, tables, bases, code and backlinks lie on the page like slips of lighter paper.
 
 ## Buttons and fields
 
@@ -61,6 +61,14 @@ Mermaid diagrams are drawn on the same paper as the note, in ink by day and chal
 
 A PDF can have your paper too. Open the menu of the PDF and turn on **Adapt to theme**.
 
+## On phones and tablets
+
+![Four phones: a note in light and in dark, and the menu of a note in light and in dark](docs/phone.webp)
+
+The same papers, colours and fonts, by day and by night. Properties, callouts and tables are slips of paper there too, and so are the groups in a menu. Buttons are where Obsidian puts them, and big enough for a thumb.
+
+You choose papers and accents under **Style Settings** there too. A few choices are for computers only, such as the pictures in empty tabs and the focus mode.
+
 ## Emojis to go with it
 
 ![A note with emojis in its name, headings, tasks and a callout, and in the file list, in light and in dark](docs/emojis.webp)
@@ -83,8 +91,6 @@ In Obsidian, open **Settings → Appearance → Themes → Manage** and search f
 Or do it by hand: put `manifest.json` and `theme.css` from the [latest release](https://github.com/mistadikay/vignette-theme/releases/latest) in `.obsidian/themes/Vignette/` in your vault, and pick Vignette under **Themes**.
 
 To choose papers, accents and pictures, add the [Style Settings](https://github.com/mgmeyers/obsidian-style-settings) plugin and open **Settings → Style Settings → Vignette**. Without it you get Stack in amber.
-
-On phones and tablets, Vignette brings its paper, colours and fonts, and leaves the layout alone.
 
 ## Why it looks like this
 

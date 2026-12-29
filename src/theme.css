@@ -274,6 +274,42 @@ body:not(.vignette-plain-marks) :is(.markdown-rendered mark, .cm-s-obsidian span
   border-image-outset: 0 0.22em 0 calc(var(--vignette-mark-start) * 0.22em);
 }
 
+/* Words found by a search have the same marker, without room of their own, so the text around them stays where it is. */
+.search-result-file-matched-text {
+  border-radius: 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+body:not(.vignette-plain-marks) .search-result-file-matched-text {
+  margin-inline: 0.12em;
+  background-color: transparent;
+  border: 0 solid transparent;
+  border-width: 0.1em 0;
+  border-radius: 0;
+  border-image-source: var(--vignette-marker);
+  border-image-slice: 12 40 fill;
+  border-image-width: 0.16em 0.6em;
+  border-image-outset: 0 0.14em;
+}
+
+/* Find in a note: a marker instead of a box, and a thin line around the word you are at. */
+.markdown-rendered .search-highlight > div {
+  background-color: var(--vignette-mark);
+  box-shadow: none;
+  opacity: 1;
+  mix-blend-mode: var(--vignette-ink-blend);
+}
+
+.markdown-rendered .search-highlight > div.is-active,
+.cm-s-obsidian span.obsidian-search-match-highlight {
+  box-shadow: 0 0 0 1.5px var(--vignette-accent);
+}
+
+.cm-s-obsidian span.obsidian-search-match-highlight {
+  background-color: var(--vignette-mark);
+}
+
 /* Headings: more space above than below, so each belongs to the text that follows it. */
 .markdown-rendered h1 { --heading-spacing: 40px; }
 .markdown-rendered h2 { --heading-spacing: 32px; }
@@ -508,8 +544,13 @@ body {
 .markdown-rendered pre:not(.frontmatter),
 .markdown-rendered table,
 .inline-embed.markdown-embed,
-body .mod-root .metadata-container:not(.mod-error),
-body .mod-root .embedded-backlinks > .backlink-pane {
+.internal-query,
+.bases-embed .bases-view[data-view-type="table"],
+.block-language-base .bases-view[data-view-type="table"],
+.file-embed:is(.mod-generic, .mod-empty-attachment),
+.pdf-embed:not(.canvas-node-content),
+body :is(.markdown-source-view, .markdown-preview-view) .metadata-container:not(.mod-error),
+body .embedded-backlinks.embedded-backlinks > .backlink-pane {
   border-radius: var(--radius-s);
   background: var(--vignette-block) var(--vignette-block-fibre) 0 0 / 320px;
   box-shadow: var(--vignette-block-shadow);
@@ -582,6 +623,68 @@ body .callout-title + .callout-content {
   background-color: var(--vignette-block-head);
 }
 
+/* A base in a note is set like a table. */
+:is(.bases-embed, .block-language-base) .bases-view[data-view-type="table"] {
+  --bases-embed-border-width: 0;
+  --bases-embed-radius: var(--radius-s);
+  --bases-table-cell-background-disabled: transparent;
+  --bases-table-header-background: var(--vignette-block-head);
+  --bases-table-border-color: var(--vignette-block-line);
+  --bases-table-group-background: transparent;
+  --table-border-color: var(--vignette-block-line);
+}
+
+:is(.bases-embed, .block-language-base) .bases-tbody {
+  background-color: transparent;
+}
+
+/* Names and properties in a base have one font. */
+.bases-view {
+  --metadata-input-font: var(--font-text);
+}
+
+/* Else a strip for the scroll bar stays free at the right edge. */
+:is(.bases-embed, .block-language-base) .bases-view {
+  scrollbar-gutter: auto;
+}
+
+:is(.bases-embed, .block-language-base) {
+  overflow: clip;
+  overflow-clip-margin: 12px;
+}
+
+/* A canvas in a note: small slips with ink lines between them. */
+.canvas-minimap rect {
+  rx: 10px;
+  stroke-width: 2px;
+  stroke: var(--color-base-35);
+  fill: var(--vignette-block);
+  fill-opacity: 1;
+}
+
+.canvas-minimap rect.is-themed {
+  fill-opacity: 0.16;
+}
+
+.canvas-minimap path:not(.is-themed) {
+  stroke: var(--vignette-faint);
+}
+
+.pdf-embed:not(.canvas-node-content) {
+  border: 0;
+}
+
+.pdf-embed:not(.canvas-node-content) > .pdf-toolbar {
+  background-color: var(--vignette-block-head);
+}
+
+/* A note that does not exist yet is the outline of a slip. */
+.file-embed.mod-empty {
+  border: 1px dashed var(--vignette-line);
+  border-radius: var(--radius-s);
+  background-color: transparent;
+}
+
 /* Code inside a sentence is a mark in the text, not a slip. */
 :not(pre) > code,
 .cm-inline-code {
@@ -606,19 +709,24 @@ a.tag,
   font-size: inherit;
 }
 
+/* The name of a note does not change colour when its excerpts are open. */
+.search-result:not(.is-collapsed) .search-result-file-title {
+  color: var(--text-normal);
+}
+
 /* Search results and backlinks in the side panels: each excerpt is a small slip. */
 .search-result-file-matches {
   --search-result-background: var(--vignette-block);
   box-shadow: var(--vignette-block-shadow);
 }
 
-body .mod-root .metadata-container:not(.mod-error) {
+body :is(.markdown-source-view, .markdown-preview-view) .metadata-container:not(.mod-error) {
   --metadata-border-width: 0;
   --metadata-padding: 0;
   transform: none;
 }
 
-body .mod-root .metadata-container:not(.mod-error) > .metadata-properties-heading {
+body :is(.markdown-source-view, .markdown-preview-view) .metadata-container:not(.mod-error) > .metadata-properties-heading {
   display: block;
   margin: 0;
   padding: 8px 12px 8px 32px;
@@ -626,95 +734,154 @@ body .mod-root .metadata-container:not(.mod-error) > .metadata-properties-headin
   background-color: var(--vignette-block-head);
 }
 
-body .mod-root .metadata-container:not(.mod-error, .is-collapsed) > .metadata-properties-heading {
+body :is(.markdown-source-view, .markdown-preview-view) .metadata-container:not(.mod-error, .is-collapsed) > .metadata-properties-heading {
   border-end-start-radius: 0;
   border-end-end-radius: 0;
 }
 
-body .mod-root .metadata-properties-heading > .collapse-indicator {
+body :is(.markdown-source-view, .markdown-preview-view) .metadata-properties-heading > .collapse-indicator {
   inset-inline-start: 8px;
   opacity: 1;
 }
 
-body .mod-root .metadata-container:not(.mod-error, .is-collapsed) > .metadata-content {
+body :is(.markdown-source-view, .markdown-preview-view) .metadata-container:not(.mod-error, .is-collapsed) > .metadata-content {
   padding: 8px 12px;
 }
 
 /* On a phone Obsidian makes a card of the properties alone, wider than the text. */
-.is-mobile .mod-root .metadata-container:not(.mod-error) > .metadata-content {
+.is-mobile :is(.markdown-source-view, .markdown-preview-view) .metadata-container:not(.mod-error) > .metadata-content {
   width: auto;
   border-radius: 0;
   background-color: transparent;
   transform: none;
 }
 
-body .mod-root .embedded-backlinks {
+body .embedded-backlinks.embedded-backlinks {
   --search-result-background: transparent;
   border-top: 0;
 }
 
-body .mod-root .embedded-backlinks > .backlink-pane {
+body .embedded-backlinks.embedded-backlinks > .backlink-pane {
   flex: none;
   overflow: hidden;
 }
 
-body .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self {
+body .embedded-backlinks.embedded-backlinks > .backlink-pane > .tree-item-self {
   width: auto;
   margin: 0;
   padding: 8px 12px 8px 32px;
   border-radius: 0;
+}
+
+/* One title, set like the one of Properties. What comes after it is a line in the same list. */
+body .embedded-backlinks.embedded-backlinks > .backlink-pane > .tree-item-self:first-child {
   background-color: var(--vignette-block-head);
 }
 
-body .mod-root .embedded-backlinks .search-result-file-matches {
-  --search-result-background: transparent;
-  box-shadow: none;
+body .embedded-backlinks.embedded-backlinks > .backlink-pane > .tree-item-self:not(:first-child) {
+  border-top: 1px solid var(--vignette-block-line);
 }
 
-body .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self > .collapse-icon {
+/* Notes and excerpts in a block: the names start below the title, and the excerpts below the names. */
+.embedded-backlinks,
+.internal-query {
+  font-family: var(--font-interface);
+}
+
+:is(.embedded-backlinks, .internal-query) .search-result-file-title.search-result-file-title {
+  margin: 0;
+  padding: 4px 0 4px 32px;
+}
+
+:is(.embedded-backlinks, .internal-query) .search-result-file-matches.search-result-file-matches {
+  --search-result-background: transparent;
+  margin: 0 0 8px 24px;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: var(--font-ui-small);
+}
+
+:is(.embedded-backlinks, .internal-query) .search-result-file-match {
+  padding: 4px 24px 4px 8px;
+  border-color: var(--vignette-block-line);
+}
+
+:is(.embedded-backlinks, .internal-query) .search-result-file-match:hover {
+  border-radius: var(--radius-s);
+  background-color: var(--background-modifier-hover);
+}
+
+:is(.embedded-backlinks, .internal-query) .search-empty-state {
+  margin: 0;
+  padding: 4px 24px 8px 32px;
+}
+
+/* A search in a note (a "query" block) is a slip with the words as its title. */
+.internal-query {
+  overflow: hidden;
+  border-top: 0;
+}
+
+.internal-query .internal-query-header {
+  padding: 8px 12px 8px 10px;
+  background-color: var(--vignette-block-head);
+}
+
+.internal-query .internal-query-header-title {
+  font-weight: var(--font-semibold);
+}
+
+.internal-query .search-result-container {
+  padding: 8px 12px 8px 0;
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+
+body .embedded-backlinks.embedded-backlinks > .backlink-pane > .tree-item-self > .collapse-icon {
   display: flex;
 }
 
 /* The count stays next to the title, because the buttons take the other end. */
-body .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self > .tree-item-inner {
+body .embedded-backlinks.embedded-backlinks > .backlink-pane > .tree-item-self > .tree-item-inner {
   flex: none;
 }
 
-body .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self > .tree-item-flair-outer {
+body .embedded-backlinks.embedded-backlinks > .backlink-pane > .tree-item-self > .tree-item-flair-outer {
   margin: 0;
 }
 
-body .mod-root .embedded-backlinks > .backlink-pane > .search-result-container {
-  padding: 8px 12px;
+body .embedded-backlinks.embedded-backlinks > .backlink-pane > .search-result-container {
+  padding: 8px 12px 8px 0;
 }
 
 /* The backlink buttons sit in that header, or beside the search box while it is open. */
-body .mod-root .embedded-backlinks .nav-buttons-container {
+body .embedded-backlinks.embedded-backlinks .nav-buttons-container {
   inset-inline-end: 8px;
 }
 
 /* 19px while the search box is closed (the bar above is 12px high), 12px while it is open (42px high). */
-body .mod-root .embedded-backlinks > .nav-header > .nav-buttons-container {
+body .embedded-backlinks.embedded-backlinks > .nav-header > .nav-buttons-container {
   top: calc(21.8px - 23.33%);
 }
 
 /* A phone has no room for the count, and a long title stops before the buttons. */
-.is-phone .mod-root .embedded-backlinks .nav-buttons-container > .clickable-icon {
+.is-phone .embedded-backlinks.embedded-backlinks .nav-buttons-container > .clickable-icon {
   padding-inline: 3px;
 }
 
-.is-phone .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self > .tree-item-inner {
+.is-phone .embedded-backlinks.embedded-backlinks > .backlink-pane > .tree-item-self > .tree-item-inner {
   flex: 1;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.is-phone .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self:first-child {
+.is-phone .embedded-backlinks.embedded-backlinks > .backlink-pane > .tree-item-self:first-child {
   padding-inline-end: 122px;
 }
 
-.is-phone .mod-root .embedded-backlinks > .backlink-pane > .tree-item-self > .tree-item-flair-outer {
+.is-phone .embedded-backlinks.embedded-backlinks > .backlink-pane > .tree-item-self > .tree-item-flair-outer {
   display: none;
 }
 
@@ -2149,13 +2316,13 @@ body {
 
 .theme-light {
   --vignette-slip-shadow: rgba(70, 45, 10, 0.2);
-  --vignette-pdf-blend: multiply;
+  --vignette-ink-blend: multiply;
   --pdf-page-background: #FFF;
 }
 
 .theme-dark {
   --vignette-slip-shadow: rgba(0, 0, 0, 0.4);
-  --vignette-pdf-blend: screen;
+  --vignette-ink-blend: screen;
   --pdf-page-background: #000;
 }
 
@@ -2165,7 +2332,7 @@ body {
 }
 
 .pdf-container.mod-themed :is(.canvasWrapper > canvas, .thumbnailImage) {
-  mix-blend-mode: var(--vignette-pdf-blend);
+  mix-blend-mode: var(--vignette-ink-blend);
 }
 
 /* Deep blue links all but disappear on dark paper. */

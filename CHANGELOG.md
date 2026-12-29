@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.14.2
+
+- Backlinks under a note look like Properties: one header, in the same font, and everything below it lines up. Unlinked mentions start with a thin line instead of a second header.
+- Search queries, bases and PDFs inside a note are slips of paper with a header too, and so are files. A canvas in a note is drawn as small slips with lines of ink.
+- Properties have the same look in the preview that opens when you point at a link.
+- Words found by a search are marked with the same pen as highlights, in the search panel, in backlinks and when you search in a note.
+
 ## 0.14.1
 
 For phones and tablets:

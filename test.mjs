@@ -296,3 +296,10 @@ test('Style Settings can read the settings (no colon inside plain text)', () => 
   const broken = settings.split('\n').filter((line) => /^\s*(?:title|label|description): (?!['"]).*:(?:\s|$)/.test(line));
   assert.deepEqual(broken, []);
 });
+
+test('everything that is a slip of paper in a note has the same look', () => {
+  const slips = css.split('}').filter((rule) => rule.includes('box-shadow: var(--vignette-block-shadow)')).join('\n');
+  for (const block of ['.metadata-container', '.embedded-backlinks', '.callout', '.internal-query', '.bases-view', '.file-embed', '.pdf-embed', '.markdown-embed']) {
+    assert.ok(slips.includes(block), `${block} is not a slip`);
+  }
+});
