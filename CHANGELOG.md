@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.15.0
+
+For phones and tablets:
+
+- Empty tabs have a picture there too, above the row of buttons. All three styles and all twelve scenes work, and you can turn them off as before.
+- Side panels are a darker sheet than the note. Empty ones have the leaf or the feather, and the search field is a whole field with an outline.
+- The overview of your open tabs is the desk, and the tabs lie on it.
+- On a phone, the settings are slips of paper on a darker sheet, like the menus.
+
+Everywhere:
+
+- A highlight no longer pushes the comma or full stop after it away.
+- All blocks in a note have the same space between them.
+- In a base inside a note, the first column starts where it does in other tables.
+
 ## 0.14.2
 
 - Backlinks under a note look like Properties, with the same header for linked and unlinked mentions. There is more room between the lines, and the names of notes stand out from their excerpts.

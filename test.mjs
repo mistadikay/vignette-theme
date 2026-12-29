@@ -110,7 +110,7 @@ test('every picture is offered, and exactly one shows for each choice', () => {
         assert.deepEqual(shown(`theme-${theme}`, `vignette-art-${style}`, `vignette-${setting}-variant`, other, `vignette-${theme}-${variant}`), expected);
         assert.deepEqual(shown(`theme-${theme}`, `vignette-art-${style}`, picked, other, `vignette-${theme}-linen`), expected);
         assert.deepEqual(shown(`theme-${theme}`, 'vignette-art-off', picked), []);
-        assert.deepEqual(shown(`theme-${theme}`, 'is-mobile', picked), []);
+        assert.deepEqual(shown(`theme-${theme}`, 'is-phone', 'vignette-art-off', picked), []);
       }
     }
   }

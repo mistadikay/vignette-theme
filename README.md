@@ -63,11 +63,11 @@ A PDF can have your paper too. Open the menu of the PDF and turn on **Adapt to t
 
 ## On phones and tablets
 
-![Four phones: a note in light and in dark, and the menu of a note in light and in dark](docs/phone.webp)
+![Four phones: a note, an empty tab with a winter village at night, the open tabs, and the settings](docs/phone.webp)
 
-The same papers, colours and fonts, by day and by night. Properties, callouts and tables are slips of paper there too, and so are the groups in a menu. Buttons are where Obsidian puts them, and big enough for a thumb.
+The same papers, colours and fonts, by day and by night. Empty tabs have their landscapes there too, and your open tabs lie on the desk. Buttons are where Obsidian puts them, and big enough for a thumb.
 
-You choose papers and accents under **Style Settings** there too. A few choices are for computers only, such as the pictures in empty tabs and the focus mode.
+You choose papers and accents under **Style Settings** there too. A few choices are for computers only, such as the focus mode.
 
 ## Emojis to go with it
 
